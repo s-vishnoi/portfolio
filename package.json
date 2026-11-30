@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "gallery": "node scripts/update-gallery.mjs"
+  },
   "devDependencies": {
     "wrangler": "^4.105.0"
   }
