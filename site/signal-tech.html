@@ -49,6 +49,11 @@
     .devices { list-style: none; padding: 0; margin: 1.5rem 0 0; }
     .devices li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .5rem 1.5rem; border-top: 1px solid #718278; padding: .9rem 0; }
     .devices strong { color: #a1efdd; }
+    .firmware { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .firmware figure { margin: 0; min-width: 0; }
+    .firmware figcaption { margin-bottom: .5rem; color: var(--signal); font-size: .875rem; }
+    .firmware pre { margin: 0; padding: 1rem; overflow-x: auto; background: #080a07; border-top: 1px solid #718278; font-size: .875rem; }
+    .firmware .comment { color: #a1b5a8; }
     .photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.6rem, 1.5vw, 1.2rem); }
     .photo-grid a { grid-column: span 4; text-decoration: none; }
     .photo-grid a:nth-child(-n+2) { grid-column: span 6; }
@@ -58,6 +63,7 @@
     a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
     @media (max-width: 700px) {
       .devices li { grid-template-columns: 1fr; }
+      .firmware { grid-template-columns: 1fr; }
       .photo-grid a { grid-column: span 6; }
     }
     .photo-grid.is-magnifying img { cursor: none; }
@@ -101,6 +107,37 @@
         <li><strong>TouchDesigner lighting bridge</strong><span>TouchDesigner renders RGB frames. The ESP32-S3 relays them from USB serial to the LED controllers.</span></li>
         <li><strong>Chip-to-chip lighting</strong><span>The wrist talks directly to the tube, rope, and spine controllers. A twist sends a traveling pulse. Two hard taps fire a red burst.</span></li>
       </ul>
+      <div class="firmware" aria-label="Firmware excerpts">
+        <figure>
+          <figcaption>Arduino C++ · Wrist sensor · sensor_wrist.ino</figcaption>
+          <pre tabindex="0"><code>constexpr unsigned long SAMPLE_MS = 5;
+constexpr unsigned long SEND_MS = 10;
+
+<span class="comment">// Inside loop()</span>
+if (now - lastSampleAt &gt;= SAMPLE_MS) {
+  lastSampleAt = now;
+  if (mpuReady) sampleMotion(); else mpuReady = startMpu();
+}
+if (mpuReady &amp;&amp; now - lastSendAt &gt;= SEND_MS) {
+  lastSendAt = now;
+  sendMotion();
+}</code></pre>
+        </figure>
+        <figure>
+          <figcaption>ESP-IDF C · Ableton E3 → light burst · music_brain.c</figcaption>
+          <pre tabindex="0"><code>#define AUDIOSYNC_NOTE 64
+
+<span class="comment">// Inside the USB MIDI handler</span>
+const uint8_t status = incoming[1] &amp; 0xf0;
+const uint8_t note = incoming[2] &amp; 0x7f;
+const uint8_t velocity = incoming[3] &amp; 0x7f;
+if (status == 0x90 &amp;&amp; note == AUDIOSYNC_NOTE &amp;&amp; velocity &gt; 0) {
+    broadcast_audiosync(velocity);
+    ESP_LOGI(TAG, "AUDIOSYNC velocity=%u -&gt; rope + metallic",
+             velocity);
+}</code></pre>
+        </figure>
+      </div>
     </section>
 
     <section class="work-section" aria-labelledby="process">
