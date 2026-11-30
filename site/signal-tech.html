@@ -35,6 +35,28 @@
     .route { display: grid; grid-template-rows: auto 1fr; }
     .route .node + .node { margin-top: .5rem; }
     .cue { margin: 1rem 0 0; color: #e3adff; }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+    .controls button {
+      background: #161f1a; color: #e1ddce; border: 1px solid #64766f;
+      font: inherit; padding: .45rem .75rem; cursor: pointer;
+    }
+    .controls button[aria-pressed="true"], [data-signal].active {
+      border-color: #a1efdd; color: #a1efdd; box-shadow: inset 0 0 1.25rem #a1efdd24;
+    }
+    .status { color: #a1efdd; min-height: 1.6em; }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-signal].active { animation: signal-pulse 700ms ease-out both; }
+      .scope { animation: scope-scan 4s linear; }
+      .scope.audio { animation-delay: -1.3s; }
+      .scope.light { animation-delay: -2.6s; }
+      @keyframes signal-pulse {
+        30% { box-shadow: inset 0 0 2rem #a1efdd55, 0 0 1rem #a1efdd44; }
+      }
+      @keyframes scope-scan {
+        0%, 100% { opacity: .65; }
+        50% { opacity: 1; }
+      }
+    }
     @media (max-width: 680px) {
       .devices, .routes { grid-template-columns: 1fr; }
       .devices { margin-bottom: 1rem; }
@@ -48,6 +70,13 @@
     <h1>Wireless Sensing</h1>
     <section class="schematic" aria-labelledby="stage-routing">
       <h2 id="stage-routing">Stage signal routing</h2>
+      <div class="controls" aria-label="Simulate a signal" hidden>
+        <button type="button" data-send="twist" aria-pressed="false">Wrist twist</button>
+        <button type="button" data-send="thump" aria-pressed="false">Double thump</button>
+        <button type="button" data-send="mic" aria-pressed="false">Mic input</button>
+        <button type="button" data-send="light" aria-pressed="false">Room light</button>
+        <button type="button" data-send="midi" aria-pressed="false">MIDI E3</button>
+      </div>
       <ul class="devices" role="list">
         <li><div class="node"><span class="scope" aria-hidden="true"></span><strong>Motion sensor</strong><small>ESP32-C3 + MPU6050</small><span>6-axis IMU · 200 Hz sample / 100 Hz transmit</span></div><span class="wire input" aria-hidden="true"></span></li>
         <li><div class="node"><span class="scope audio" aria-hidden="true"></span><strong>Wireless mic</strong><small>ESP32-C3 + MAX4466</small><span>8 kHz audio stream</span></div><span class="wire input" aria-hidden="true"></span></li>
@@ -60,7 +89,43 @@
         <div class="route"><span class="wire" aria-hidden="true"></span><div class="node"><strong>Spine</strong><small>WS2812B · FASTLED</small><span>Double thump → red burst<br>Room light → glow level</span></div></div>
       </div>
       <p class="cue">Ableton MIDI E3 → ESP32-S3 → ESP-NOW → metal light burst</p>
+      <p class="status" role="status"></p>
     </section>
   </main>
+  <script>
+    const diagram = document.querySelector('.schematic');
+    const controls = diagram.querySelector('.controls');
+    const status = diagram.querySelector('.status');
+    const nodes = [...diagram.querySelectorAll('.devices .node'), diagram.querySelector('.radio'),
+      ...diagram.querySelectorAll('.routes .node'), diagram.querySelector('.cue')];
+    const routes = {
+      twist: [[0, 3, 4], 'Wrist IMU → radio → traveling LED pulse'],
+      thump: [[0, 3, [5, 6]], 'Double thump → spine flash + Ableton MIDI cue'],
+      mic: [[1, 3, 5], '8 kHz mic stream → radio → 48 kHz USB audio'],
+      light: [[2, 3, 6], 'Light sensor → radio → spine glow level'],
+      midi: [[5, 3, 7], 'Ableton E3 → ESP32-S3 → metal light burst'],
+    };
+    let pending = [];
+    controls.hidden = false;
+    status.textContent = 'Choose a signal to trace.';
+    controls.addEventListener('click', event => {
+      const button = event.target.closest('button[data-send]');
+      if (!button) return;
+
+      pending.forEach(clearTimeout);
+      controls.querySelectorAll('button').forEach(control =>
+        control.setAttribute('aria-pressed', String(control === button)));
+      nodes.forEach(node => {
+        node.dataset.signal = '';
+        node.classList.remove('active');
+      });
+      const [steps, message] = routes[button.dataset.send];
+      const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
+      pending = steps.map((step, index) => setTimeout(() => {
+        [step].flat().forEach(node => nodes[node].classList.add('active'));
+      }, index * delay));
+      status.textContent = message;
+    });
+  </script>
 </body>
 </html>
