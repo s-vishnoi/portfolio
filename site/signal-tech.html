@@ -79,30 +79,35 @@
       </div>
       <figcaption><h1 id="title">Wireless Sensing</h1></figcaption>
     </figure>
+    .work-section { padding: 2rem 0 3rem; }
+    .devices { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+    .devices li { display: grid; grid-template-columns: 1fr 2fr; gap: .5rem 1.5rem; border-top: 1px solid #54665b; padding: .9rem 0; }
+    .devices strong { color: var(--signal); }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #080a07; }
+    @media (max-width: 680px) {
+      .devices li { grid-template-columns: 1fr; }
+      .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    <section class="work-section" aria-labelledby="devices">
+      <h2 id="devices">Custom devices &amp; bridges</h2>
+      <ul class="devices" role="list">
+        <li><strong>Wireless motion sensing</strong><span>ESP32-C3 + MPU6050 6-axis IMU. Samples movement at 200 Hz.</span></li>
+        <li><strong>Routerless broadcasting</strong><span>ESP-NOW transmits motion at 100 Hz without joining a Wi-Fi network.</span></li>
+        <li><strong>Ableton MIDI bridge</strong><span>ESP32-S3 sends gesture cues to Ableton Live over USB MIDI and relays cues back to the stage.</span></li>
+        <li><strong>TouchDesigner lighting bridge</strong><span>Sensor-driven visuals become RGB frames. USB serial and ESP-NOW carry them to the LED controllers.</span></li>
+        <li><strong>Chip-to-chip commands</strong><span>Direct ESP32 radio links send time-sensitive cues to the lights without a router or laptop in the path.</span></li>
+      </ul>
+    </section>
 
-    <div class="flow" aria-label="Signal flow">
-      <section class="step">
-        <p class="label">Body → radio</p>
-        <h2>Motion sensor</h2>
-        <svg class="trace" viewBox="0 0 300 50" aria-hidden="true"><path d="M0 28h54l12-10 12 18 14-33 15 45 15-27 12 7h166"/></svg>
-        <p>ESP32-C3 + MPU6050 · 6-axis IMU<br>200 Hz sensing → 100 Hz ESP-NOW stream</p>
-      </section>
-
-      <section class="step light">
-        <p class="label">Radio → light</p>
-        <h2>LED pulses</h2>
-        <svg class="trace" viewBox="0 0 300 50" aria-hidden="true"><path d="M0 40h25l15-30 15 30h55l15-30 15 30h55l15-30 15 30h75"/></svg>
-        <p>Wrist motion → traveling pulses in tubes and rope<br>Double thump → red flash on the WS2812B spine</p>
-      </section>
-
-      <section class="step music">
-        <p class="label">Radio → USB → Ableton Live</p>
-        <h2>Sound &amp; MIDI</h2>
-        <svg class="trace" viewBox="0 0 300 50" aria-hidden="true"><path d="M0 25h18l8-12 10 28 12-38 12 45 12-36 12 27 12-18 10 4h194"/></svg>
-        <p>MAX4466 mic + wrist gestures → ESP32-S3<br>48 kHz USB audio + MIDI → Ableton Live</p>
-        <p class="label">Ableton E3 → radio → metal light burst</p>
-      </section>
-    </div>
+    <section class="work-section" aria-labelledby="process">
+      <h2 id="process">Process documentation</h2>
+      <div class="photo-grid">
+        <a href="deformative-signal/pics/IMG_5505.jpg"><img src="deformative-signal/pics/IMG_5505.jpg" alt="Ableton session and sensor hardware during rehearsal" loading="lazy"></a>
+        <a href="deformative-signal/pics/IMG_0319.jpg"><img src="deformative-signal/pics/IMG_0319.jpg" alt="Deformative Signal process documentation" loading="lazy"></a>
+        <a href="deformative-signal/pics/IMG_0320.jpg"><img src="deformative-signal/pics/IMG_0320.jpg" alt="Deformative Signal process documentation" loading="lazy"></a>
+      </div>
+    </section>
   </main>
 </body>
 </html>
