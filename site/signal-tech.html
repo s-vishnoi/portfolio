@@ -9,45 +9,58 @@
   <style>
     body { margin: 0; background: #161714; color: #e1ddce; font: 1rem/1.6 ui-monospace, monospace; }
     main { width: min(90%, 72rem); margin: auto; padding: 3rem 0; }
-    h1 { font: 400 clamp(2.75rem, 7vw, 6rem)/1 "Iowan Old Style", Baskerville, Georgia, serif; margin: .4em 0; }
-    h2 { margin-top: 2.5rem; }
-    p { max-width: 68ch; }
+    h1 { font: 600 clamp(2.4rem, 7vw, 6rem)/1 ui-monospace, monospace; letter-spacing: -.07em; margin: .45em 0; }
+    h2 { font-size: 1rem; margin: 0 0 1rem; }
     a { color: #a1efdd; }
-    .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: 0; list-style: none; }
-    .flow li { padding: 1rem; border: 1px solid #646b60; }
-    .flow strong { color: #a1efdd; }
-    .example { border-left: .2rem solid #a1efdd; padding-left: 1rem; }
-    dt { font-weight: 700; margin-top: 1rem; }
-    dd { margin-left: 0; max-width: 68ch; }
-    @media (max-width: 700px) { .flow { grid-template-columns: 1fr; } }
+    .schematic {
+      margin-top: 2rem;
+      padding: clamp(1rem, 4vw, 3rem);
+      border: 1px solid #475552;
+      background: repeating-linear-gradient(0deg, transparent 0 23px, #a1efdd0c 23px 24px),
+        repeating-linear-gradient(90deg, #101714 0 23px, #a1efdd0c 23px 24px);
+    }
+    .radio { color: #a1efdd; border-block: 1px dashed; padding: .65rem 0; margin: 0; text-align: center; }
+    .devices, .routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .devices { margin: 0; padding: 0; list-style: none; }
+    .node { display: grid; align-content: center; padding: 1rem; border: 1px solid #475552; background: #161f1a; }
+    .node strong { font-size: clamp(1rem, 2vw, 1.35rem); }
+    .node small { color: #a1efdd; font-size: .875rem; }
+    .wire { display: block; height: 1.6rem; margin: 0 auto; width: 1px; background: #a1efdd; }
+    .scope {
+      display: block; height: 3rem; margin-bottom: 1rem; color: #a1efdd; background: currentColor;
+      clip-path: polygon(0 54%, 18% 54%, 24% 34%, 32% 72%, 43% 6%, 53% 91%, 62% 40%, 70% 56%, 100% 56%, 100% 62%, 69% 62%, 63% 48%, 53% 100%, 43% 17%, 33% 83%, 24% 44%, 19% 60%, 0 60%);
+    }
+    .scope.audio { color: #e3adff; transform: scaleY(.7); }
+    .scope.light { color: #f4b47b; clip-path: polygon(0 80%, 30% 80%, 30% 55%, 60% 55%, 60% 24%, 100% 24%, 100% 30%, 62% 30%, 62% 61%, 32% 61%, 32% 86%, 0 86%); }
+    .route { display: grid; grid-template-rows: auto 1fr; }
+    .route .node + .node { margin-top: .5rem; }
+    .cue { margin: 1rem 0 0; color: #e3adff; }
+    @media (max-width: 680px) {
+      .devices, .routes { grid-template-columns: 1fr; }
+      .devices { margin-bottom: 1rem; }
+      .wire.input { display: none; }
+    }
   </style>
 </head>
 <body>
   <main>
     <a href="deformative-signal/">Deformative Signal</a>
-    <h1>How movement becomes light and sound</h1>
-    <p>Vishnoi built a wireless system that lets Alexia play the installation with her body. A wrist twist can send light along a rope, and two hard taps can trigger a red burst and cue the music.</p>
-
-    <h2>Follow a signal</h2>
-    <ol class="flow" role="list">
-      <li><strong>Sense the gesture.</strong> A wearable on Alexia’s wrist measures changes in motion 200 times a second. It tracks direction, force, and twist, and recognizes gestures like a shake or double tap.</li>
-      <li><strong>Send it across the stage.</strong> The wearable radios out live motion readings and recognized gestures. Some lights receive those signals directly. A separate receiver passes gestures and wireless microphone audio to the laptop.</li>
-      <li><strong>Play light and sound.</strong> The light controllers turn motion into traveling pulses, trails, or bursts. Ableton Live can also send a cue back to the stage to trigger a burst in the metal light piece.</li>
-    </ol>
-
-    <p class="example"><strong>Two hard taps, two responses.</strong> The same wrist signal tells the spine light to flash red and gives Ableton a musical trigger. One gesture reaches both systems.</p>
-
-    <h2>Devices Vishnoi built</h2>
-    <dl>
-      <dt>Wrist wearable</dt>
-      <dd>A small motion sensor and radio. It can follow a twist in the dark because it senses movement on the body itself.</dd>
-      <dt>Wireless microphone and music receiver</dt>
-      <dd>The microphone sends live audio wirelessly. The receiver carries that audio and gesture cues into Ableton over a single USB connection.</dd>
-      <dt>Room-light sensor</dt>
-      <dd>Measures the light in the space so the spine’s slow glow can adjust its brightness.</dd>
-      <dt>Light controllers for the spine, gray tubes, rope, and metal piece</dt>
-      <dd>Each controller gives its light a different response. The tubes and rope follow wrist motion, the spine reacts to taps and room light, and the metal piece responds to a cue from the music.</dd>
-    </dl>
+    <h1>Wireless Sensing</h1>
+    <section class="schematic" aria-labelledby="stage-routing">
+      <h2 id="stage-routing">Stage signal routing</h2>
+      <ul class="devices" role="list">
+        <li><div class="node"><span class="scope" aria-hidden="true"></span><strong>Motion sensor</strong><small>ESP32-C3 + MPU6050</small><span>6-axis IMU · 200 Hz sample / 100 Hz transmit</span></div><span class="wire input" aria-hidden="true"></span></li>
+        <li><div class="node"><span class="scope audio" aria-hidden="true"></span><strong>Wireless mic</strong><small>ESP32-C3 + MAX4466</small><span>8 kHz audio stream</span></div><span class="wire input" aria-hidden="true"></span></li>
+        <li><div class="node"><span class="scope light" aria-hidden="true"></span><strong>Room-light sensor</strong><small>XIAO ESP32-C3 + TEMT6000</small><span>Ambient light · 40 ms updates</span></div><span class="wire input" aria-hidden="true"></span></li>
+      </ul>
+      <p class="radio">ESP-NOW broadcast · channel 1</p>
+      <div class="routes">
+        <div class="route"><span class="wire" aria-hidden="true"></span><div class="node"><strong>Gray tubes / rope</strong><small>WRIST MOTION → LED PULSES</small><span>Force sets intensity. Direction sets travel.</span></div></div>
+        <div class="route"><span class="wire" aria-hidden="true"></span><div class="node"><strong>ESP32-S3 → Ableton Live</strong><small>USB AUDIO 48 kHz + USB MIDI</small><span>Mic audio + wrist gesture cues</span></div></div>
+        <div class="route"><span class="wire" aria-hidden="true"></span><div class="node"><strong>Spine</strong><small>WS2812B · FASTLED</small><span>Double thump → red burst<br>Room light → glow level</span></div></div>
+      </div>
+      <p class="cue">Ableton MIDI E3 → ESP32-S3 → ESP-NOW → metal light burst</p>
+    </section>
   </main>
 </body>
 </html>
