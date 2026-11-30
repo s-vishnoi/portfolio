@@ -8,8 +8,15 @@
   <link rel="stylesheet" href="signal-transition.css">
   <style>
     :root { color-scheme: dark; --ink: #e1ddce; --signal: #a1efdd; }
-    body { margin: 0; color: var(--ink); background: #161714; font: 1rem/1.55 ui-monospace, monospace; }
-    main { width: min(90%, 76rem); margin: auto; }
+    body { margin: 0; color: var(--ink); background: #161714; isolation: isolate; font: 1rem/1.55 ui-monospace, monospace; }
+    @media (prefers-reduced-motion: no-preference) {
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background: url("deformative-signal/Sequence_03_loop.gif") center / cover no-repeat;
+        opacity: .25;
+      }
+    }
+    main { width: min(92%, 78rem); margin: auto; }
     a { color: var(--signal); }
     .back { display: inline-block; margin-top: 1.5rem; }
     .pose {
@@ -31,33 +38,39 @@
       .pose img { grid-column: 1 / -1; justify-self: center; height: min(44svh, 24rem); }
       .callouts:first-of-type, .callouts:last-of-type { grid-column: auto; grid-row: 2; gap: 1rem; text-align: left; }
     }
-    h1, h2 { font-weight: 500; line-height: 1.05; letter-spacing: -.06em; margin: 0; }
-    h1 { font-size: clamp(2rem, 6vw, 5.5rem); }
-    h2 { font-size: clamp(2rem, 5vw, 4.25rem); }
-    .label { color: var(--signal); margin: 0; }
-    .flow { width: min(100%, 48rem); margin: auto; border-left: 1px solid #54665b; }
-    .step {
-      --accent: var(--signal); position: relative; min-height: 53svh;
-      display: grid; align-content: center; gap: 1rem; padding: 2rem 0 2rem clamp(1rem, 6vw, 5rem);
+    h1, .gallery-title {
+      margin: 0 0 .35em;
+      font: 400 clamp(2.75rem, 8vw, 7rem)/1 "Iowan Old Style", Baskerville, Georgia, serif;
+      letter-spacing: -.04em;
+      text-align: center;
     }
-    .step::before {
-      content: ""; position: absolute; left: -.32rem; top: 50%; width: .6rem; height: .6rem;
-      border-radius: 50%; background: var(--accent);
+    .work-section { padding: 2rem 0 4rem; }
+    .work-section > h2:not(.gallery-title) { font-size: clamp(1.25rem, 3vw, 2rem); }
+    .devices { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+    .devices li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .5rem 1.5rem; border-top: 1px solid #718278; padding: .9rem 0; }
+    .devices strong { color: #a1efdd; }
+    .photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.6rem, 1.5vw, 1.2rem); }
+    .photo-grid a { grid-column: span 4; text-decoration: none; }
+    .photo-grid a:nth-child(-n+2) { grid-column: span 6; }
+    .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #080a07; }
+    .photo-grid a:nth-child(-n+2) img { aspect-ratio: 1; }
+    .photo-grid span { display: block; margin: .55rem 0 .7rem; font-size: .875rem; }
+    a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
+    @media (max-width: 700px) {
+      .devices li { grid-template-columns: 1fr; }
+      .photo-grid a { grid-column: span 6; }
     }
-    .step p { margin: 0; }
-    .step .label { color: var(--accent); }
-    .light { --accent: #f5b480; }
-    .music { --accent: #dcb9fa; }
-    .trace { width: min(100%, 28rem); height: 3.5rem; color: var(--accent); }
-    .trace path { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
-    @media (prefers-reduced-motion: no-preference) {
-      @supports (animation-timeline: view()) {
-        .step > * { animation: reveal linear both; animation-timeline: view(); animation-range: entry 5% cover 32%; }
-        @keyframes reveal {
-          from { opacity: .2; transform: translateY(1.4rem); }
-          to { opacity: 1; transform: none; }
-        }
-      }
+    .photo-grid.is-magnifying img { cursor: none; }
+    .photo-lens {
+      position: fixed;
+      z-index: 1;
+      width: 8rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--signal);
+      background: #080a07 no-repeat;
+      box-shadow: 0 0 .75rem #080a0780;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
     }
   </style>
 </head>
@@ -79,39 +92,72 @@
       </div>
       <figcaption><h1 id="title">Wireless Sensing</h1></figcaption>
     </figure>
-    .work-section { padding: 2rem 0 3rem; }
-    .devices { list-style: none; padding: 0; margin: 1.5rem 0 0; }
-    .devices li { display: grid; grid-template-columns: 1fr 2fr; gap: .5rem 1.5rem; border-top: 1px solid #54665b; padding: .9rem 0; }
-    .devices strong { color: var(--signal); }
-    .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-    .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #080a07; }
-    @media (max-width: 680px) {
-      .devices li { grid-template-columns: 1fr; }
-      .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
     <section class="work-section" aria-labelledby="devices">
       <h2 id="devices">Custom devices &amp; bridges</h2>
       <ul class="devices" role="list">
-        <li><strong>Wireless motion sensing</strong><span>ESP32-C3 + MPU6050 6-axis IMU. Samples movement at 200 Hz.</span></li>
-        <li><strong>Routerless broadcasting</strong><span>ESP-NOW transmits motion at 100 Hz without joining a Wi-Fi network.</span></li>
-        <li><strong>Ableton MIDI bridge</strong><span>ESP32-S3 sends gesture cues to Ableton Live over USB MIDI and relays cues back to the stage.</span></li>
-        <li><strong>TouchDesigner lighting bridge</strong><span>Sensor-driven visuals become RGB frames. USB serial and ESP-NOW carry them to the LED controllers.</span></li>
-        <li><strong>Chip-to-chip commands</strong><span>Direct ESP32 radio links send time-sensitive cues to the lights without a router or laptop in the path.</span></li>
+        <li><strong>Wireless motion sensing</strong><span>An ESP32-C3 reads the MPU6050 wrist IMU at 200 Hz, capturing direction, force, and twist.</span></li>
+        <li><strong>Routerless broadcast</strong><span>ESP-NOW sends a 100 Hz motion stream to multiple receivers without a venue Wi-Fi network.</span></li>
+        <li><strong>Ableton MIDI bridge</strong><span>Wrist taps and shakes trigger MIDI notes over USB. Ableton can send cues back to fire bursts of light.</span></li>
+        <li><strong>TouchDesigner lighting bridge</strong><span>TouchDesigner renders RGB frames. The ESP32-S3 relays them from USB serial to the LED controllers.</span></li>
+        <li><strong>Chip-to-chip lighting</strong><span>The wrist talks directly to the tube, rope, and spine controllers. A twist sends a traveling pulse. Two hard taps fire a red burst.</span></li>
       </ul>
     </section>
 
     <section class="work-section" aria-labelledby="process">
-      <h2 id="process">Process documentation</h2>
+      <h2 id="process" class="gallery-title">Process documentation</h2>
       <div class="photo-grid">
-        <a href="signal-tech-media/B445286C-0D68-49F1-A483-F7A143942470_1_102_o.jpeg"><img src="signal-tech-media/B445286C-0D68-49F1-A483-F7A143942470_1_102_o.jpeg" alt="Motor and control electronics" loading="lazy"></a>
-        <a href="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png"><img src="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png" alt="Workshop documentation screenshot" loading="lazy"></a>
-        <a href="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg"><img src="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg" alt="Workshop process photo" loading="lazy"></a>
-        <a href="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg"><img src="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg" alt="Prototype documentation" loading="lazy"></a>
-        <a href="signal-tech-media/F05F9DD4-8406-47DA-A10D-8371C1B5E9A6_4_5005_c.jpeg"><img src="signal-tech-media/F05F9DD4-8406-47DA-A10D-8371C1B5E9A6_4_5005_c.jpeg" alt="Electronics workbench documentation" loading="lazy"></a>
-        <a href="signal-tech-media/400F8F13-4922-42DC-81AA-CA9B85CD6540_1_105_c.jpeg"><img src="signal-tech-media/400F8F13-4922-42DC-81AA-CA9B85CD6540_1_105_c.jpeg" alt="Red light test at the workbench" loading="lazy"></a>
-        <a href="signal-tech-media/6ED5E5A9-DDC1-47F7-B7B0-930034A709DE_1_102_a.jpeg"><img src="signal-tech-media/6ED5E5A9-DDC1-47F7-B7B0-930034A709DE_1_102_a.jpeg" alt="Rehearsal documentation" loading="lazy"></a>
+        <a href="signal-tech-media/400F8F13-4922-42DC-81AA-CA9B85CD6540_1_105_c.jpeg"><img src="signal-tech-media/400F8F13-4922-42DC-81AA-CA9B85CD6540_1_105_c.jpeg" alt="Red LED strands glowing across the electronics workbench" loading="lazy"><span>Red light test</span></a>
+        <a href="signal-tech-media/6ED5E5A9-DDC1-47F7-B7B0-930034A709DE_1_102_a.jpeg"><img src="signal-tech-media/6ED5E5A9-DDC1-47F7-B7B0-930034A709DE_1_102_a.jpeg" alt="Hand gestures beside a lit strand during rehearsal" loading="lazy"><span>Gesture rehearsal</span></a>
+        <a href="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg"><img src="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg" alt="USB-C microcontroller held in a soldering jig" loading="lazy"><span>Radio module</span></a>
+        <a href="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg"><img src="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg" alt="Two driver modules mounted on a red breakout board" loading="lazy"><span>Driver board</span></a>
+        <a href="signal-tech-media/F05F9DD4-8406-47DA-A10D-8371C1B5E9A6_4_5005_c.jpeg"><img src="signal-tech-media/F05F9DD4-8406-47DA-A10D-8371C1B5E9A6_4_5005_c.jpeg" alt="Wired prototype beside a laptop running a serial console" loading="lazy"><span>Firmware test</span></a>
+        <a href="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png"><img src="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png" alt="Circuit board with a blue display and illuminated status LEDs" loading="lazy"><span>Powered prototype</span></a>
+        <a href="signal-tech-media/B445286C-0D68-49F1-A483-F7A143942470_1_102_o.jpeg"><img src="signal-tech-media/B445286C-0D68-49F1-A483-F7A143942470_1_102_o.jpeg" alt="Motor and control electronics on the workbench" loading="lazy"><span>Motor assembly</span></a>
       </div>
     </section>
   </main>
+  <script>
+    const gallery = document.querySelector('.photo-grid');
+    const lens = document.createElement('div');
+    lens.className = 'photo-lens';
+    lens.hidden = true;
+    lens.setAttribute('aria-hidden', 'true');
+    document.body.append(lens);
+
+    function hideLens() {
+      lens.hidden = true;
+      gallery.classList.remove('is-magnifying');
+    }
+
+    gallery.addEventListener('pointermove', event => {
+      const photo = event.target;
+      if (event.pointerType !== 'mouse' || !(photo instanceof HTMLImageElement) || !photo.naturalWidth) {
+        hideLens();
+        return;
+      }
+
+      const box = photo.getBoundingClientRect();
+      const scale = Math.min(box.width / photo.naturalWidth, box.height / photo.naturalHeight);
+      const width = photo.naturalWidth * scale;
+      const height = photo.naturalHeight * scale;
+      const x = event.clientX - box.left - (box.width - width) / 2;
+      const y = event.clientY - box.top - (box.height - height) / 2;
+      if (x < 0 || x > width || y < 0 || y > height) {
+        hideLens();
+        return;
+      }
+
+      const zoom = 2.5;
+      lens.style.left = `${event.clientX}px`;
+      lens.style.top = `${event.clientY}px`;
+      lens.style.backgroundImage = `url(${JSON.stringify(photo.currentSrc)})`;
+      lens.style.backgroundSize = `${width * zoom}px ${height * zoom}px`;
+      lens.style.backgroundPosition = `calc(4rem - ${x * zoom}px) calc(4rem - ${y * zoom}px)`;
+      lens.hidden = false;
+      gallery.classList.add('is-magnifying');
+    });
+    gallery.addEventListener('pointerleave', hideLens);
+    window.addEventListener('scroll', hideLens, { passive: true });
+  </script>
 </body>
 </html>
