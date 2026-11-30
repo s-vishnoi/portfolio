@@ -35,6 +35,9 @@
     .route { display: grid; grid-template-rows: auto 1fr; }
     .route .node + .node { margin-top: .5rem; }
     .cue { margin: 1rem 0 0; color: #e3adff; }
+    .hardware { margin: 3rem 0 0; }
+    .hardware img { display: block; width: 100%; height: auto; background: #fff; }
+    .hardware figcaption { margin-top: .75rem; }
     .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
     .controls button {
       background: #161f1a; color: #e1ddce; border: 1px solid #64766f;
@@ -91,6 +94,15 @@
       <p class="cue">Ableton MIDI E3 → ESP32-S3 → ESP-NOW → metal light burst</p>
       <p class="status" role="status"></p>
     </section>
+    <figure class="hardware">
+      <h2>Hardware &amp; stage layout</h2>
+      <a href="deformative-signal/deformative_signal.drawio.svg">
+        <img src="deformative-signal/deformative_signal.drawio.svg"
+          width="4400" height="4180" loading="lazy"
+          alt="Full stage diagram showing wearable sensors, wireless routing, and LED hardware.">
+      </a>
+      <figcaption>Open the drawing to zoom into the wiring and device labels.</figcaption>
+    </figure>
   </main>
   <script>
     const diagram = document.querySelector('.schematic');
