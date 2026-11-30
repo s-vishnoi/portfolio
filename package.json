@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "build": "npm run gallery",
     "gallery": "node scripts/update-gallery.mjs"
   },
   "devDependencies": {

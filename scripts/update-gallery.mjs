@@ -2,24 +2,30 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const imageExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 const gallery = /(<div class="photo-grid">)\s*[\s\S]*?(\s*<\/div>)/;
-const projectFolders = ['new-art-site', 'deformative-signal'];
+const galleries = [
+  { file: 'new-art-site/index.html', folder: 'pics/', alt: 'Deformative Signal project documentation' },
+  { file: 'deformative-signal/index.html', folder: 'pics/', alt: 'Deformative Signal project documentation' },
+  { file: 'signal-tech.html', folder: 'signal-tech-media/', alt: 'Deformative Signal workshop documentation' },
+];
 let updated = 0;
 
-for (const folder of projectFolders) {
-  const page = new URL(`../site/${folder}/index.html`, import.meta.url);
+for (const { file, folder, alt } of galleries) {
+  const page = new URL(`../site/${file}`, import.meta.url);
   if (!existsSync(page)) continue;
 
   const html = readFileSync(page, 'utf8');
   const current = html.match(gallery);
-  if (!current) throw new Error(`Gallery markup missing in ${folder}`);
+  if (!current) throw new Error(`Gallery markup missing in ${file}`);
 
   const existing = new Map(
     Array.from(current[0].matchAll(/<a href="([^"]+)"><img [^\n]+<\/a>/g),
       ([markup, href]) => [href, markup]),
   );
-  const images = readdirSync(new URL('pics/', page), { withFileTypes: true })
-    .filter(file => file.isFile() && !file.name.startsWith('.') && imageExtension.test(file.name))
-    .map(file => `pics/${encodeURIComponent(file.name)}`)
+  const directory = new URL(folder, page);
+  const files = existsSync(directory) ? readdirSync(directory, { withFileTypes: true }) : [];
+  const images = files
+    .filter(entry => entry.isFile() && !entry.name.startsWith('.') && imageExtension.test(entry.name))
+    .map(entry => `${folder}${encodeURIComponent(entry.name)}`)
     .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 
   const imagePaths = new Set(images);
@@ -28,11 +34,11 @@ for (const folder of projectFolders) {
     ...images.filter(src => !existing.has(src)),
   ];
   const entries = ordered.map(src => existing.get(src) ??
-    `<a href="${src}"><img src="${src}" alt="Deformative Signal project documentation" loading="lazy"></a>`);
+    `<a href="${src}"><img src="${src}" alt="${alt}" loading="lazy"></a>`);
   const markup = [current[1], ...entries.map(entry => `        ${entry}`), '      </div>'].join('\n');
   const result = html.replace(gallery, () => markup);
   if (result !== html) writeFileSync(page, result);
-  console.log(`${folder}: ${entries.length} gallery photos`);
+  console.log(`${file}: ${entries.length} gallery photos`);
   updated++;
 }
 
