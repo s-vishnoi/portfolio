@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Deformative Signal | Angeliki &amp; Vishnoi</title>
-  <link rel="icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../css/art-body-map.css">
+  <title>Deformative Signal | Alexia &amp; Vishnoi</title>
   <style>
+    :root {
+      --signal: #e1ddce;
+      --instrument-type: ui-monospace, monospace;
+    }
+    body { margin: 0; background: #161714; color: var(--signal); }
     .work-page.body-map { display: block; padding: 0; }
     .preview {
       min-height: 100svh;
@@ -44,8 +47,6 @@
     .photo-grid a {
       grid-column: span 4;
     }
-    .photo-grid a:first-child { grid-column: span 12; }
-    .photo-grid a:first-child img { aspect-ratio: 16/9; }
     @media (max-width: 700px) {
       .photo-grid a { grid-column: span 6; }
     }
@@ -58,6 +59,34 @@
     }
     .work-section p { max-width: 68ch; font: 1rem/1.7 var(--instrument-type); }
     .work-section a { color: #a1efdd; }
+    .collaborators {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(13rem, 22rem) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: center;
+    }
+    .collaborator-bio h3 {
+      margin: 0 0 .75rem;
+      color: var(--signal);
+      font: 600 1rem/1.3 var(--instrument-type);
+    }
+    .collaborator-bio p { margin: 0; }
+    .collaborator-photo {
+      display: block;
+      color: inherit;
+    }
+    .collaborator-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    @media (max-width: 760px) {
+      .collaborators { grid-template-columns: 1fr; }
+      .collaborator-photo {
+        width: min(100%, 22rem);
+        margin: 0 auto;
+      }
+    }
     a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
   </style>
 </head>
@@ -74,7 +103,6 @@
     <section class="work-section" aria-labelledby="gallery-heading">
       <h2 id="gallery-heading">Photo gallery</h2>
       <div class="photo-grid">
-        <a href="IMG_5383.jpg"><img src="IMG_5383.jpg" alt="Deformative Signal performance" loading="lazy"></a>
         <a href="pics/IMG_5505.jpg"><img src="pics/IMG_5505.jpg" alt="Ableton session and sensor hardware during rehearsal" loading="lazy"></a>
         <a href="pics/IMG_0319.jpg"><img src="pics/IMG_0319.jpg" alt="Deformative Signal project documentation" loading="lazy"></a>
         <a href="pics/IMG_0320.jpg"><img src="pics/IMG_0320.jpg" alt="Deformative Signal project documentation" loading="lazy"></a>
@@ -89,9 +117,27 @@
 
     <section class="work-section" aria-labelledby="about-heading">
       <h2 id="about-heading">About the work</h2>
-      <p>Deformative Signal is a collaboration between Angeliki, an intermedia performance artist and contortionist, and Vishnoi, a complexity physicist and data artist. Wearable sensors capture Angeliki’s movements and translate them into real-time sound and light.</p>
-      <p>The work also explores how physiological rhythms can shape the installation. A pulse sensor captures Angeliki’s heart rate, which influences the music and drives an analog motor.</p>
-      <p><a href="../sensor-system.html">Signal System</a> · <a href="../vision-sound.html">Vision &amp; Sound</a></p>
+      <p>Deformative Signal is a collaboration between Alexia, an intermedia performance artist and contortionist, and Vishnoi, a complexity physicist and data artist. Wearable sensors capture Alexia’s movements and translate them into real-time sound and light.</p>
+      <p>The work also explores how physiological rhythms can shape the installation. A pulse sensor captures Alexia’s heart rate, which influences the music and drives an analog motor.</p>
+    </section>
+
+    <section class="work-section" aria-labelledby="collaborators-heading">
+      <h2 id="collaborators-heading">Collaborators</h2>
+      <div class="collaborators">
+        <article class="collaborator-bio">
+          <h3>Vishnoi</h3>
+          <p>Vishnoi is a complexity physicist and data artist who builds the wearable sensing, computational, sound, and light systems behind the performance.</p>
+        </article>
+
+        <a class="collaborator-photo" href="IMG_5383.jpg">
+          <img src="IMG_5383.jpg" alt="Alexia and Vishnoi together" loading="lazy">
+        </a>
+
+        <article class="collaborator-bio">
+          <h3>Alexia</h3>
+          <p>Alexia is an intermedia performance artist and contortionist whose movement drives the work’s live sound, light, and physiological signals.</p>
+        </article>
+      </div>
     </section>
   </main>
 </body>
