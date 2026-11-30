@@ -10,7 +10,18 @@
       --signal: #e1ddce;
       --instrument-type: ui-monospace, monospace;
     }
-    body { margin: 0; background: #161714; color: var(--signal); }
+    body { margin: 0; background: #161714; color: var(--signal); isolation: isolate; }
+    @media (prefers-reduced-motion: no-preference) {
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: url("Sequence_03_loop.gif") center / cover no-repeat;
+        opacity: .25;
+      }
+    }
     .work-page.body-map { display: block; padding: 0; }
     .preview {
       min-height: 100svh;
