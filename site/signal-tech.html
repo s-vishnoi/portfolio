@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>See the tech | Deformative Signal</title>
+  <style>
+    body { margin: 0; background: #161714; color: #e1ddce; font: 1rem/1.6 ui-monospace, monospace; }
+    main { width: min(90%, 72rem); margin: auto; padding: 3rem 0; }
+    h1 { font: 400 clamp(2.75rem, 7vw, 6rem)/1 "Iowan Old Style", Baskerville, Georgia, serif; margin: .4em 0; }
+    h2 { margin-top: 2.5rem; }
+    p { max-width: 68ch; }
+    a { color: #a1efdd; }
+    .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: 0; list-style: none; }
+    .flow li { padding: 1rem; border: 1px solid #646b60; }
+    .flow strong { color: #a1efdd; }
+    .example { border-left: .2rem solid #a1efdd; padding-left: 1rem; }
+    dt { font-weight: 700; margin-top: 1rem; }
+    dd { margin-left: 0; max-width: 68ch; }
+    @media (max-width: 700px) { .flow { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="deformative-signal/">Deformative Signal</a>
+    <h1>How movement becomes light and sound</h1>
+    <p>Vishnoi built a wireless system that lets Alexia play the installation with her body. A wrist twist can send light along a rope, and two hard taps can trigger a red burst and cue the music.</p>
+
+    <h2>Follow a signal</h2>
+    <ol class="flow" role="list">
+      <li><strong>Sense the gesture.</strong> A wearable on Alexia’s wrist measures changes in motion 200 times a second. It tracks direction, force, and twist, and recognizes gestures like a shake or double tap.</li>
+      <li><strong>Send it across the stage.</strong> The wearable radios out live motion readings and recognized gestures. Some lights receive those signals directly. A separate receiver passes gestures and wireless microphone audio to the laptop.</li>
+      <li><strong>Play light and sound.</strong> The light controllers turn motion into traveling pulses, trails, or bursts. Ableton Live can also send a cue back to the stage to trigger a burst in the metal light piece.</li>
+    </ol>
+
+    <p class="example"><strong>Two hard taps, two responses.</strong> The same wrist signal tells the spine light to flash red and gives Ableton a musical trigger. One gesture reaches both systems.</p>
+
+    <h2>Devices Vishnoi built</h2>
+    <dl>
+      <dt>Wrist wearable</dt>
+      <dd>A small motion sensor and radio. It can follow a twist in the dark because it senses movement on the body itself.</dd>
+      <dt>Wireless microphone and music receiver</dt>
+      <dd>The microphone sends live audio wirelessly. The receiver carries that audio and gesture cues into Ableton over a single USB connection.</dd>
+      <dt>Room-light sensor</dt>
+      <dd>Measures the light in the space so the spine’s slow glow can adjust its brightness.</dd>
+      <dt>Light controllers for the spine, gray tubes, rope, and metal piece</dt>
+      <dd>Each controller gives its light a different response. The tubes and rope follow wrist motion, the spine reacts to taps and room light, and the metal piece responds to a cue from the music.</dd>
+    </dl>
+  </main>
+</body>
+</html>

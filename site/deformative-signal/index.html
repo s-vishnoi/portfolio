@@ -92,6 +92,16 @@
     }
     .work-section p { max-width: 68ch; font: 1rem/1.7 var(--instrument-type); }
     .work-section a { color: #a1efdd; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+      margin-bottom: 1rem;
+      font: 1rem/1.5 var(--instrument-type);
+    }
+    .section-heading h2 { margin: 0; }
     .collaborators {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(13rem, 22rem) minmax(0, 1fr);
@@ -150,7 +160,10 @@
     </section>
 
     <section class="work-section" aria-labelledby="about-heading">
-      <h2 id="about-heading">About the work</h2>
+      <div class="section-heading">
+        <h2 id="about-heading">About the work</h2>
+        <a href="../signal-tech.html">See the tech</a>
+      </div>
       <p>Deformative Signal is a collaboration between Alexia, an intermedia performance artist and contortionist, and Vishnoi, a complexity physicist and data artist. Wearable sensors capture Alexia’s movements and translate them into real-time sound and light.</p>
       <p>The aim of the work is to bridge the boundary of experience between the performer and the audience. Through custom sensors, the performer’s movements and poses directly drive carefully curated light and sound installations.</p>
     </section>
