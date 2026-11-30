@@ -4,140 +4,83 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>See the tech | Deformative Signal</title>
+  <title>Wireless Sensing | Deformative Signal</title>
   <link rel="stylesheet" href="signal-transition.css">
   <style>
-    body { margin: 0; background: #161714; color: #e1ddce; font: 1rem/1.6 ui-monospace, monospace; }
-    main { width: min(90%, 72rem); margin: auto; padding: 3rem 0; }
-    h1 { font: 600 clamp(2.4rem, 7vw, 6rem)/1 ui-monospace, monospace; letter-spacing: -.07em; margin: .45em 0; }
-    h2 { font-size: 1rem; margin: 0 0 1rem; }
-    a { color: #a1efdd; }
-    .schematic {
-      margin-top: 2rem;
-      padding: clamp(1rem, 4vw, 3rem);
-      border: 1px solid #475552;
-      background: repeating-linear-gradient(0deg, transparent 0 23px, #a1efdd0c 23px 24px),
-        repeating-linear-gradient(90deg, #101714 0 23px, #a1efdd0c 23px 24px);
+    :root { color-scheme: dark; --ink: #e1ddce; --signal: #a1efdd; }
+    body { margin: 0; color: var(--ink); background: #161714; font: 1rem/1.55 ui-monospace, monospace; }
+    main { width: min(90%, 76rem); margin: auto; }
+    a { color: var(--signal); }
+    .back { display: inline-block; margin-top: 1.5rem; }
+    .pose {
+      min-height: 85svh; display: grid; place-items: center; align-content: center;
+      gap: 1rem; text-align: center; margin: 0;
     }
-    .radio { color: #a1efdd; border-block: 1px dashed; padding: .65rem 0; margin: 0; text-align: center; }
-    .devices, .routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .devices { margin: 0; padding: 0; list-style: none; }
-    .node { display: grid; align-content: center; padding: 1rem; border: 1px solid #475552; background: #161f1a; }
-    .node strong { font-size: clamp(1rem, 2vw, 1.35rem); }
-    .node small { color: #a1efdd; font-size: .875rem; }
-    .wire { display: block; height: 1.6rem; margin: 0 auto; width: 1px; background: #a1efdd; }
-    .scope {
-      display: block; height: 3rem; margin-bottom: 1rem; color: #a1efdd; background: currentColor;
-      clip-path: polygon(0 54%, 18% 54%, 24% 34%, 32% 72%, 43% 6%, 53% 91%, 62% 40%, 70% 56%, 100% 56%, 100% 62%, 69% 62%, 63% 48%, 53% 100%, 43% 17%, 33% 83%, 24% 44%, 19% 60%, 0 60%);
+    .pose img { display: block; width: auto; height: min(60svh, 34rem); max-width: 100%; object-fit: contain; }
+    h1, h2 { font-weight: 500; line-height: 1.05; letter-spacing: -.06em; margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 5.5rem); }
+    h2 { font-size: clamp(2rem, 5vw, 4.25rem); }
+    .label { color: var(--signal); margin: 0; }
+    .flow { width: min(100%, 48rem); margin: auto; border-left: 1px solid #54665b; }
+    .step {
+      --accent: var(--signal); position: relative; min-height: 53svh;
+      display: grid; align-content: center; gap: 1rem; padding: 2rem 0 2rem clamp(1rem, 6vw, 5rem);
     }
-    .scope.audio { color: #e3adff; transform: scaleY(.7); }
-    .scope.light { color: #f4b47b; clip-path: polygon(0 80%, 30% 80%, 30% 55%, 60% 55%, 60% 24%, 100% 24%, 100% 30%, 62% 30%, 62% 61%, 32% 61%, 32% 86%, 0 86%); }
-    .route { display: grid; grid-template-rows: auto 1fr; }
-    .route .node + .node { margin-top: .5rem; }
-    .cue { margin: 1rem 0 0; color: #e3adff; }
-    .hardware { margin: 3rem 0 0; }
-    .hardware img { display: block; width: 100%; height: auto; background: #fff; }
-    .hardware figcaption { margin-top: .75rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
-    .controls button {
-      background: #161f1a; color: #e1ddce; border: 1px solid #64766f;
-      font: inherit; padding: .45rem .75rem; cursor: pointer;
+    .step::before {
+      content: ""; position: absolute; left: -.32rem; top: 50%; width: .6rem; height: .6rem;
+      border-radius: 50%; background: var(--accent);
     }
-    .controls button[aria-pressed="true"], [data-signal].active {
-      border-color: #a1efdd; color: #a1efdd; box-shadow: inset 0 0 1.25rem #a1efdd24;
-    }
-    .status { color: #a1efdd; min-height: 1.6em; }
+    .step p { margin: 0; }
+    .step .label { color: var(--accent); }
+    .light { --accent: #f5b480; }
+    .music { --accent: #dcb9fa; }
+    .trace { width: min(100%, 28rem); height: 3.5rem; color: var(--accent); }
+    .trace path { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .details { padding: 3rem 0; text-align: center; }
     @media (prefers-reduced-motion: no-preference) {
-      [data-signal].active { animation: signal-pulse 700ms ease-out both; }
-      .scope { animation: scope-scan 4s linear; }
-      .scope.audio { animation-delay: -1.3s; }
-      .scope.light { animation-delay: -2.6s; }
-      @keyframes signal-pulse {
-        30% { box-shadow: inset 0 0 2rem #a1efdd55, 0 0 1rem #a1efdd44; }
+      @supports (animation-timeline: view()) {
+        .step > * { animation: reveal linear both; animation-timeline: view(); animation-range: entry 5% cover 32%; }
+        @keyframes reveal {
+          from { opacity: .2; transform: translateY(1.4rem); }
+          to { opacity: 1; transform: none; }
+        }
       }
-      @keyframes scope-scan {
-        0%, 100% { opacity: .65; }
-        50% { opacity: 1; }
-      }
-    }
-    @media (max-width: 680px) {
-      .devices, .routes { grid-template-columns: 1fr; }
-      .devices { margin-bottom: 1rem; }
-      .wire.input { display: none; }
     }
   </style>
 </head>
 <body>
   <main>
-    <a href="deformative-signal/">Deformative Signal</a>
-    <h1>Wireless Sensing</h1>
-    <section class="schematic" aria-labelledby="stage-routing">
-      <h2 id="stage-routing">Stage signal routing</h2>
-      <div class="controls" aria-label="Simulate a signal" hidden>
-        <button type="button" data-send="twist" aria-pressed="false">Wrist twist</button>
-        <button type="button" data-send="thump" aria-pressed="false">Double thump</button>
-        <button type="button" data-send="mic" aria-pressed="false">Mic input</button>
-        <button type="button" data-send="light" aria-pressed="false">Room light</button>
-        <button type="button" data-send="midi" aria-pressed="false">MIDI E3</button>
-      </div>
-      <ul class="devices" role="list">
-        <li><div class="node"><span class="scope" aria-hidden="true"></span><strong>Motion sensor</strong><small>ESP32-C3 + MPU6050</small><span>6-axis IMU · 200 Hz sample / 100 Hz transmit</span></div><span class="wire input" aria-hidden="true"></span></li>
-        <li><div class="node"><span class="scope audio" aria-hidden="true"></span><strong>Wireless mic</strong><small>ESP32-C3 + MAX4466</small><span>8 kHz audio stream</span></div><span class="wire input" aria-hidden="true"></span></li>
-        <li><div class="node"><span class="scope light" aria-hidden="true"></span><strong>Room-light sensor</strong><small>XIAO ESP32-C3 + TEMT6000</small><span>Ambient light · 40 ms updates</span></div><span class="wire input" aria-hidden="true"></span></li>
-      </ul>
-      <p class="radio">ESP-NOW broadcast · channel 1</p>
-      <div class="routes">
-        <div class="route"><span class="wire" aria-hidden="true"></span><div class="node"><strong>Gray tubes / rope</strong><small>WRIST MOTION → LED PULSES</small><span>Force sets intensity. Direction sets travel.</span></div></div>
-        <div class="route"><span class="wire" aria-hidden="true"></span><div class="node"><strong>ESP32-S3 → Ableton Live</strong><small>USB AUDIO 48 kHz + USB MIDI</small><span>Mic audio + wrist gesture cues</span></div></div>
-        <div class="route"><span class="wire" aria-hidden="true"></span><div class="node"><strong>Spine</strong><small>WS2812B · FASTLED</small><span>Double thump → red burst<br>Room light → glow level</span></div></div>
-      </div>
-      <p class="cue">Ableton MIDI E3 → ESP32-S3 → ESP-NOW → metal light burst</p>
-      <p class="status" role="status"></p>
-    </section>
-    <figure class="hardware">
-      <h2>Hardware &amp; stage layout</h2>
-      <a href="deformative-signal/deformative_signal.drawio.svg">
-        <img src="deformative-signal/deformative_signal.drawio.svg"
-          width="4400" height="4180" loading="lazy"
-          alt="Full stage diagram showing wearable sensors, wireless routing, and LED hardware.">
-      </a>
-      <figcaption>Open the drawing to zoom into the wiring and device labels.</figcaption>
+    <a class="back" href="deformative-signal/">Deformative Signal</a>
+    <figure class="pose" aria-labelledby="title">
+      <img src="deformative-signal/figure.png" width="406" height="614"
+        alt="Figure in a pose with sensor patches on the arms and torso" fetchpriority="high">
+      <figcaption><h1 id="title">Wireless Sensing</h1></figcaption>
     </figure>
-  </main>
-  <script>
-    const diagram = document.querySelector('.schematic');
-    const controls = diagram.querySelector('.controls');
-    const status = diagram.querySelector('.status');
-    const nodes = [...diagram.querySelectorAll('.devices .node'), diagram.querySelector('.radio'),
-      ...diagram.querySelectorAll('.routes .node'), diagram.querySelector('.cue')];
-    const routes = {
-      twist: [[0, 3, 4], 'Wrist IMU → radio → traveling LED pulse'],
-      thump: [[0, 3, [5, 6]], 'Double thump → spine flash + Ableton MIDI cue'],
-      mic: [[1, 3, 5], '8 kHz mic stream → radio → 48 kHz USB audio'],
-      light: [[2, 3, 6], 'Light sensor → radio → spine glow level'],
-      midi: [[5, 3, 7], 'Ableton E3 → ESP32-S3 → metal light burst'],
-    };
-    let pending = [];
-    controls.hidden = false;
-    status.textContent = 'Choose a signal to trace.';
-    controls.addEventListener('click', event => {
-      const button = event.target.closest('button[data-send]');
-      if (!button) return;
 
-      pending.forEach(clearTimeout);
-      controls.querySelectorAll('button').forEach(control =>
-        control.setAttribute('aria-pressed', String(control === button)));
-      nodes.forEach(node => {
-        node.dataset.signal = '';
-        node.classList.remove('active');
-      });
-      const [steps, message] = routes[button.dataset.send];
-      const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
-      pending = steps.map((step, index) => setTimeout(() => {
-        [step].flat().forEach(node => nodes[node].classList.add('active'));
-      }, index * delay));
-      status.textContent = message;
-    });
-  </script>
+    <div class="flow" aria-label="Signal flow">
+      <section class="step">
+        <p class="label">Body → radio</p>
+        <h2>Motion sensor</h2>
+        <svg class="trace" viewBox="0 0 300 50" aria-hidden="true"><path d="M0 28h54l12-10 12 18 14-33 15 45 15-27 12 7h166"/></svg>
+        <p>ESP32-C3 + MPU6050 · 6-axis IMU<br>200 Hz sensing → 100 Hz ESP-NOW stream</p>
+      </section>
+
+      <section class="step light">
+        <p class="label">Radio → light</p>
+        <h2>LED pulses</h2>
+        <svg class="trace" viewBox="0 0 300 50" aria-hidden="true"><path d="M0 40h25l15-30 15 30h55l15-30 15 30h55l15-30 15 30h75"/></svg>
+        <p>Wrist motion → traveling pulses in tubes and rope<br>Double thump → red flash on the WS2812B spine</p>
+      </section>
+
+      <section class="step music">
+        <p class="label">Radio → USB → Ableton Live</p>
+        <h2>Sound &amp; MIDI</h2>
+        <svg class="trace" viewBox="0 0 300 50" aria-hidden="true"><path d="M0 25h18l8-12 10 28 12-38 12 45 12-36 12 27 12-18 10 4h194"/></svg>
+        <p>MAX4466 mic + wrist gestures → ESP32-S3<br>48 kHz USB audio + MIDI → Ableton Live</p>
+        <p class="label">Ableton E3 → radio → metal light burst</p>
+      </section>
+    </div>
+    <p class="details"><a href="deformative-signal/deformative_signal.drawio.svg">Open the full hardware diagram</a></p>
+  </main>
 </body>
 </html>
