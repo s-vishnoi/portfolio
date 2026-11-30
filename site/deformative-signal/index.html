@@ -67,6 +67,18 @@
       object-fit: contain;
       background: #080a07;
     }
+    .photo-grid.is-magnifying img { cursor: none; }
+    .photo-lens {
+      position: fixed;
+      z-index: 1;
+      width: 8rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--signal);
+      background: #080a07 no-repeat;
+      box-shadow: 0 0 .75rem #080a0780;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
     .work-section p { max-width: 68ch; font: 1rem/1.7 var(--instrument-type); }
     .work-section a { color: #a1efdd; }
     .collaborators {
@@ -119,9 +131,9 @@
         <a href="pics/IMG_0321.jpg"><img src="pics/IMG_0321.jpg" alt="Deformative Signal project documentation" loading="lazy"></a>
         <a href="pics/IMG_7685%202.jpg"><img src="pics/IMG_7685%202.jpg" alt="Deformative Signal project documentation" loading="lazy"></a>
         <a href="pics/DSC_0375_Original%202.jpg"><img src="pics/DSC_0375_Original%202.jpg" alt="Deformative Signal project documentation" loading="lazy"></a>
-        <a href="pics/P1030615.JPG"><img src="pics/P1030615.JPG" alt="Deformative Signal project documentation" loading="lazy"></a>
         <a href="pics/P1030611.JPG"><img src="pics/P1030611.JPG" alt="Deformative Signal project documentation" loading="lazy"></a>
         <a href="pics/IMG_0083%202.JPG"><img src="pics/IMG_0083%202.JPG" alt="Deformative Signal project documentation" loading="lazy"></a>
+        <a href="pics/IMG_5409.jpeg"><img src="pics/IMG_5409.jpeg" alt="Deformative Signal project documentation" loading="lazy"></a>
       </div>
     </section>
 
@@ -150,5 +162,48 @@
       </div>
     </section>
   </main>
+  <script>
+    const gallery = document.querySelector('.photo-grid');
+    const lens = document.createElement('div');
+    lens.className = 'photo-lens';
+    lens.hidden = true;
+    lens.setAttribute('aria-hidden', 'true');
+    document.body.append(lens);
+
+    function hideLens() {
+      lens.hidden = true;
+      gallery.classList.remove('is-magnifying');
+    }
+
+    gallery.addEventListener('pointermove', event => {
+      const photo = event.target;
+      if (event.pointerType !== 'mouse' || !(photo instanceof HTMLImageElement) || !photo.naturalWidth) {
+        hideLens();
+        return;
+      }
+
+      const box = photo.getBoundingClientRect();
+      const scale = Math.min(box.width / photo.naturalWidth, box.height / photo.naturalHeight);
+      const width = photo.naturalWidth * scale;
+      const height = photo.naturalHeight * scale;
+      const x = event.clientX - box.left - (box.width - width) / 2;
+      const y = event.clientY - box.top - (box.height - height) / 2;
+      if (x < 0 || x > width || y < 0 || y > height) {
+        hideLens();
+        return;
+      }
+
+      const zoom = 2.5;
+      lens.style.left = `${event.clientX}px`;
+      lens.style.top = `${event.clientY}px`;
+      lens.style.backgroundImage = `url(${JSON.stringify(photo.currentSrc)})`;
+      lens.style.backgroundSize = `${width * zoom}px ${height * zoom}px`;
+      lens.style.backgroundPosition = `calc(4rem - ${x * zoom}px) calc(4rem - ${y * zoom}px)`;
+      lens.hidden = false;
+      gallery.classList.add('is-magnifying');
+    });
+    gallery.addEventListener('pointerleave', hideLens);
+    window.addEventListener('scroll', hideLens, { passive: true });
+  </script>
 </body>
 </html>
