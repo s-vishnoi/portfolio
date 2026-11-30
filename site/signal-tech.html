@@ -16,7 +16,21 @@
       min-height: 85svh; display: grid; place-items: center; align-content: center;
       gap: 1rem; text-align: center; margin: 0;
     }
-    .pose img { display: block; width: auto; height: min(60svh, 34rem); max-width: 100%; object-fit: contain; }
+    .pose-layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+      align-items: center; gap: clamp(.75rem, 3vw, 2.5rem); width: 100%;
+    }
+    .pose img { grid-column: 2; grid-row: 1; display: block; width: auto; height: min(60svh, 34rem); max-width: 100%; object-fit: contain; }
+    .callouts { display: grid; gap: clamp(1rem, 8vh, 4rem); text-align: left; }
+    .callouts:first-of-type { grid-column: 1; grid-row: 1; text-align: right; }
+    .callouts:last-of-type { grid-column: 3; grid-row: 1; }
+    .callout { margin: 0; padding-top: .55rem; border-top: 1px solid #54665b; }
+    .callout span { display: block; color: var(--signal); font-size: .875rem; }
+    @media (max-width: 680px) {
+      .pose-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pose img { grid-column: 1 / -1; justify-self: center; height: min(44svh, 24rem); }
+      .callouts:first-of-type, .callouts:last-of-type { grid-column: auto; grid-row: 2; gap: 1rem; text-align: left; }
+    }
     h1, h2 { font-weight: 500; line-height: 1.05; letter-spacing: -.06em; margin: 0; }
     h1 { font-size: clamp(2rem, 6vw, 5.5rem); }
     h2 { font-size: clamp(2rem, 5vw, 4.25rem); }
@@ -52,8 +66,18 @@
   <main>
     <a class="back" href="deformative-signal/">Deformative Signal</a>
     <figure class="pose" aria-labelledby="title">
-      <img src="deformative-signal/figure.png" width="406" height="614"
-        alt="Figure in a pose with sensor patches on the arms and torso" fetchpriority="high">
+      <div class="pose-layout">
+        <img src="deformative-signal/figure.png" width="406" height="614"
+          alt="Figure in a pose with sensor patches on the arms and torso" fetchpriority="high">
+        <div class="callouts">
+          <p class="callout">Motion sensor<span>MPU6050 · 6-axis IMU</span></p>
+          <p class="callout">Wireless stream<span>ESP32-C3 · ESP-NOW</span></p>
+        </div>
+        <div class="callouts">
+          <p class="callout">Stage lighting<span>Wrist motion → LED pulses</span></p>
+          <p class="callout">Live sound<span>ESP32-S3 → USB audio + MIDI</span></p>
+        </div>
+      </div>
       <figcaption><h1 id="title">Wireless Sensing</h1></figcaption>
     </figure>
 
