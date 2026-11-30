@@ -3,52 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>Vision &amp; Sound | Vishnoi</title>
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="css/vision-sound.css">
-  <script src="js/gallery-life.js" defer></script>
+  <link rel="stylesheet" href="css/art-body-map.css">
 </head>
 <body>
-  <header class="masthead">
-    <a href="index.html">Vishnoi</a>
-    <h1>Vision &amp; Sound</h1>
-  </header>
-
-  <main class="gallery" aria-label="Projects">
-    <a class="feature" href="deformative-signal/index.html">
-      <img src="deformative-signal/IMG_5383.jpg" alt="Deformative Signal performance" fetchpriority="high">
-      <h2>Deformative Signal</h2>
-    </a>
-
-    <a class="project system" href="sensor-system.html">
-      <h2>Signal System</h2>
-      <div class="system-image">
-        <img src="deformative-signal/figure.png" alt="Figure wearing motion sensors" loading="lazy">
-      </div>
-    </a>
-
-    <article class="project">
-      <h2>Cellular Automata</h2>
-      <div class="life">
-        <canvas id="life-canvas" width="960" height="480" tabindex="0" aria-label="Game of Life. Draw with left click or touch, erase with right click. Space plays or pauses, C clears, V toggles Void Seed."></canvas>
-      </div>
-      <div class="life-controls">
-        <button id="life-toggle" class="life-button" type="button" aria-label="Play Game of Life"></button>
-        <span id="life-status">Live Cells: 0</span>
-      </div>
-    </article>
-
-    <article class="project">
-      <h2>Experimental Video</h2>
-    </article>
-
-    <article class="project">
-      <h2>Sound</h2>
-      <div class="sound">
-        <audio src="THE_TIME.mp3" controls preload="none" aria-label="The Time"></audio>
-        <a href="https://vishnoi.bandcamp.com/album/beyond-linguistic">Bandcamp</a>
-      </div>
-    </article>
+  <main class="body-map art-index" aria-label="Vision and Sound">
+    <div class="specimen">
+      <img class="figure" src="deformative-signal/figure.png" width="406" height="614"
+        alt="A figure with sensor patches on its arms and torso" fetchpriority="high">
+      <nav class="art-categories" aria-label="Art categories">
+        <a class="category" href="sensor-system.html">Wearable Tech</a>
+        <a class="category" href="cellular-automata.html">Installations</a>
+        <a class="category" href="deformative-signal/index.html">Live Performance</a>
+      </nav>
+    </div>
   </main>
 </body>
 </html>

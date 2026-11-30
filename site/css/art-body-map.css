@@ -1,0 +1,119 @@
+:root {
+  --field: #161714;
+  --signal: #e1ddce;
+  --trace: #656359;
+  --instrument-type: ui-monospace, monospace;
+  --art-serif: "Iowan Old Style", Baskerville, Georgia, serif;
+}
+
+body:has(.body-map) {
+  margin: 0;
+  color: var(--signal);
+  background: var(--field);
+}
+
+.body-map { min-height: 100svh; }
+
+.art-index {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 6vw, 6rem);
+  box-sizing: border-box;
+  background: #eeeae0;
+  color: #292821;
+}
+
+.specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .74fr);
+  align-items: center;
+  gap: clamp(2rem, 9vw, 9rem);
+  width: min(100%, 65rem);
+}
+
+.figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 76svh;
+  object-fit: contain;
+  filter: drop-shadow(0 1.5rem 2rem #3a33252e);
+}
+
+.category {
+  display: block;
+  padding: .55em 0;
+  color: inherit;
+  font: 400 clamp(1.65rem, 3.5vw, 3.5rem)/1.08 var(--art-serif);
+  text-decoration: none;
+}
+
+.category:is(:hover, :focus-visible) {
+  color: #69422c;
+  font-style: italic;
+}
+
+.category:focus-visible,
+.home-art-patch.vision-sound-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+body[data-page="about"] h1.artist-name {
+  color: #f0eadc;
+  font-size: clamp(4rem, 12vw, 13rem) !important;
+  line-height: .88;
+  transform: none !important;
+  animation: none;
+}
+
+body[data-page="about"] .about-text > p.story-beat {
+  font-family: var(--art-serif);
+  font-size: clamp(1.65rem, 2.6vw, 2.8rem) !important;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0 !important;
+  line-height: 1.25 !important;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+body[data-page="about"] .about-work-card {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  background: none;
+}
+
+body[data-page="about"] #gradient-frame,
+body[data-page="about"] .film-grain,
+body[data-page="about"] .skills-marquee,
+body[data-page="about"] .nav-bike-wheel,
+body[data-page="about"] #cursor-img,
+body[data-page="about"] #btn-main-home { display: none; }
+
+body[data-page="about"],
+body[data-page="about"] * { cursor: auto !important; }
+body[data-page="about"] a,
+body[data-page="about"] a * { cursor: pointer !important; }
+
+.home-art-patch.vision-sound-btn {
+  padding: .65rem 0;
+  color: #f0eadc;
+  font: 400 clamp(1rem, 1.7vw, 1.6rem)/1.1 var(--art-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  animation: none;
+}
+
+.home-art-patch.vision-sound-btn:hover {
+  transform: none !important;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .specimen { grid-template-columns: 1fr; gap: 1.25rem; max-width: 25rem; }
+  .figure { max-height: 52svh; }
+  .home-art-patch.vision-sound-btn { top: 1rem; right: 1rem; }
+}

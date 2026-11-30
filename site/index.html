@@ -249,15 +249,7 @@
             z-index: 9000;
             animation: cycleColors 3s infinite linear;
             pointer-events: auto;
-            opacity: 0;
-            transform: scale(0.9);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out, text-shadow 0.25s ease;
-        }
-
-        /* Show once intro is ready */
-        body.intro-ready .vision-sound-btn {
-            opacity: 1;
-            transform: scale(1);
+            transition: transform 0.8s ease-out, text-shadow 0.25s ease;
         }
 
         .vision-sound-btn:hover {
@@ -395,13 +387,11 @@
             z-index: 20;
             transform: scaleX(1.4);
             transform-origin: left top;
-            animation:
-                nameReveal 1.15s cubic-bezier(0.2, 0.85, 0.25, 1) 0.65s both,
-                colorRapidFlash 5s infinite linear 1.0s;
+            animation: colorRapidFlash 5s infinite linear;
         }
 
         h1.artist-name::after {
-            content: "";
+            content: none;
             position: absolute;
             top: 0.05em;
             bottom: 0.08em;
@@ -561,25 +551,6 @@
 
             animation: none;
             opacity: 1;
-        }
-
-        body.returning-about .about-text {
-            opacity: 1;
-            animation: none;
-        }
-
-        body:not(.returning-about):not(.intro-text-ready) .about-text> :not(.artist-name) {
-            opacity: 0 !important;
-            filter: blur(3px);
-            transform: translateY(18px);
-            pointer-events: none;
-        }
-
-        body:not(.returning-about) .about-text> :not(.artist-name) {
-            transition:
-                opacity 1.9s ease,
-                filter 1.9s ease,
-                transform 1.9s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .about-text.is-typing {
@@ -1274,21 +1245,6 @@
             }
         }
 
-        body:not(.returning-about) .skills-marquee,
-        body:not(.returning-about) .nav-container.home-only {
-            transition:
-                opacity 1.9s ease,
-                filter 1.9s ease,
-                transform 1.9s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        body:not(.returning-about):not(.intro-ready) .skills-marquee,
-        body:not(.returning-about):not(.intro-ready) .nav-container.home-only {
-            opacity: 0 !important;
-            filter: blur(4px) saturate(0.65) !important;
-            pointer-events: none;
-        }
-
         /* Unique colors per item will be handled by nth-child or specific classes */
         .text-btn[data-index="1"] {
             animation-delay: 0s;
@@ -1476,30 +1432,11 @@
         }
     </style>
     <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/editorial-type.css">
+    <link rel="stylesheet" href="css/art-body-map.css">
 </head>
 
 <body data-page="about">
-    <script>
-        const isReturningAbout = new URLSearchParams(window.location.search).get('return') === 'about';
-        const reduceIntroMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (isReturningAbout) {
-            document.body.classList.add('returning-about');
-        }
-
-        if (isReturningAbout || reduceIntroMotion) {
-            document.body.classList.add('intro-text-ready');
-            document.body.classList.add('intro-ready');
-        } else {
-            window.setTimeout(() => {
-                document.body.classList.add('intro-text-ready');
-            }, 2200);
-
-            window.setTimeout(() => {
-                document.body.classList.add('intro-ready');
-            }, 3900);
-        }
-    </script>
     <div class="skills-marquee" aria-hidden="true">
         <div class="skills-marquee-text">
             LARGE DATA &nbsp;&nbsp;✦&nbsp;&nbsp; URBAN SCALING MODELS &nbsp;&nbsp;✦&nbsp;&nbsp; COMPLEXITY
@@ -1529,7 +1466,7 @@
     <div id="cursor-img"></div>
 
     <!-- Vision & Sound Portal Link (Upper Right) -->
-    <a href="vision-sound.html" id="btn-vision-sound" class="vision-sound-btn" data-portal-link>vision and sound art</a>
+    <a href="vision-sound.html" id="btn-vision-sound" class="vision-sound-btn home-art-patch" data-portal-link>vision and sound art</a>
 
     <div class="container">
         <div class="about-text">
