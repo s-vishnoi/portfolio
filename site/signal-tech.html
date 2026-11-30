@@ -46,9 +46,25 @@
     }
     .work-section { padding: 2rem 0 4rem; }
     .work-section > h2:not(.gallery-title) { font-size: clamp(1.25rem, 3vw, 2rem); }
-    .devices { list-style: none; padding: 0; margin: 1.5rem 0 0; }
-    .devices li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .5rem 1.5rem; border-top: 1px solid #718278; padding: .9rem 0; }
-    .devices strong { color: #a1efdd; }
+    .workflow { margin-top: 1.5rem; padding: clamp(.75rem, 3vw, 2rem); background: #101510; border: 1px solid #54665b; }
+    .signal-node { padding: .7rem 1rem; border: 1px solid #64776b; background: #161f19; }
+    .signal-node strong, .signal-node span { display: block; }
+    .signal-node span { color: #a1efdd; font-size: .875rem; }
+    .signal-trunk { width: min(100%, 28rem); margin: auto; text-align: center; }
+    .signal-branches, .signal-feedback { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .signal-branches { border-top: 1px solid #64776b; }
+    .signal-feedback { margin-top: 1.25rem; }
+    .signal-wire { display: block; width: 1px; height: 1.25rem; margin: auto; background: #64776b; }
+    .workflow[data-active] [data-hop] { border-color: #a1efdd; }
+    .send-signal { font: inherit; background: #161f19; color: #a1efdd; border: 1px solid #64776b; padding: .45rem .75rem; cursor: pointer; margin-top: 1.2rem; }
+    .send-signal:focus-visible { outline: 2px solid #a1efdd; outline-offset: 3px; }
+    .signal-status { font-size: .875rem; color: #a1efdd; margin: .65rem 0 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .workflow[data-active] [data-hop] { animation: trace-signal .65s ease-out both; animation-delay: var(--delay, 0ms); }
+      @keyframes trace-signal {
+        35% { background: var(--pulse-color, #315c45); box-shadow: 0 0 1.15rem var(--pulse-color, #a1efdd44); }
+      }
+    }
     .firmware { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
     .firmware figure { margin: 0; min-width: 0; }
     .firmware figcaption { margin-bottom: .5rem; color: var(--signal); font-size: .875rem; }
@@ -62,7 +78,7 @@
     .photo-grid span { display: block; margin: .55rem 0 .7rem; font-size: .875rem; }
     a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
     @media (max-width: 700px) {
-      .devices li { grid-template-columns: 1fr; }
+      .signal-feedback { grid-template-columns: 1fr; }
       .firmware { grid-template-columns: 1fr; }
       .photo-grid a { grid-column: span 6; }
     }
@@ -99,14 +115,31 @@
       <figcaption><h1 id="title">Wireless Sensing</h1></figcaption>
     </figure>
     <section class="work-section" aria-labelledby="devices">
-      <h2 id="devices">Custom devices &amp; bridges</h2>
-      <ul class="devices" role="list">
-        <li><strong>Wireless motion sensing</strong><span>An ESP32-C3 reads the MPU6050 wrist IMU at 200 Hz, capturing direction, force, and twist.</span></li>
-        <li><strong>Routerless broadcast</strong><span>ESP-NOW sends a 100 Hz motion stream to multiple receivers without a venue Wi-Fi network.</span></li>
-        <li><strong>Ableton MIDI bridge</strong><span>Wrist taps and shakes trigger MIDI notes over USB. Ableton can send cues back to fire bursts of light.</span></li>
-        <li><strong>TouchDesigner lighting bridge</strong><span>TouchDesigner renders RGB frames. The ESP32-S3 relays them from USB serial to the LED controllers.</span></li>
-        <li><strong>Chip-to-chip lighting</strong><span>The wrist talks directly to the tube, rope, and spine controllers. A twist sends a traveling pulse. Two hard taps fire a red burst.</span></li>
-      </ul>
+      <h2 id="devices">Signal flow</h2>
+      <div class="workflow">
+        <div class="signal-trunk">
+          <div class="signal-node" data-hop><strong>Wrist IMU</strong><span>MPU6050 + ESP32-C3 · 200 Hz</span></div>
+          <span class="signal-wire" aria-hidden="true"></span>
+          <div class="signal-node" data-hop style="--delay: 160ms"><strong>ESP-NOW broadcast</strong><span>100 Hz motion + gesture events · no router</span></div>
+          <span class="signal-wire" aria-hidden="true"></span>
+        </div>
+        <div class="signal-branches">
+          <div>
+            <span class="signal-wire" aria-hidden="true"></span>
+            <div class="signal-node" data-hop style="--delay: 320ms; --pulse-color: #792c32"><strong>Direct to LEDs</strong><span>ESP32 receivers · tubes, rope, spine</span></div>
+          </div>
+          <div>
+            <span class="signal-wire" aria-hidden="true"></span>
+            <div class="signal-node" data-hop style="--delay: 320ms"><strong>Into Ableton</strong><span>ESP32-S3 → USB MIDI → sound cues</span></div>
+          </div>
+        </div>
+        <div class="signal-feedback">
+          <div class="signal-node"><strong>Ableton → light bursts</strong><span>MIDI E3 → S3 radio → rope + metal</span></div>
+          <div class="signal-node"><strong>TouchDesigner → LED frames</strong><span>RGB → USB serial → S3 radio → LEDs</span></div>
+        </div>
+        <button class="send-signal" type="button" hidden>Send a double thump</button>
+        <p class="signal-status" role="status" hidden></p>
+      </div>
       <div class="firmware" aria-label="Firmware excerpts">
         <figure>
           <figcaption>Arduino C++ · Wrist sensor · sensor_wrist.ino</figcaption>
@@ -150,6 +183,19 @@ if (status == 0x90 &amp;&amp; note == AUDIOSYNC_NOTE &amp;&amp; velocity &gt; 0)
     </section>
   </main>
   <script>
+    const workflow = document.querySelector('.workflow');
+    const send = workflow.querySelector('.send-signal');
+    const signalStatus = workflow.querySelector('.signal-status');
+    let signalCount = 0;
+    send.hidden = false;
+    send.addEventListener('click', () => {
+      workflow.removeAttribute('data-active');
+      void workflow.offsetWidth;
+      workflow.setAttribute('data-active', '');
+      signalStatus.hidden = false;
+      signalStatus.textContent = `Cue ${++signalCount} · Spine flashes red. Ableton receives MIDI C3.`;
+    });
+
     const gallery = document.querySelector('.photo-grid');
     const lens = document.createElement('div');
     lens.className = 'photo-lens';
