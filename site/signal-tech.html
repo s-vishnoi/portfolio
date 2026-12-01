@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>Wireless Sensing | Deformative Signal</title>
   <link rel="stylesheet" href="signal-transition.css">
+  <script src="signal-avatar.js" defer></script>
   <style>
     :root { color-scheme: dark; --ink: #e1ddce; --signal: #c0dbcd; }
     body { margin: 0; color: var(--ink); background: #151613; isolation: isolate; font: 1rem/1.55 ui-monospace, monospace; }
@@ -69,6 +70,20 @@
       text-align: center;
     }
     .work-section { padding: 2rem 0 4rem; }
+    .avatar-demo { width: min(100%, 47rem); margin: 0 auto 2rem; text-align: center; }
+    .avatar-demo button {
+      border: 0; background: none; color: var(--signal); padding: .5rem;
+      font: inherit; text-decoration: underline; text-underline-offset: .25em; cursor: pointer;
+    }
+    .avatar-demo button:focus-visible, #avatar-canvas:focus-visible { outline: 2px solid var(--signal); }
+    #avatar-container { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #040404; }
+    #avatar-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #sound-help-btn { position: absolute; inset: .4rem .6rem auto auto; }
+    .sound-flow-popup { display: none; position: absolute; inset: 2.5rem .6rem auto auto; padding: .75rem; max-width: 85%; background: #0c110e; text-align: left; }
+    .sound-flow-popup.active { display: block; }
+    .keys-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem .75rem; margin-top: .75rem; font-size: .875rem; }
+    .key-tag.active, .movement-btn.active { color: #f0fff7; text-shadow: 0 0 .8rem var(--signal); }
+    .avatar-demo p { margin: .45rem 0; }
     .photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.6rem, 1.5vw, 1.2rem); }
     .photo-grid a { grid-column: span 4; text-decoration: none; }
     .photo-grid a:nth-child(-n+2) { grid-column: span 6; }
@@ -135,6 +150,25 @@
       </div>
       <figcaption><h1 id="title">Wireless Sensing</h1></figcaption>
     </figure>
+    <section class="avatar-demo" aria-label="Interactive proof of concept">
+      <button id="avatar-activate-btn" type="button">Play proof of concept · sound on</button>
+      <div id="avatar-workspace" hidden>
+        <div id="avatar-container">
+          <canvas id="avatar-canvas" tabindex="0" aria-label="Interactive body synth. Drag joints or hold keys 1 to 6."></canvas>
+          <button id="sound-help-btn" type="button" aria-label="Sound generation flow">?</button>
+          <div id="sound-flow-popup" class="sound-flow-popup" aria-hidden="true">
+            <p>Joint motion → body geometry → synthesized sound and light.</p>
+          </div>
+        </div>
+        <div class="keys-legend">
+          <span id="tag-1">1 Neck</span><span id="tag-2">2 Left leg</span><span id="tag-3">3 Right leg</span>
+          <span id="tag-4">4 Left arm</span><span id="tag-5">5 Right arm</span><span id="tag-6">6 Spine</span>
+          <span id="tag-shift">Shift Amplify</span><span id="tag-r">R Reset</span>
+          <button id="random-btn" class="movement-btn" type="button">Random</button>
+          <button id="spin-btn" class="movement-btn" type="button">Spin</button>
+        </div>
+      </div>
+    </section>
     <section class="work-section" aria-label="Project photos">
       <div class="photo-grid">
         <a href="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg"><img src="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg" alt="USB-C microcontroller held in a soldering jig" loading="lazy"></a>
