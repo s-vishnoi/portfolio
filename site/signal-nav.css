@@ -1,3 +1,45 @@
+:root {
+  color-scheme: dark;
+  --art-code: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --art-field: #171a1b;
+  --art-ink: #e7e5df;
+  --art-muted: #a0aaa5;
+  --art-accent: #b7cfbf;
+  --instrument-type: var(--art-code);
+}
+
+body {
+  background-color: var(--art-field);
+  color: var(--art-ink);
+  font-family: var(--art-code);
+}
+
+:is(h1, h2, h3, pre, code, button) { font-family: var(--art-code); }
+a, .work-section a { color: var(--art-accent); }
+
+#gallery-heading,
+.watch-link + h1 {
+  font: 500 clamp(2rem, 5vw, 4.5rem)/1.13 var(--art-code);
+  letter-spacing: -.055em;
+  color: var(--art-ink);
+}
+
+.pose h1,
+.callout summary span { color: var(--art-accent); }
+
+.code-pop {
+  color: var(--art-accent);
+  background: #111617;
+}
+
+.code-pop pre,
+.terminal-trace { font-family: var(--art-code); }
+.terminal-trace, .title-prompt { color: var(--art-muted); }
+
+a:focus-visible,
+.callout summary:focus-visible,
+.video-actions button:focus-visible { outline-color: var(--art-accent); }
+
 .signal-nav {
   position: sticky;
   top: 0;
@@ -9,20 +51,20 @@
   width: min(92%, 78rem);
   margin: 0 auto;
   padding: .85rem 0;
-  background: #161714ed;
+  background: #171a1bed;
   backdrop-filter: blur(10px);
-  font: .875rem/1.5 ui-monospace, monospace;
+  font: .875rem/1.5 var(--art-code);
 }
 
 .signal-nav a {
   color: inherit;
-  text-decoration-color: #85958b;
+  text-decoration-color: var(--art-muted);
   text-underline-offset: .24em;
 }
 
 .signal-nav a:hover,
-.signal-nav a:focus-visible { color: #a1efdd; }
-.signal-nav [aria-current="page"] { color: #a1efdd; }
+.signal-nav a:focus-visible { color: var(--art-accent); }
+.signal-nav [aria-current="page"] { color: var(--art-accent); }
 .signal-nav .signal-home { margin-inline-end: .35rem; }
 
 @media (max-width: 440px) {
