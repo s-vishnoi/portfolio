@@ -20,13 +20,20 @@
     .youtube-player iframe { min-height: 200px; }
     a { color: #a1efdd; }
     .watch-link { margin: .75rem 0 0; text-align: right; font-size: .875rem; }
-    .photo-grid:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
-    .instagram { margin: clamp(2rem, 6vw, 5rem) auto 0; width: min(100%, 34rem); text-align: center; font-size: .875rem; }
+    main .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .instagram {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+      align-items: start; gap: 1rem; margin: clamp(2rem, 6vw, 5rem) auto 0;
+      text-align: center; font-size: .875rem;
+    }
     .instagram a { text-underline-offset: .25em; }
-    .instagram iframe {
+    .instagram :is(iframe, blockquote) {
+      min-width: 0 !important;
       aspect-ratio: auto;
       max-width: 100%;
       margin-inline: auto !important;
+    }
+    .instagram iframe {
       filter: invert(.92) hue-rotate(180deg);
     }
   </style>
@@ -39,7 +46,7 @@
     <a class="signal-home" href="index.html">Home</a>
     <a href="deformative-signal/">Deformative Signal</a>
     <a href="signal-tech.html">Tech</a>
-    <span aria-current="page">VJ</span>
+    <span aria-current="page">Video</span>
   </nav>
   <main>
     <div class="youtube-player">
@@ -51,13 +58,19 @@
     <p class="watch-link"><a href="https://www.youtube.com/watch?v=fpFua45RuFo">Watch the full set on YouTube</a></p>
     <h1>Experimental Video</h1>
     <div class="photo-grid">
+        <a href="vj/IMG_9786.jpg"><img src="vj/IMG_9786.jpg" alt="Public Option event flyer crediting visuals by Vishangel" loading="lazy"></a>
         <video src="vj/IMG_9037.mp4" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="VJ set documentation video"></video>
       </div>
     <section class="instagram" aria-label="Instagram posts">
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/vishangel__/" data-instgrm-version="14">
-        <a href="https://www.instagram.com/vishangel__/">@vishangel__ on Instagram</a>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgYwUX8xv-X/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/p/DgYwUX8xv-X/">Instagram post by @vishangel__</a>
       </blockquote>
-      <p><a href="https://www.instagram.com/vishangel__/">View original posts on Instagram</a></p>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgYijzTAi1A/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/p/DgYijzTAi1A/">Instagram post by @vishangel__</a>
+      </blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgWB7b8RsJ9/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/p/DgWB7b8RsJ9/">Instagram post by @vishangel__</a>
+      </blockquote>
     </section>
   </main>
   <script async src="https://www.instagram.com/embed.js"></script>
