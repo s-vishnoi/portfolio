@@ -1,3 +1,17 @@
+const playbackIcons = {
+  play: '<path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
+  sound: '<path d="M3 9v6h4l5 4V5L7 9H3zm12-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  muted: '<path d="M3 9v6h4l5 4V5L7 9H3zm13 0 5 6m0-6-5 6"/>',
+};
+
+function setPlaybackIcon(button, icon, label) {
+  if (button.getAttribute('aria-label') === label) return;
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${playbackIcons[icon]}</svg>`;
+}
+
 function addPlaybackControls(container, player, { silent = false } = {}) {
   const controls = document.createElement('div');
   controls.className = 'video-actions';
@@ -20,8 +34,12 @@ function addPlaybackControls(container, player, { silent = false } = {}) {
   });
 
   function sync() {
-    playback.textContent = player.isPlaying() ? 'Pause' : 'Play';
-    if (audio) audio.textContent = player.isMuted() ? 'Sound on' : 'Sound off';
+    const playing = player.isPlaying();
+    setPlaybackIcon(playback, playing ? 'pause' : 'play', playing ? 'Pause video' : 'Play video');
+    if (audio) {
+      const muted = player.isMuted();
+      setPlaybackIcon(audio, muted ? 'muted' : 'sound', muted ? 'Unmute video' : 'Mute video');
+    }
   }
 
   sync();

@@ -14,13 +14,17 @@
 .video-actions { display: flex; justify-content: flex-end; gap: .35rem; }
 .loop-player .video-actions { position: absolute; z-index: 1; top: .4rem; right: .4rem; }
 .video-actions button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 0;
-  padding: .3rem .5rem;
+  padding: 0;
   background: #080a07dd;
   color: #e1ddce;
-  font: .875rem/1.35 ui-monospace, monospace;
   cursor: pointer;
 }
+.video-actions svg { width: 1.15rem; height: 1.15rem; }
 .video-actions button:focus-visible { outline: 2px solid #a1efdd; outline-offset: 2px; }
 .youtube-player .video-actions { margin-bottom: .5rem; }
 
