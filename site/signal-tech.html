@@ -29,21 +29,21 @@
     main { width: min(92%, 78rem); margin: auto; }
     a { color: var(--signal); }
     .pose {
-      min-height: 85svh; display: grid; place-items: center; align-content: center;
+      min-height: calc(100svh - 3rem); display: grid; place-items: center; align-content: center;
       gap: 1rem; text-align: center; margin: 0;
     }
     .pose-layout {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
       align-items: center; gap: clamp(.75rem, 3vw, 2.5rem); width: 100%;
     }
-    .pose img { grid-column: 2; grid-row: 1; display: block; width: auto; height: min(60svh, 34rem); max-width: 100%; object-fit: contain; }
+    .pose img { grid-column: 2; grid-row: 1; display: block; width: auto; height: min(74svh, 44rem); max-width: min(100%, 44vw); object-fit: contain; }
     .callouts { display: grid; gap: clamp(1rem, 8vh, 4rem); text-align: left; }
     .callouts:first-of-type { grid-column: 1; grid-row: 1; text-align: right; }
     .callouts:last-of-type { grid-column: 3; grid-row: 1; }
     .callout { position: relative; margin: 0; }
-    .callout summary { display: block; cursor: pointer; list-style: none; }
+    .callout summary { display: block; cursor: pointer; list-style: none; font-size: clamp(1.05rem, 2vw, 1.5rem); }
     .callout summary::-webkit-details-marker { display: none; }
-    .callout summary span { display: block; color: var(--signal); font-size: .875rem; }
+    .callout summary span { display: block; color: var(--signal); font-size: clamp(.875rem, 1.25vw, 1.05rem); }
     .callout summary .code-indicator {
       display: inline-block; margin-inline-end: .45em; color: #a7b3aa;
     }
@@ -56,12 +56,17 @@
       .callout:nth-child(2) { --entrance: 1.05s; }
       .callouts:last-of-type .callout:first-child { --entrance: 1.35s; }
       .callouts:last-of-type .callout:nth-child(2) { --entrance: 1.65s; }
+      .work-section:not(:focus-within) { animation: gallery-in .45s 2s ease-out both; }
       @keyframes pose-in {
         from { opacity: 0; clip-path: inset(48% 0 48%); transform: translateY(.75rem); }
         to { opacity: 1; clip-path: inset(0); transform: none; }
       }
       @keyframes label-in {
         from { opacity: 0; transform: translateX(-.4rem); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes gallery-in {
+        from { opacity: 0; transform: translateY(.6rem); }
         to { opacity: 1; transform: none; }
       }
       .callout:nth-child(2) { --hint-delay: 3s; }
@@ -98,7 +103,7 @@
     }
     @media (max-width: 680px) {
       .pose-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pose img { grid-column: 1 / -1; justify-self: center; height: min(44svh, 24rem); }
+      .pose img { grid-column: 1 / -1; justify-self: center; height: min(56svh, 32rem); max-width: 100%; }
       .callouts:first-of-type, .callouts:last-of-type { grid-column: auto; grid-row: 2; gap: 1rem; text-align: left; }
     }
     h1 {
