@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Wireless Sensing | Deformative Signal</title>
+  <title>Real-time sensor tech | Deformative Signal</title>
   <link rel="stylesheet" href="signal-transition.css">
   <style>
     :root { color-scheme: dark; --ink: #e1ddce; --signal: #c0dbcd; }
@@ -52,6 +52,7 @@
     .callout:is([open], :hover) summary .code-indicator { color: #e1f4e7; }
     @media (prefers-reduced-motion: no-preference) {
       .pose img { animation: pose-in .7s .15s cubic-bezier(.2, .8, .3, 1) both; }
+      .pose h1 { animation: type-trace .8s steps(21, end) .7s both; }
       .callout summary:not(:focus-visible) { animation: label-in .28s var(--entrance, .75s) ease-out both; }
       .callout:nth-child(2) { --entrance: 1.05s; }
       .callouts:last-of-type .callout:first-child { --entrance: 1.35s; }
@@ -108,7 +109,7 @@
     }
     h1 {
       margin: 0 0 .35em;
-      font: 500 clamp(1.65rem, 4vw, 3rem)/1.2 ui-monospace, monospace;
+      font: 500 clamp(1.25rem, 4vw, 3rem)/1.2 "SFMono-Regular", Menlo, Consolas, monospace;
       letter-spacing: -.035em;
       text-align: center;
     }
@@ -185,7 +186,7 @@
           </details>
         </div>
       </div>
-      <figcaption><h1 id="title">Wireless Sensing</h1></figcaption>
+      <figcaption><h1 id="title">real-time sensor tech</h1></figcaption>
     </figure>
     <section class="work-section" aria-label="Project photos">
       <div class="photo-grid">
