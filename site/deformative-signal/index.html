@@ -25,10 +25,13 @@
     }
     .work-page.body-map { display: block; padding: 0; }
     .preview {
-      min-height: 100svh;
+      width: min(92%, 78rem);
+      min-height: calc(100svh - 3rem);
+      margin-inline: auto;
       display: grid;
       align-content: center;
-      padding: clamp(1rem, 4vw, 4rem);
+      padding: 1rem 0;
+      box-sizing: border-box;
     }
     .preview video {
       display: block;
@@ -139,6 +142,7 @@
 </head>
 <body>
   <nav class="signal-nav" aria-label="Art projects">
+    <a class="signal-home" href="../index.html">Home</a>
     <span aria-current="page">Deformative Signal</span>
     <a href="../signal-tech.html">Tech</a>
     <a href="../vj.html">VJ</a>

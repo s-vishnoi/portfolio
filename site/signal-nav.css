@@ -1,10 +1,16 @@
 .signal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: .35rem clamp(.9rem, 2.5vw, 1.75rem);
   width: min(92%, 78rem);
-  margin: 1.25rem auto 0;
+  margin: 0 auto;
+  padding: .85rem 0;
+  background: #161714ed;
+  backdrop-filter: blur(10px);
   font: .875rem/1.5 ui-monospace, monospace;
 }
 
@@ -17,3 +23,9 @@
 .signal-nav a:hover,
 .signal-nav a:focus-visible { color: #a1efdd; }
 .signal-nav [aria-current="page"] { color: #a1efdd; }
+.signal-nav .signal-home { margin-inline-end: .35rem; }
+
+@media (max-width: 440px) {
+  .signal-nav { gap: .25rem .75rem; padding-block: .65rem; }
+  .signal-nav .signal-home { margin-inline-end: 0; }
+}
