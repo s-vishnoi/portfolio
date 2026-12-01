@@ -53,7 +53,7 @@
     .callout:is([open], :hover) summary .code-indicator { color: #e1f4e7; }
     @media (prefers-reduced-motion: no-preference) {
       .pose img { animation: pose-in .7s .15s cubic-bezier(.2, .8, .3, 1) both; }
-      .pose h1 { animation: type-trace .8s steps(23, end) .7s both; }
+      .pose h1 { animation: type-trace .8s steps(23, end) .9s both; }
       .callout summary:not(:focus-visible) { animation: label-in .28s var(--entrance, .75s) ease-out both; }
       .callout:nth-child(2) { --entrance: 1.05s; }
       .callouts:last-of-type .callout:first-child { --entrance: 1.35s; }
@@ -151,7 +151,6 @@
   </nav>
   <main>
     <figure class="pose" aria-labelledby="title">
-      <figcaption><h1 id="title"><span class="title-prompt" aria-hidden="true">&gt;</span>real-time sensor tech</h1></figcaption>
       <div class="pose-layout">
         <img src="deformative-signal/figure.png" width="406" height="614"
           alt="Figure in a pose with sensor patches on the arms and torso" fetchpriority="high">
@@ -188,6 +187,7 @@
           </details>
         </div>
       </div>
+      <figcaption><h1 id="title"><span class="title-prompt" aria-hidden="true">&gt;</span>real-time sensor tech</h1></figcaption>
     </figure>
     <section class="work-section" aria-label="Project photos">
       <div class="photo-grid">
