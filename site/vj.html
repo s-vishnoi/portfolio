@@ -19,7 +19,12 @@
     iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
     .youtube-player iframe { min-height: 200px; }
     a { color: #a1efdd; }
-    .watch-link { margin: .75rem 0 0; text-align: right; font-size: .875rem; }
+    .video-credit {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: baseline; gap: .35rem 1rem; margin-top: .75rem;
+    }
+    .video-credit h2 { margin: 0; font-size: 1rem; font-weight: 500; }
+    .watch-link { margin: 0; font-size: .875rem; }
     main .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .instagram {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -54,10 +59,13 @@
     <div class="youtube-player">
       <iframe id="vj-youtube" data-youtube-player
         src="https://www.youtube.com/embed/fpFua45RuFo?feature=oembed&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;enablejsapi=1&amp;loop=1&amp;playlist=fpFua45RuFo"
-        title="VJ set on YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        title="VJ set at Lincoln Hall, Chicago" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-    <p class="watch-link"><a href="https://www.youtube.com/watch?v=fpFua45RuFo">Watch the full set on YouTube</a></p>
+    <div class="video-credit">
+      <h2>lincoln hall, chicago</h2>
+      <p class="watch-link"><a href="https://www.youtube.com/watch?v=fpFua45RuFo">Watch the full set on YouTube</a></p>
+    </div>
     <h1>Experimental Video</h1>
     <div class="photo-grid">
         <a href="vj/IMG_9786.jpg"><img src="vj/IMG_9786.jpg" alt="Public Option event flyer crediting visuals by Vishangel" loading="lazy"></a>
