@@ -17,7 +17,10 @@
     }
     iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
     a { color: #a1efdd; }
+    .instagram { margin-top: 3rem; }
+    .instagram iframe { aspect-ratio: auto; max-width: 100%; }
   </style>
+  <link rel="stylesheet" href="media-grid.css">
 </head>
 <body>
   <main>
@@ -26,6 +29,17 @@
       title="VJ set on YouTube" allow="encrypted-media; picture-in-picture; fullscreen"
       referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     <p><a href="https://www.youtube.com/watch?v=fpFua45RuFo&amp;t=3017s">Watch on YouTube at 50:17</a></p>
+    <div class="photo-grid">
+        <video src="vj/IMG_5592.mp4" controls playsinline preload="metadata" aria-label="VJ set documentation video"></video>
+        <video src="vj/IMG_9018.mp4" controls playsinline preload="metadata" aria-label="VJ set documentation video"></video>
+        <video src="vj/IMG_9037.mp4" controls playsinline preload="metadata" aria-label="VJ set documentation video"></video>
+      </div>
+    <section class="instagram" aria-label="Instagram">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/vishangel__/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/vishangel__/">@vishangel__ on Instagram</a>
+      </blockquote>
+    </section>
   </main>
+  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>

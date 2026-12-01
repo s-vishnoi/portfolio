@@ -1,0 +1,24 @@
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.6rem, 1.5vw, 1.2rem);
+}
+
+.photo-grid > :is(a, video) {
+  grid-column: auto;
+  min-width: 0;
+}
+
+.photo-grid img,
+.photo-grid video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #080a07;
+}
+
+@media (max-width: 700px) {
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -86,9 +86,7 @@
     .avatar-demo p { margin: .45rem 0; }
     .photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.6rem, 1.5vw, 1.2rem); }
     .photo-grid a { grid-column: span 4; text-decoration: none; }
-    .photo-grid a:nth-child(-n+2) { grid-column: span 6; }
     .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #080a07; }
-    .photo-grid a:nth-child(-n+2) img { aspect-ratio: 1; }
     a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
     @media (max-width: 700px) {
       .terminal-trace { inset: 12vh .5rem auto auto; opacity: .12; font-size: .75rem; }
@@ -106,6 +104,7 @@
       transform: translate(-50%, -50%);
     }
   </style>
+  <link rel="stylesheet" href="media-grid.css">
 </head>
 <body>
   <pre class="terminal-trace" aria-hidden="true"><span>if (mpuReady) sampleMotion();</span><span style="--type-delay: 800ms">sendMotion();  // ESP-NOW · CH 1</span><span style="--type-delay: 1600ms">#define AUDIOSYNC_NOTE 64</span><span style="--type-delay: 2400ms">broadcast_audiosync(velocity);</span><span style="--type-delay: 3200ms">FastLED.show();</span></pre>
@@ -174,6 +173,8 @@
         <a href="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg"><img src="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg" alt="USB-C microcontroller held in a soldering jig" loading="lazy"></a>
         <a href="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg"><img src="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg" alt="Two driver modules mounted on a red breakout board" loading="lazy"></a>
         <a href="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png"><img src="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png" alt="Circuit board with a blue display and illuminated status LEDs" loading="lazy"></a>
+        <video src="signal-tech-media/IMG_5216.mp4" controls playsinline preload="metadata" aria-label="Deformative Signal workshop documentation video"></video>
+        <video src="signal-tech-media/Screen%20Recording%202026-11-30%20at%204.33.16%E2%80%AFPM.mp4" controls playsinline preload="metadata" aria-label="Deformative Signal workshop documentation video"></video>
       </div>
     </section>
   </main>
