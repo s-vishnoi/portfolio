@@ -22,19 +22,20 @@
     .watch-link { margin: .75rem 0 0; text-align: right; font-size: .875rem; }
     main .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .instagram {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-      align-items: start; gap: 1rem; margin: clamp(2rem, 6vw, 5rem) auto 0;
-      text-align: center; font-size: .875rem;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      justify-items: center; gap: clamp(.6rem, 1.5vw, 1.2rem);
+      margin: clamp(2rem, 6vw, 5rem) auto 0;
     }
-    .instagram a { text-underline-offset: .25em; }
-    .instagram :is(iframe, blockquote) {
-      min-width: 0 !important;
-      aspect-ratio: auto;
-      max-width: 100%;
-      margin-inline: auto !important;
+    .instagram a { position: relative; max-width: 100%; }
+    .instagram img { display: block; width: auto; height: auto; max-width: 100%; max-height: 24rem; }
+    .instagram a::after {
+      content: ""; position: absolute; top: 50%; left: 50%;
+      width: 1.45rem; aspect-ratio: 1; background: #fff;
+      clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+      transform: translate(-50%, -50%); pointer-events: none;
     }
-    .instagram iframe {
-      filter: invert(.92) hue-rotate(180deg);
+    @media (max-width: 540px) {
+      .instagram { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
   <link rel="stylesheet" href="media-grid.css">
@@ -61,18 +62,17 @@
         <a href="vj/IMG_9786.jpg"><img src="vj/IMG_9786.jpg" alt="Public Option event flyer crediting visuals by Vishangel" loading="lazy"></a>
         <video src="vj/IMG_9037.mp4" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="VJ set documentation video"></video>
       </div>
-    <section class="instagram" aria-label="Instagram posts">
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgYwUX8xv-X/" data-instgrm-version="14">
-        <a href="https://www.instagram.com/p/DgYwUX8xv-X/">Instagram post by @vishangel__</a>
-      </blockquote>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgYijzTAi1A/" data-instgrm-version="14">
-        <a href="https://www.instagram.com/p/DgYijzTAi1A/">Instagram post by @vishangel__</a>
-      </blockquote>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgWB7b8RsJ9/" data-instgrm-version="14">
-        <a href="https://www.instagram.com/p/DgWB7b8RsJ9/">Instagram post by @vishangel__</a>
-      </blockquote>
+    <section class="instagram" aria-label="Instagram video previews">
+      <a href="https://www.instagram.com/p/DgYwUX8xv-X/">
+        <img src="vj/instagram/DgYwUX8xv-X.jpg" width="1179" height="2096" alt="Watch Vishangel’s first video on Instagram" loading="lazy">
+      </a>
+      <a href="https://www.instagram.com/p/DgYijzTAi1A/">
+        <img src="vj/instagram/DgYijzTAi1A.jpg" width="1179" height="2096" alt="Watch Vishangel’s second video on Instagram" loading="lazy">
+      </a>
+      <a href="https://www.instagram.com/p/DgWB7b8RsJ9/">
+        <img src="vj/instagram/DgWB7b8RsJ9.jpg" width="1179" height="2096" alt="Watch Vishangel’s third video on Instagram" loading="lazy">
+      </a>
     </section>
   </main>
-  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
