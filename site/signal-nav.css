@@ -1,6 +1,7 @@
 :root {
   color-scheme: dark;
-  --art-code: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --art-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --art-code: var(--art-mono);
   --art-field: #141311;
   --art-ink: #e7e5df;
   --art-muted: #a0aaa5;
@@ -20,6 +21,13 @@
 [data-art-theme="plum"] { --art-field: #201825; --art-heading: #e6cde9; }
 [data-art-theme="ember"] { --art-field: #211719; --art-heading: #efc5cc; }
 
+[data-art-font="code"] { --art-code: var(--art-mono); }
+[data-art-font="terminal"] { --art-code: Monaco, "Lucida Console", monospace; }
+[data-art-font="typewriter"] { --art-code: "Courier New", Courier, monospace; }
+[data-art-font="system"] { --art-code: system-ui, sans-serif; }
+[data-art-font="grotesk"] { --art-code: "Helvetica Neue", Arial, sans-serif; }
+[data-art-font="editorial"] { --art-code: Georgia, "Times New Roman", serif; }
+
 body {
   background-color: var(--art-field);
   color: var(--art-ink);
@@ -27,7 +35,7 @@ body {
 }
 
 :is(h1, h2, h3, pre, code, button) { font-family: var(--art-code); }
-main :is(h1, h2, h3) { text-transform: lowercase; }
+main :is(h1, h2, h3) { text-transform: lowercase; text-align: left; }
 a, .work-section a { color: inherit; text-decoration: none; }
 a:not(:has(img)) { font-weight: 600; }
 a:not(:has(img)):hover { opacity: .72; }
@@ -47,6 +55,7 @@ a:not(:has(img)):hover { opacity: .72; }
 .video-credit + h1 {
   font: 500 clamp(1.55rem, 3.3vw, 3rem)/1.18 var(--art-code);
   letter-spacing: -.035em;
+  text-align: left;
 }
 
 .work-section h2:not(#gallery-heading) { font-size: clamp(1.05rem, 2vw, 1.45rem); }
@@ -60,7 +69,7 @@ a:not(:has(img)):hover { opacity: .72; }
 }
 
 .code-pop pre,
-.terminal-trace { font-family: var(--art-code); }
+.terminal-trace { font-family: var(--art-mono); }
 .terminal-trace, .title-prompt { color: var(--art-muted); }
 
 a:focus-visible,
@@ -93,6 +102,7 @@ a:focus-visible,
 .signal-nav .signal-home { margin-inline-end: .35rem; }
 
 .art-theme-picker { margin-inline-start: auto; }
+.art-theme-picker + .art-theme-picker,
 .trace-toggle:not([hidden]) + .art-theme-picker { margin-inline-start: 0; }
 .art-theme-picker summary {
   color: inherit; cursor: pointer;
