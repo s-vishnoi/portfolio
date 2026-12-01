@@ -67,17 +67,12 @@ for (const video of document.querySelectorAll('video[data-loop-player]')) {
   video.controls = false;
 }
 
-const youtube = document.querySelector('[data-youtube-loop]');
+const youtube = document.querySelector('[data-youtube-player]');
 if (youtube && ['http:', 'https:'].includes(window.location.protocol)) {
   const container = youtube.parentElement;
-  const embedUrl = new URL(youtube.dataset.src);
+  const embedUrl = new URL(youtube.src);
   embedUrl.searchParams.set('origin', window.location.origin);
   youtube.src = embedUrl.href;
-  container.hidden = false;
-
-  function useYouTubeLink() {
-    container.hidden = true;
-  }
 
   window.onYouTubeIframeAPIReady = () => {
     let sync = () => {};
@@ -94,19 +89,11 @@ if (youtube && ['http:', 'https:'].includes(window.location.protocol)) {
           });
           target.playVideo();
         },
-        onStateChange: ({ data, target }) => {
-          if (data === window.YT.PlayerState.ENDED) {
-            target.seekTo(Number(youtube.dataset.youtubeLoop), true);
-            target.playVideo();
-          }
-          sync();
-        },
-        onError: useYouTubeLink,
+        onStateChange: () => sync(),
       },
     });
   };
   const api = document.createElement('script');
   api.src = 'https://www.youtube.com/iframe_api';
-  api.addEventListener('error', useYouTubeLink);
   document.head.append(api);
 }
