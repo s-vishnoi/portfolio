@@ -11,9 +11,9 @@
     :root { color-scheme: dark; --ink: #e1ddce; --signal: #c0dbcd; }
     body { margin: 0; color: var(--ink); background: #151613; isolation: isolate; font: 1rem/1.55 ui-monospace, monospace; }
     .terminal-trace {
-      position: fixed; z-index: -1; inset: 18vh 4vw auto auto; pointer-events: none;
+      position: fixed; z-index: -1; inset: 12vh 4vw auto auto; pointer-events: none;
       margin: 0; color: #899b90; opacity: .21; font: .875rem/1.85 ui-monospace, monospace;
-      max-width: 90vw; overflow: hidden;
+      max-width: 90vw; max-height: 82svh; overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, #000 22%);
     }
     .terminal-trace span { display: block; width: max-content; }
@@ -24,7 +24,7 @@
     .trace-toggle[aria-pressed="true"] { color: var(--signal); }
     .trace-toggle:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
     @media (prefers-reduced-motion: no-preference) {
-      .terminal-trace:not(.is-static) span { animation: type-trace .8s steps(25, end) both; animation-delay: var(--type-delay, 0ms); }
+      .terminal-trace:not(.is-static) span { animation: type-trace .55s steps(30, end) both; }
       @keyframes type-trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
     }
     main { width: min(92%, 78rem); margin: auto; }
@@ -52,12 +52,25 @@
     .callout[open] .code-indicator::before { content: "[-]"; }
     .callout:is([open], :hover) summary .code-indicator { color: #e1f4e7; }
     @media (prefers-reduced-motion: no-preference) {
+      .pose img { animation: pose-in .7s .15s cubic-bezier(.2, .8, .3, 1) both; }
+      .callout summary:not(:focus-visible) { animation: label-in .28s var(--entrance, .75s) ease-out both; }
+      .callout:nth-child(2) { --entrance: 1.05s; }
+      .callouts:last-of-type .callout:first-child { --entrance: 1.35s; }
+      .callouts:last-of-type .callout:nth-child(2) { --entrance: 1.65s; }
+      @keyframes pose-in {
+        from { opacity: 0; clip-path: inset(48% 0 48%); transform: translateY(.75rem); }
+        to { opacity: 1; clip-path: inset(0); transform: none; }
+      }
+      @keyframes label-in {
+        from { opacity: 0; transform: translateX(-.4rem); }
+        to { opacity: 1; transform: none; }
+      }
       .callout:nth-child(2) { --hint-delay: 3s; }
       .callouts:last-of-type .callout:first-child { --hint-delay: 6s; }
       .callouts:last-of-type .callout:nth-child(2) { --hint-delay: 9s; }
       .pose-layout:not(:hover, :focus-within, :has(.callout[open])) .code-indicator {
         animation: next-callout 12s linear infinite;
-        animation-delay: var(--hint-delay, 0s);
+        animation-delay: calc(1.95s + var(--hint-delay, 0s));
       }
       @keyframes next-callout {
         0%, 24% { color: #e1f4e7; background: #304238; }
@@ -136,7 +149,7 @@
   <link rel="stylesheet" href="signal-nav.css">
 </head>
 <body>
-  <pre class="terminal-trace" aria-hidden="true"><span>if (mpuReady) sampleMotion();</span><span style="--type-delay: 800ms">sendMotion();  // ESP-NOW · CH 1</span><span style="--type-delay: 1600ms">#define AUDIOSYNC_NOTE 64</span><span style="--type-delay: 2400ms">broadcast_audiosync(velocity);</span><span style="--type-delay: 3200ms">FastLED.show();</span></pre>
+  <pre class="terminal-trace" aria-hidden="true"><span>// Deformative Signal</span><span>if (mpuReady) sampleMotion();</span><span>sendMotion();</span></pre>
   <nav class="signal-nav" aria-label="Art projects">
     <a class="signal-home" href="index.html">Home</a>
     <a href="deformative-signal/">Deformative Signal</a>
@@ -218,23 +231,22 @@
     const trace = document.querySelector('.terminal-trace');
     const traceToggle = document.querySelector('.trace-toggle');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const tracePages = [[...trace.children].map(line => line.textContent)];
-    for (const callout of callouts) {
-      const lines = [...callout.querySelectorAll('code span')].map(line => line.textContent);
-      for (let i = 0; i < lines.length; i += 5) tracePages.push(lines.slice(i, i + 5));
-    }
+    const traceLines = callouts.flatMap(callout => [
+      ' ',
+      `// ${callout.querySelector('.code-pop p').textContent}`,
+      ...[...callout.querySelectorAll('code span')].map(line => line.textContent),
+    ]);
     let traceIndex = 0;
     let traceTimer;
     let traceEnabled = true;
 
     function advanceTrace() {
-      traceIndex = (traceIndex + 1) % tracePages.length;
-      trace.replaceChildren(...tracePages[traceIndex].map((line, index) => {
-        const row = document.createElement('span');
-        row.textContent = line;
-        row.style.setProperty('--type-delay', `${index * 680}ms`);
-        return row;
-      }));
+      const row = document.createElement('span');
+      row.textContent = traceLines[traceIndex];
+      traceIndex = (traceIndex + 1) % traceLines.length;
+      trace.append(row);
+      if (trace.childElementCount > 64) trace.firstElementChild.remove();
+      trace.scrollTop = trace.scrollHeight;
     }
 
     function syncTrace() {
@@ -243,7 +255,7 @@
       traceToggle.hidden = reducedMotion.matches;
       traceToggle.setAttribute('aria-pressed', String(animate));
       trace.classList.toggle('is-static', !animate);
-      if (animate && !document.hidden) traceTimer = setInterval(advanceTrace, 5500);
+      if (animate && !document.hidden) traceTimer = setInterval(advanceTrace, 780);
     }
 
     traceToggle.addEventListener('click', () => {
