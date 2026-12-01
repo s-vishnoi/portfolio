@@ -34,62 +34,49 @@
     .callouts { display: grid; gap: clamp(1rem, 8vh, 4rem); text-align: left; }
     .callouts:first-of-type { grid-column: 1; grid-row: 1; text-align: right; }
     .callouts:last-of-type { grid-column: 3; grid-row: 1; }
-    .callout { margin: 0; }
-    .callout span { display: block; color: var(--signal); font-size: .875rem; }
+    .callout { position: relative; margin: 0; }
+    .callout summary { display: block; cursor: pointer; list-style: none; }
+    .callout summary::-webkit-details-marker { display: none; }
+    .callout summary span { display: block; color: var(--signal); font-size: .875rem; }
+    .callout summary:hover, .callout[open] summary { color: #b9f1cd; }
+    .callout summary:focus-visible { outline: 2px solid #b9f1cd; outline-offset: 5px; }
+    .callout[open] { z-index: 3; }
+    .code-pop {
+      position: absolute; top: 100%; left: 0; width: min(27rem, 82vw);
+      box-sizing: border-box; padding: .9rem 1rem 1rem; text-align: left;
+      color: #bbefcd; background: #0c110e; box-shadow: 0 1rem 2.5rem #0009;
+    }
+    .callouts:last-of-type .code-pop { left: auto; right: 0; }
+    .code-pop p { margin: 0 0 .6rem; color: #9eaea3; font-size: .875rem; }
+    .code-pop pre { margin: 0; font: .875rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .code-pop code { font: inherit; }
+    .code-pop code span { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .callout[open] code span {
+        animation: type-trace 230ms steps(18, end) both;
+        animation-delay: calc(var(--line) * 150ms);
+      }
+    }
     @media (max-width: 680px) {
       .pose-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pose img { grid-column: 1 / -1; justify-self: center; height: min(44svh, 24rem); }
       .callouts:first-of-type, .callouts:last-of-type { grid-column: auto; grid-row: 2; gap: 1rem; text-align: left; }
     }
-    h1, .gallery-title {
+    h1 {
       margin: 0 0 .35em;
       font: 400 clamp(2.75rem, 8vw, 7rem)/1 "Iowan Old Style", Baskerville, Georgia, serif;
       letter-spacing: -.04em;
       text-align: center;
     }
     .work-section { padding: 2rem 0 4rem; }
-    .work-section > h2:not(.gallery-title) { font-size: clamp(1.25rem, 3vw, 2rem); }
-    .workflow { margin-top: 2rem; padding: 0 0 2rem; }
-    .signal-node { padding: .5rem .25rem; }
-    .signal-node strong, .signal-node span { display: block; }
-    .signal-node span { color: var(--signal); font-size: .875rem; }
-    .signal-trunk { width: min(100%, 28rem); margin: auto; text-align: center; }
-    .signal-branches, .signal-feedback { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .signal-branches {
-      gap: 0; text-align: center;
-      background: linear-gradient(#708078, #708078) top center / 50% 1px no-repeat;
-    }
-    .signal-feedback { margin-top: 1.75rem; color: #c3bdb4; }
-    .signal-wire { display: block; width: 1px; height: 1.25rem; margin: auto; background: #64776b; }
-    .workflow[data-active] [data-hop] strong { color: #d5f4e3; }
-    .send-signal {
-      font: inherit; background: none; color: var(--signal); border: 0; padding: .45rem 0;
-      text-decoration: underline; text-underline-offset: .25em; cursor: pointer; margin-top: 1.2rem;
-    }
-    .send-signal:focus-visible { outline: 2px solid #a1efdd; outline-offset: 3px; }
-    .signal-status { font-size: .875rem; color: #a1efdd; margin: .65rem 0 0; }
-    @media (prefers-reduced-motion: no-preference) {
-      .workflow[data-active] [data-hop] strong { animation: trace-signal .65s ease-out both; animation-delay: var(--delay, 0ms); }
-      @keyframes trace-signal {
-        35% { color: var(--pulse-color, #f0fff7); text-shadow: 0 0 1rem currentColor; }
-      }
-    }
-    .firmware { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-    .firmware figure { margin: 0; min-width: 0; }
-    .firmware figcaption { margin-bottom: .5rem; color: var(--signal); font-size: .875rem; }
-    .firmware pre { margin: 0; padding: .4rem 0 1rem; overflow-x: auto; font-size: .875rem; }
-    .firmware .comment { color: #a1b5a8; }
     .photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.6rem, 1.5vw, 1.2rem); }
     .photo-grid a { grid-column: span 4; text-decoration: none; }
     .photo-grid a:nth-child(-n+2) { grid-column: span 6; }
     .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #080a07; }
     .photo-grid a:nth-child(-n+2) img { aspect-ratio: 1; }
-    .photo-grid span { display: block; margin: .55rem 0 .7rem; font-size: .875rem; }
     a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
     @media (max-width: 700px) {
       .terminal-trace { inset: 12vh .5rem auto auto; opacity: .12; font-size: .75rem; }
-      .signal-feedback { grid-template-columns: 1fr; }
-      .firmware { grid-template-columns: 1fr; }
       .photo-grid a { grid-column: span 6; }
     }
     .photo-grid.is-magnifying img { cursor: none; }
@@ -114,96 +101,81 @@
         <img src="deformative-signal/figure.png" width="406" height="614"
           alt="Figure in a pose with sensor patches on the arms and torso" fetchpriority="high">
         <div class="callouts">
-          <p class="callout">Motion sensor<span>MPU6050 · 6-axis IMU</span></p>
-          <p class="callout">Wireless stream<span>ESP32-C3 · ESP-NOW</span></p>
+          <details class="callout">
+            <summary>Motion sensor<span>MPU6050 · 6-axis IMU</span></summary>
+            <div class="code-pop">
+              <p>sensor_wrist.ino</p>
+              <pre><code><span style="--line: 0">if (now - lastSampleAt &gt;= SAMPLE_MS) {</span><span style="--line: 1">  lastSampleAt = now;</span><span style="--line: 2">  if (mpuReady) sampleMotion();</span><span style="--line: 3">  else mpuReady = startMpu();</span><span style="--line: 4">}</span></code></pre>
+            </div>
+          </details>
+          <details class="callout">
+            <summary>Wireless stream<span>ESP32-C3 · ESP-NOW</span></summary>
+            <div class="code-pop">
+              <p>sensor_wrist.ino</p>
+              <pre><code><span style="--line: 0">MotionPacket packet = {</span><span style="--line: 1">  PACKET_MAGIC, PACKET_VERSION,</span><span style="--line: 2">  sequenceNumber++, packetVertical,</span><span style="--line: 3">  packetIntensity, packetTwist, packetImpact</span><span style="--line: 4">};</span><span style="--line: 5">esp_now_send(broadcastMac, reinterpret_cast&lt;uint8_t *&gt;(&amp;packet), sizeof(packet));</span></code></pre>
+            </div>
+          </details>
         </div>
         <div class="callouts">
-          <p class="callout">Stage lighting<span>Wrist motion → LED pulses</span></p>
-          <p class="callout">Live sound<span>ESP32-S3 → USB audio + MIDI</span></p>
+          <details class="callout">
+            <summary>Stage lighting<span>TouchDesigner RGB → LEDs</span></summary>
+            <div class="code-pop">
+              <p>pulser_spine.ino</p>
+              <pre><code><span style="--line: 0">for (uint16_t i = 0; i &lt; NUM_LEDS; ++i)</span><span style="--line: 1">  leds[i] = CRGB(tdRgb[i * 3],</span><span style="--line: 2">    tdRgb[i * 3 + 1], tdRgb[i * 3 + 2]);</span><span style="--line: 3">FastLED.show();</span></code></pre>
+            </div>
+          </details>
+          <details class="callout">
+            <summary>Live sound<span>ESP32-S3 · USB audio + MIDI</span></summary>
+            <div class="code-pop">
+              <p>music_brain.c</p>
+              <pre><code><span style="--line: 0">const uint8_t note = incoming[2] &amp; 0x7f;</span><span style="--line: 1">const uint8_t velocity = incoming[3] &amp; 0x7f;</span><span style="--line: 2">if (status == 0x90 &amp;&amp; note == AUDIOSYNC_NOTE &amp;&amp; velocity &gt; 0) {</span><span style="--line: 3">  broadcast_audiosync(velocity);</span><span style="--line: 4">}</span></code></pre>
+            </div>
+          </details>
         </div>
       </div>
       <figcaption><h1 id="title">Wireless Sensing</h1></figcaption>
     </figure>
-    <section class="work-section" aria-labelledby="devices">
-      <h2 id="devices">Signal flow</h2>
-      <div class="workflow">
-        <div class="signal-trunk">
-          <div class="signal-node" data-hop><strong>Wrist IMU</strong><span>MPU6050 + ESP32-C3 · 200 Hz</span></div>
-          <span class="signal-wire" aria-hidden="true"></span>
-          <div class="signal-node" data-hop style="--delay: 160ms"><strong>ESP-NOW broadcast</strong><span>100 Hz motion + gesture events · no router</span></div>
-          <span class="signal-wire" aria-hidden="true"></span>
-        </div>
-        <div class="signal-branches">
-          <div>
-            <span class="signal-wire" aria-hidden="true"></span>
-            <div class="signal-node" data-hop style="--delay: 320ms; --pulse-color: #ff9c96"><strong>Direct to LEDs</strong><span>ESP32 receivers · tubes, rope, spine</span></div>
-          </div>
-          <div>
-            <span class="signal-wire" aria-hidden="true"></span>
-            <div class="signal-node" data-hop style="--delay: 320ms"><strong>Into Ableton</strong><span>ESP32-S3 → USB MIDI → sound cues</span></div>
-          </div>
-        </div>
-        <div class="signal-feedback">
-          <div class="signal-node"><strong>Ableton → light bursts</strong><span>MIDI E3 → S3 radio → rope + metal</span></div>
-          <div class="signal-node"><strong>TouchDesigner → LED frames</strong><span>RGB → USB serial → S3 radio → LEDs</span></div>
-        </div>
-        <button class="send-signal" type="button" hidden>Send a double thump</button>
-        <p class="signal-status" role="status" hidden></p>
-      </div>
-      <div class="firmware" aria-label="Firmware excerpts">
-        <figure>
-          <figcaption>Arduino C++ · Wrist sensor · sensor_wrist.ino</figcaption>
-          <pre tabindex="0"><code>constexpr unsigned long SAMPLE_MS = 5;
-constexpr unsigned long SEND_MS = 10;
-
-<span class="comment">// Inside loop()</span>
-if (now - lastSampleAt &gt;= SAMPLE_MS) {
-  lastSampleAt = now;
-  if (mpuReady) sampleMotion(); else mpuReady = startMpu();
-}
-if (mpuReady &amp;&amp; now - lastSendAt &gt;= SEND_MS) {
-  lastSendAt = now;
-  sendMotion();
-}</code></pre>
-        </figure>
-        <figure>
-          <figcaption>ESP-IDF C · Ableton E3 → light burst · music_brain.c</figcaption>
-          <pre tabindex="0"><code>#define AUDIOSYNC_NOTE 64
-
-<span class="comment">// Inside the USB MIDI handler</span>
-const uint8_t status = incoming[1] &amp; 0xf0;
-const uint8_t note = incoming[2] &amp; 0x7f;
-const uint8_t velocity = incoming[3] &amp; 0x7f;
-if (status == 0x90 &amp;&amp; note == AUDIOSYNC_NOTE &amp;&amp; velocity &gt; 0) {
-    broadcast_audiosync(velocity);
-    ESP_LOGI(TAG, "AUDIOSYNC velocity=%u -&gt; rope + metallic",
-             velocity);
-}</code></pre>
-        </figure>
-      </div>
-    </section>
-
-    <section class="work-section" aria-labelledby="process">
-      <h2 id="process" class="gallery-title">Process documentation</h2>
+    <section class="work-section" aria-label="Project photos">
       <div class="photo-grid">
-        <a href="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg"><img src="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg" alt="USB-C microcontroller held in a soldering jig" loading="lazy"><span>Radio module</span></a>
-        <a href="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg"><img src="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg" alt="Two driver modules mounted on a red breakout board" loading="lazy"><span>Driver board</span></a>
-        <a href="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png"><img src="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png" alt="Circuit board with a blue display and illuminated status LEDs" loading="lazy"><span>Powered prototype</span></a>
+        <a href="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg"><img src="signal-tech-media/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg" alt="USB-C microcontroller held in a soldering jig" loading="lazy"></a>
+        <a href="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg"><img src="signal-tech-media/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg" alt="Two driver modules mounted on a red breakout board" loading="lazy"></a>
+        <a href="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png"><img src="signal-tech-media/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png" alt="Circuit board with a blue display and illuminated status LEDs" loading="lazy"></a>
       </div>
     </section>
   </main>
   <script>
-    const workflow = document.querySelector('.workflow');
-    const send = workflow.querySelector('.send-signal');
-    const signalStatus = workflow.querySelector('.signal-status');
-    let signalCount = 0;
-    send.hidden = false;
-    send.addEventListener('click', () => {
-      workflow.removeAttribute('data-active');
-      void workflow.offsetWidth;
-      workflow.setAttribute('data-active', '');
-      signalStatus.hidden = false;
-      signalStatus.textContent = `Cue ${++signalCount} · Spine flashes red. Ableton receives MIDI C3.`;
+    const callouts = [...document.querySelectorAll('.callout')];
+    let pinned = null;
+
+    function showCallout(selected) {
+      callouts.forEach(callout => { callout.open = callout === selected; });
+    }
+
+    for (const callout of callouts) {
+      const summary = callout.querySelector('summary');
+      callout.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && (!pinned || pinned === callout)) showCallout(callout);
+      });
+      callout.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && pinned !== callout) callout.open = false;
+      });
+      summary.addEventListener('click', event => {
+        event.preventDefault();
+        pinned = pinned === callout ? null : callout;
+        showCallout(pinned);
+      });
+    }
+    document.addEventListener('pointerdown', event => {
+      if (!event.target.closest('.callout')) {
+        pinned = null;
+        showCallout(null);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        pinned = null;
+        showCallout(null);
+      }
     });
 
     const gallery = document.querySelector('.photo-grid');
