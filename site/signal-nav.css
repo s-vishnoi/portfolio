@@ -9,6 +9,17 @@
   --instrument-type: var(--art-code);
 }
 
+[data-art-theme="warm-ink"] { --art-field: #141311; --art-heading: #ede8dd; }
+[data-art-theme="graphite"] { --art-field: #19191a; --art-heading: #d8dde2; }
+[data-art-theme="blue-steel"] { --art-field: #111922; --art-heading: #c4d8e8; }
+[data-art-theme="midnight"] { --art-field: #111326; --art-heading: #d8dcff; }
+[data-art-theme="brass"] { --art-field: #201d14; --art-heading: #e5d3a5; }
+[data-art-theme="oxide"] { --art-field: #211816; --art-heading: #eac6b6; }
+[data-art-theme="forest"] { --art-field: #141c17; --art-heading: #d0e2c8; }
+[data-art-theme="petrol"] { --art-field: #101c1e; --art-heading: #bee5e3; }
+[data-art-theme="plum"] { --art-field: #201825; --art-heading: #e6cde9; }
+[data-art-theme="ember"] { --art-field: #211719; --art-heading: #efc5cc; }
+
 body {
   background-color: var(--art-field);
   color: var(--art-ink);
@@ -65,7 +76,8 @@ a:focus-visible,
   width: min(92%, 78rem);
   margin: 0 auto;
   padding: .85rem 0;
-  background: #141311ed;
+  background: var(--art-field);
+  background: color-mix(in srgb, var(--art-field) 94%, transparent);
   backdrop-filter: blur(10px);
   font: .875rem/1.5 var(--art-code);
 }
@@ -80,6 +92,31 @@ a:focus-visible,
 .signal-nav a:focus-visible { color: var(--art-accent); }
 .signal-nav [aria-current="page"] { color: var(--art-accent); }
 .signal-nav .signal-home { margin-inline-end: .35rem; }
+
+.art-theme-picker { margin-inline-start: auto; }
+.trace-toggle:not([hidden]) + .art-theme-picker { margin-inline-start: 0; }
+.art-theme-picker summary {
+  color: var(--art-accent); cursor: pointer;
+  text-decoration: underline; text-underline-offset: .24em;
+}
+.art-theme-options {
+  position: absolute; inset: calc(100% + .6rem) 0 auto auto;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem;
+  width: min(24rem, 92vw); max-height: 70vh; overflow: auto; box-sizing: border-box;
+  padding: .55rem; background: var(--art-field); box-shadow: 0 .8rem 2rem #0008;
+}
+.art-theme-picker:not([open]) .art-theme-options { display: none; }
+.art-theme-options button {
+  border: 0; min-width: 0; padding: .5rem .6rem; cursor: pointer;
+  font: .8125rem/1.4 var(--art-code); text-align: left;
+  background: var(--art-field); color: var(--art-heading);
+}
+.art-theme-options button[aria-pressed="true"] {
+  text-decoration: underline; text-underline-offset: .25em;
+}
+.art-theme-picker :is(summary, button):focus-visible {
+  outline: 2px solid var(--art-accent); outline-offset: -2px;
+}
 
 @media (max-width: 440px) {
   .signal-nav { gap: .25rem .75rem; padding-block: .65rem; }
