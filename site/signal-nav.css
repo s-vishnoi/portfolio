@@ -29,7 +29,6 @@ a, .work-section a { color: var(--art-accent); }
 
 .code-pop {
   color: var(--art-accent);
-  background: #111617;
 }
 
 .code-pop pre,
