@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>VJ Set | Vishnoi</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Experimental Video | Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <style>
     body { margin: 0; background: #161714; color: #e1ddce; font-family: ui-monospace, monospace; }
     main { width: min(92%, 72rem); margin: 0 auto; padding: 3rem 0; }
     h1 {
-      margin: 0 0 .45em;
+      margin: 1.1em 0 .45em;
       font: 400 clamp(3rem, 8vw, 7rem)/1 "Iowan Old Style", Baskerville, Georgia, serif;
       letter-spacing: -.04em;
       text-align: center;
     }
     iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .youtube-player iframe { min-height: 200px; }
     a { color: #a1efdd; }
     .instagram { margin-top: 3rem; }
     .instagram iframe { aspect-ratio: auto; max-width: 100%; }
@@ -31,14 +33,14 @@
     <span aria-current="page">VJ</span>
   </nav>
   <main>
-    <h1>VJ Set</h1>
-    <div class="youtube-player">
+    <div class="youtube-player" hidden>
       <iframe id="vj-youtube" data-youtube-loop="3017"
-        src="https://www.youtube-nocookie.com/embed/fpFua45RuFo?start=3017&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;enablejsapi=1"
+        data-src="https://www.youtube-nocookie.com/embed/fpFua45RuFo?start=3017&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;enablejsapi=1"
         title="VJ set on YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <p><a href="https://www.youtube.com/watch?v=fpFua45RuFo&amp;t=3017s">Watch on YouTube at 50:17</a></p>
+    <h1>Experimental Video</h1>
     <div class="photo-grid">
         <video src="vj/IMG_5592.mp4" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="VJ set documentation video"></video>
         <video src="vj/IMG_9018.mp4" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="VJ set documentation video"></video>
