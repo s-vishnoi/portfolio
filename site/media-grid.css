@@ -5,10 +5,24 @@
   gap: clamp(.6rem, 1.5vw, 1.2rem);
 }
 
-.photo-grid > :is(a, video) {
+.photo-grid > :is(a, video, .loop-player) {
   grid-column: auto;
   min-width: 0;
 }
+
+.loop-player { position: relative; }
+.video-actions { display: flex; justify-content: flex-end; gap: .35rem; }
+.loop-player .video-actions { position: absolute; z-index: 1; top: .4rem; right: .4rem; }
+.video-actions button {
+  border: 0;
+  padding: .3rem .5rem;
+  background: #080a07dd;
+  color: #e1ddce;
+  font: .875rem/1.35 ui-monospace, monospace;
+  cursor: pointer;
+}
+.video-actions button:focus-visible { outline: 2px solid #a1efdd; outline-offset: 2px; }
+.youtube-player .video-actions { margin-bottom: .5rem; }
 
 .photo-grid img,
 .photo-grid video {

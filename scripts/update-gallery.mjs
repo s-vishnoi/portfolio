@@ -6,12 +6,12 @@ const gallery = /(<div class="photo-grid">)\s*[\s\S]*?(\s*<\/div>)/;
 const galleries = [
   { file: 'new-art-site/index.html', folder: 'pics/', alt: 'Deformative Signal project documentation' },
   { file: 'deformative-signal/index.html', folder: 'pics/', alt: 'Deformative Signal project documentation' },
-  { file: 'signal-tech.html', folder: 'signal-tech-media/', alt: 'Deformative Signal workshop documentation' },
+  { file: 'signal-tech.html', folder: 'signal-tech-media/', alt: 'Deformative Signal workshop documentation', silent: true },
   { file: 'vj.html', folder: 'vj/', alt: 'VJ set documentation' },
 ];
 let updated = 0;
 
-for (const { file, folder, alt } of galleries) {
+for (const { file, folder, alt, silent } of galleries) {
   const page = new URL(`../site/${file}`, import.meta.url);
   if (!existsSync(page)) continue;
 
@@ -37,7 +37,7 @@ for (const { file, folder, alt } of galleries) {
     ...media.filter(src => !existing.has(src)),
   ];
   const entries = ordered.map(src => videoExtension.test(src)
-    ? `<video src="${src}" autoplay muted controls playsinline preload="metadata" aria-label="${alt} video"></video>`
+    ? `<video src="${src}" autoplay muted loop controls playsinline preload="metadata" data-loop-player${silent ? ' data-silent' : ''} aria-label="${alt} video"></video>`
     : existing.get(src) ?? `<a href="${src}"><img src="${src}" alt="${alt}" loading="lazy"></a>`);
   const markup = [current[1], ...entries.map(entry => `        ${entry}`), '      </div>'].join('\n');
   const result = html.replace(gallery, () => markup);
