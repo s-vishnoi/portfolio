@@ -36,6 +36,7 @@
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
       align-items: center; gap: clamp(.75rem, 3vw, 2.5rem); width: 100%;
     }
+    .pose figcaption { justify-self: start; text-align: left; }
     .pose img { grid-column: 2; grid-row: 1; display: block; width: auto; height: min(74svh, 44rem); max-width: min(100%, 44vw); object-fit: contain; }
     .callouts { display: grid; gap: clamp(1rem, 8vh, 4rem); text-align: left; }
     .callouts:first-of-type { grid-column: 1; grid-row: 1; text-align: right; }
@@ -52,7 +53,7 @@
     .callout:is([open], :hover) summary .code-indicator { color: #e1f4e7; }
     @media (prefers-reduced-motion: no-preference) {
       .pose img { animation: pose-in .7s .15s cubic-bezier(.2, .8, .3, 1) both; }
-      .pose h1 { animation: type-trace .8s steps(21, end) .7s both; }
+      .pose h1 { animation: type-trace .8s steps(23, end) .7s both; }
       .callout summary:not(:focus-visible) { animation: label-in .28s var(--entrance, .75s) ease-out both; }
       .callout:nth-child(2) { --entrance: 1.05s; }
       .callouts:last-of-type .callout:first-child { --entrance: 1.35s; }
@@ -108,11 +109,11 @@
       .callouts:first-of-type, .callouts:last-of-type { grid-column: auto; grid-row: 2; gap: 1rem; text-align: left; }
     }
     h1 {
-      margin: 0 0 .35em;
-      font: 500 clamp(1.25rem, 4vw, 3rem)/1.2 "SFMono-Regular", Menlo, Consolas, monospace;
-      letter-spacing: -.035em;
-      text-align: center;
+      margin: 0;
+      color: var(--signal);
+      font: 500 clamp(1rem, 1.8vw, 1.3rem)/1.4 "SFMono-Regular", Menlo, Consolas, monospace;
     }
+    .title-prompt { margin-inline-end: .55em; color: #899b90; }
     .work-section { padding: 2rem 0 4rem; }
     .photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.6rem, 1.5vw, 1.2rem); }
     .photo-grid a { grid-column: span 4; text-decoration: none; }
@@ -150,6 +151,7 @@
   </nav>
   <main>
     <figure class="pose" aria-labelledby="title">
+      <figcaption><h1 id="title"><span class="title-prompt" aria-hidden="true">&gt;</span>real-time sensor tech</h1></figcaption>
       <div class="pose-layout">
         <img src="deformative-signal/figure.png" width="406" height="614"
           alt="Figure in a pose with sensor patches on the arms and torso" fetchpriority="high">
@@ -186,7 +188,6 @@
           </details>
         </div>
       </div>
-      <figcaption><h1 id="title">real-time sensor tech</h1></figcaption>
     </figure>
     <section class="work-section" aria-label="Project photos">
       <div class="photo-grid">
