@@ -5,6 +5,7 @@
   --art-ink: #e7e5df;
   --art-muted: #a0aaa5;
   --art-accent: #b7cfbf;
+  --art-steel: #becbd3;
   --instrument-type: var(--art-code);
 }
 
@@ -31,12 +32,24 @@ a, .work-section a { color: var(--art-accent); }
 
 #gallery-heading,
 .video-credit + h1 {
-  font: 500 clamp(2rem, 5vw, 4.5rem)/1.13 var(--art-code);
+  font: 500 clamp(1.55rem, 3.3vw, 3rem)/1.18 var(--art-code);
   letter-spacing: -.035em;
-  color: var(--art-ink);
 }
 
-.pose h1,
+.work-section h2:not(#gallery-heading) { font-size: clamp(1.05rem, 2vw, 1.45rem); }
+.pose h1 { font-size: clamp(.95rem, 1.6vw, 1.15rem); }
+main :is(h1, h2) { color: var(--art-steel); }
+
+@media (forced-colors: none) {
+  @supports (background-clip: text) {
+    .typed-title, .pose h1 {
+      background: linear-gradient(172deg, #f0f4f7 12%, #b3c3ce 55%, #8fa4b3 94%);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
 .callout summary span { color: var(--art-accent); }
 
 .code-pop {
