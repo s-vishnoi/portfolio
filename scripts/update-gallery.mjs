@@ -36,9 +36,9 @@ for (const { file, folder, alt } of galleries) {
     ...Array.from(existing.keys()).filter(src => mediaPaths.has(src)),
     ...media.filter(src => !existing.has(src)),
   ];
-  const entries = ordered.map(src => existing.get(src) ?? (videoExtension.test(src)
-    ? `<video src="${src}" controls playsinline preload="metadata" aria-label="${alt} video"></video>`
-    : `<a href="${src}"><img src="${src}" alt="${alt}" loading="lazy"></a>`));
+  const entries = ordered.map(src => videoExtension.test(src)
+    ? `<video src="${src}" autoplay muted controls playsinline preload="metadata" aria-label="${alt} video"></video>`
+    : existing.get(src) ?? `<a href="${src}"><img src="${src}" alt="${alt}" loading="lazy"></a>`);
   const markup = [current[1], ...entries.map(entry => `        ${entry}`), '      </div>'].join('\n');
   const result = html.replace(gallery, () => markup);
   if (result !== html) writeFileSync(page, result);
