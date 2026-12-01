@@ -23,7 +23,7 @@
       display: flex; flex-wrap: wrap; justify-content: space-between;
       align-items: baseline; gap: .35rem 1rem; margin-top: .75rem;
     }
-    .video-credit h2 { margin: 0; font-size: 1rem; font-weight: 500; }
+    .video-caption { margin: 0; font-size: 1rem; }
     .watch-link { margin: 0; font-size: .875rem; }
     main .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .instagram {
@@ -59,17 +59,17 @@
     <div class="youtube-player">
       <iframe id="vj-youtube" data-youtube-player
         src="https://www.youtube.com/embed/fpFua45RuFo?feature=oembed&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;enablejsapi=1&amp;loop=1&amp;playlist=fpFua45RuFo"
-        title="VJ set at lh-schubas" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        title="VJ set in CDMX" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <div class="video-credit">
-      <h2>lh-schubas</h2>
+      <p class="video-caption">cdmx</p>
       <p class="watch-link"><a href="https://www.youtube.com/watch?v=fpFua45RuFo">Watch the full set on YouTube</a></p>
     </div>
     <h1>Experimental Video</h1>
     <div class="photo-grid">
         <a href="vj/IMG_9786.jpg"><img src="vj/IMG_9786.jpg" alt="Public Option event flyer crediting visuals by Vishangel" loading="lazy"></a>
-        <video src="vj/IMG_9037.mp4" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="VJ set documentation video"></video>
+        <figure class="media-captioned"><video src="vj/IMG_9037.mp4" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="lh-schubas, chicago"></video><figcaption>lh-schubas, chicago</figcaption></figure>
       </div>
     <section class="instagram" aria-label="Instagram video previews">
       <a href="https://www.instagram.com/p/DgYwUX8xv-X/">

@@ -7,11 +7,11 @@ const galleries = [
   { file: 'new-art-site/index.html', folder: 'pics/', alt: 'Deformative Signal project documentation' },
   { file: 'deformative-signal/index.html', folder: 'pics/', alt: 'Deformative Signal project documentation' },
   { file: 'signal-tech.html', folder: 'signal-tech-media/', alt: 'Deformative Signal workshop documentation', silent: true },
-  { file: 'vj.html', folder: 'vj/', alt: 'VJ set documentation' },
+  { file: 'vj.html', folder: 'vj/', alt: 'VJ set documentation', captions: { 'vj/IMG_9037.mp4': 'lh-schubas, chicago' } },
 ];
 let updated = 0;
 
-for (const { file, folder, alt, silent } of galleries) {
+for (const { file, folder, alt, silent, captions = {} } of galleries) {
   const page = new URL(`../site/${file}`, import.meta.url);
   if (!existsSync(page)) continue;
 
@@ -36,9 +36,14 @@ for (const { file, folder, alt, silent } of galleries) {
     ...Array.from(existing.keys()).filter(src => mediaPaths.has(src)),
     ...media.filter(src => !existing.has(src)),
   ];
-  const entries = ordered.map(src => videoExtension.test(src)
-    ? `<video src="${src}" autoplay muted loop controls playsinline preload="metadata" data-loop-player${silent ? ' data-silent' : ''} aria-label="${alt} video"></video>`
-    : existing.get(src) ?? `<a href="${src}"><img src="${src}" alt="${alt}" loading="lazy"></a>`);
+  const entries = ordered.map(src => {
+    if (!videoExtension.test(src)) {
+      return existing.get(src) ?? `<a href="${src}"><img src="${src}" alt="${alt}" loading="lazy"></a>`;
+    }
+    const caption = captions[src];
+    const video = `<video src="${src}" autoplay muted loop controls playsinline preload="metadata" data-loop-player${silent ? ' data-silent' : ''} aria-label="${caption ?? `${alt} video`}"></video>`;
+    return caption ? `<figure class="media-captioned">${video}<figcaption>${caption}</figcaption></figure>` : video;
+  });
   const markup = [current[1], ...entries.map(entry => `        ${entry}`), '      </div>'].join('\n');
   const result = html.replace(gallery, () => markup);
   if (result !== html) writeFileSync(page, result);

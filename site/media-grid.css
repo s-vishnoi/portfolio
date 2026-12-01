@@ -6,10 +6,15 @@
   gap: clamp(.6rem, 1.5vw, 1.2rem);
 }
 
-.photo-grid > :is(a, video, .loop-player) {
+.photo-grid > :is(a, video, .loop-player, .media-captioned) {
   grid-column: auto;
   min-width: 0;
   max-width: 100%;
+}
+.media-captioned { margin: 0; }
+.media-captioned figcaption { margin-top: .55rem; font-size: .875rem; }
+:is(.media-captioned figcaption, .photo-grid a span, .video-caption) {
+  font-family: system-ui, sans-serif;
 }
 
 .loop-player { position: relative; }
