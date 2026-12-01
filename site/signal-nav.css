@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
   --art-code: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  --art-field: #171a1b;
+  --art-field: #141311;
   --art-ink: #e7e5df;
   --art-muted: #a0aaa5;
   --art-accent: #b7cfbf;
-  --art-steel: #becbd3;
+  --art-heading: #ede8dd;
   --instrument-type: var(--art-code);
 }
 
@@ -38,17 +38,7 @@ a, .work-section a { color: var(--art-accent); }
 
 .work-section h2:not(#gallery-heading) { font-size: clamp(1.05rem, 2vw, 1.45rem); }
 .pose h1 { font-size: clamp(.95rem, 1.6vw, 1.15rem); }
-main :is(h1, h2) { color: var(--art-steel); }
-
-@media (forced-colors: none) {
-  @supports (background-clip: text) {
-    .typed-title, .pose h1 {
-      background: linear-gradient(172deg, #f0f4f7 12%, #b3c3ce 55%, #8fa4b3 94%);
-      background-clip: text;
-      color: transparent;
-    }
-  }
-}
+.pose h1, main > h1, .work-section :is(h2, h3) { color: var(--art-heading); }
 
 .callout summary span { color: var(--art-accent); }
 
@@ -75,7 +65,7 @@ a:focus-visible,
   width: min(92%, 78rem);
   margin: 0 auto;
   padding: .85rem 0;
-  background: #171a1bed;
+  background: #141311ed;
   backdrop-filter: blur(10px);
   font: .875rem/1.5 var(--art-code);
 }
