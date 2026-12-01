@@ -43,6 +43,20 @@
     }
     .code-indicator::before { content: "[+]"; }
     .callout[open] .code-indicator::before { content: "[-]"; }
+    .callout:is([open], :hover) summary .code-indicator { color: #e1f4e7; }
+    @media (prefers-reduced-motion: no-preference) {
+      .callout:nth-child(2) { --hint-delay: 3s; }
+      .callouts:last-of-type .callout:first-child { --hint-delay: 6s; }
+      .callouts:last-of-type .callout:nth-child(2) { --hint-delay: 9s; }
+      .pose-layout:not(:hover, :focus-within, :has(.callout[open])) .code-indicator {
+        animation: next-callout 12s linear infinite;
+        animation-delay: var(--hint-delay, 0s);
+      }
+      @keyframes next-callout {
+        0%, 24% { color: #e1f4e7; background: #304238; }
+        25%, 100% { color: #a7b3aa; background: transparent; }
+      }
+    }
     .callout summary:hover, .callout[open] summary { color: #b9f1cd; }
     .callout summary:focus-visible { outline: 2px solid #b9f1cd; outline-offset: 5px; }
     .callout[open] { z-index: 3; }
