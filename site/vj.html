@@ -21,8 +21,14 @@
     a { color: #a1efdd; }
     .watch-link { margin: .75rem 0 0; text-align: right; font-size: .875rem; }
     .photo-grid:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
-    .instagram { margin: clamp(2rem, 6vw, 5rem) 0 0; text-align: center; font-size: .875rem; }
+    .instagram { margin: clamp(2rem, 6vw, 5rem) auto 0; width: min(100%, 34rem); text-align: center; font-size: .875rem; }
     .instagram a { text-underline-offset: .25em; }
+    .instagram iframe {
+      aspect-ratio: auto;
+      max-width: 100%;
+      margin-inline: auto !important;
+      filter: invert(.92) hue-rotate(180deg);
+    }
   </style>
   <link rel="stylesheet" href="media-grid.css">
   <script src="media-playback.js" defer></script>
@@ -47,7 +53,13 @@
     <div class="photo-grid">
         <video src="vj/IMG_9037.mp4" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="VJ set documentation video"></video>
       </div>
-    <p class="instagram"><a href="https://www.instagram.com/vishangel__/">@vishangel__ on Instagram</a></p>
+    <section class="instagram" aria-label="Instagram posts">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/vishangel__/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/vishangel__/">@vishangel__ on Instagram</a>
+      </blockquote>
+      <p><a href="https://www.instagram.com/vishangel__/">View original posts on Instagram</a></p>
+    </section>
   </main>
+  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
