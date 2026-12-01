@@ -1,0 +1,19 @@
+.signal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem clamp(.9rem, 2.5vw, 1.75rem);
+  width: min(92%, 78rem);
+  margin: 1.25rem auto 0;
+  font: .875rem/1.5 ui-monospace, monospace;
+}
+
+.signal-nav a {
+  color: inherit;
+  text-decoration-color: #85958b;
+  text-underline-offset: .24em;
+}
+
+.signal-nav a:hover,
+.signal-nav a:focus-visible { color: #a1efdd; }
+.signal-nav [aria-current="page"] { color: #a1efdd; }
