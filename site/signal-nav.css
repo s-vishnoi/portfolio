@@ -1,6 +1,43 @@
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("art-fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("art-fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("art-fonts/plex-mono-600.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("art-fonts/geist-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("art-fonts/space-mono-400.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("art-fonts/space-mono-700.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  --art-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --art-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
   --art-code: var(--art-mono);
   --art-field: #141311;
   --art-ink: #e7e5df;
@@ -21,12 +58,9 @@
 [data-art-theme="plum"] { --art-field: #201825; --art-heading: #e6cde9; }
 [data-art-theme="ember"] { --art-field: #211719; --art-heading: #efc5cc; }
 
-[data-art-font="code"] { --art-code: var(--art-mono); }
-[data-art-font="terminal"] { --art-code: Monaco, "Lucida Console", monospace; }
-[data-art-font="typewriter"] { --art-code: "Courier New", Courier, monospace; }
-[data-art-font="system"] { --art-code: system-ui, sans-serif; }
-[data-art-font="grotesk"] { --art-code: "Helvetica Neue", Arial, sans-serif; }
-[data-art-font="editorial"] { --art-code: Georgia, "Times New Roman", serif; }
+[data-art-font="plex"] { --art-code: var(--art-mono); }
+[data-art-font="geist"] { --art-code: "Geist Mono", var(--art-mono); }
+[data-art-font="space"] { --art-code: "Space Mono", var(--art-mono); }
 
 body {
   background-color: var(--art-field);
@@ -59,7 +93,7 @@ a:not(:has(img)):hover { opacity: .72; }
 }
 
 .work-section h2:not(#gallery-heading) { font-size: clamp(1.05rem, 2vw, 1.45rem); }
-.pose h1 { font-size: clamp(.95rem, 1.6vw, 1.15rem); }
+.pose h1 { font-family: var(--art-code); font-size: clamp(.95rem, 1.6vw, 1.15rem); }
 .pose h1, main > h1, .work-section :is(h2, h3) { color: var(--art-heading); }
 
 .callout summary span { color: var(--art-accent); }

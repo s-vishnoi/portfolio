@@ -19,8 +19,7 @@
       label: 'font',
       groupLabel: 'Page fonts',
       choices: [
-        ['code', 'Code'], ['terminal', 'Terminal'], ['typewriter', 'Typewriter'],
-        ['system', 'System Sans'], ['grotesk', 'Grotesk'], ['editorial', 'Editorial Serif'],
+        ['plex', 'IBM Plex Mono'], ['geist', 'Geist Mono'], ['space', 'Space Mono'],
       ],
     },
   ];
