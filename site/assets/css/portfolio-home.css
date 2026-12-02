@@ -51,6 +51,11 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 }
 .intro h1 { margin: 0 0 .55rem; font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.15; }
 .intro p { margin: 0; max-width: 62ch; }
+.intro .intro-focus {
+  margin-block: .8rem;
+  color: var(--research);
+  font-weight: 500;
+}
 .intro-portrait {
   display: block;
   width: clamp(7.5rem, 18vw, 12.5rem);
