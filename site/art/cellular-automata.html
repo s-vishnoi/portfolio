@@ -8,22 +8,20 @@
   <link rel="stylesheet" href="assets/css/signal-transition.css">
   <link rel="stylesheet" href="assets/css/cellular-automata.css">
   <link rel="stylesheet" href="assets/css/signal-nav.css">
-  <script src="assets/js/signal-theme.js"></script>
   <script src="assets/js/art-type.js" defer></script>
   <script src="assets/js/gallery-life.js" defer></script>
 </head>
 <body class="life-page">
   <nav class="signal-nav" aria-label="Art projects">
-    <a class="signal-home" href="../index.html">Home</a>
-    <a href="index.html">Art</a>
-    <a href="deformative-signal.html">Performance Art</a>
+    <a class="signal-home home-back" href="../index.html"><span aria-hidden="true">←</span> Home</a>
+    <a class="art-back" href="index.html" aria-label="Back to art"><span aria-hidden="true">←</span></a>
+    <a href="deformative-signal.html">Performance</a>
     <a href="signal-tech.html">Sensors</a>
     <a href="vj.html">Video</a>
     <span aria-current="page">Cellular Automata</span>
   </nav>
   <main>
     <article class="project">
-      <h1>Cellular Automata</h1>
       <p class="life-aim">I'm going to make the Game of Life algorithm come to life in an interactive sensory art installation.</p>
       <div class="life">
         <canvas id="life-canvas" width="960" height="480" tabindex="0" aria-label="Conway’s Game of Life. Draw with left click or touch, erase with right click. Space plays or pauses, C clears, V toggles Void Seed."></canvas>
@@ -65,9 +63,8 @@
       </li>
       </ol>
     </details>
-    <section class="living-wall" aria-labelledby="living-wall-title">
-      <h2 id="living-wall-title">The living wall</h2>
-      <p>I treat physical touch as a capacitative source of life: a hand enters the field, a cell wakes, and the grid begins to compose itself based on algorithmic rules.</p>
+    <section class="living-wall" aria-label="Living light installation">
+      <p>In this project, physical touch will be a capacitative source of life in a living light installation.</p>
     </section>
   </main>
 </body>

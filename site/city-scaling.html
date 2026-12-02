@@ -1,75 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <link rel="icon" href="/favicon.ico?v=20260703" sizes="any">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=20260703">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20260703">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20260703">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20260703">
-    <script>
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-        }
-        window.scrollTo(0, 0);
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:image" content="https://vishnoi.site/images/megrid.png">
-    <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://vishnoi.site/images/megrid.png">
-    <script src="js/descriptor-marquee.js" defer></script>
-    <meta name="view-transition" content="same-origin">
-    <title>The Scale-Free Dynamics of U.S. Cities | Samvardhan Vishnoi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/project-detail.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:image" content="https://vishnoi.site/assets/images/megrid.png">
+  <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
+  <meta name="view-transition" content="same-origin">
+  <title>The Scale-Free Dynamics of U.S. Cities | Samvardhan Vishnoi</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="art/assets/css/art-links.css">
+  <link rel="stylesheet" href="assets/css/portfolio-home.css">
+  <link rel="stylesheet" href="assets/css/portfolio-data.css">
+  <script src="art/assets/js/art-type.js" defer></script>
 </head>
-
-<body data-page="city">
-    <div id="cursor-img"></div>
-
-    <nav class="nav-container home-only">
-        <a href="index.html" id="btn-main-home" class="text-btn" data-index="5">home</a>
-        <button class="project-back-btn" id="project-back-btn" type="button" aria-label="Back to about">&lt;</button>
+<body class="portfolio-data" data-accent="blue">
+  <header class="site-header">
+    <nav aria-label="Portfolio">
+      <a class="home-back" href="index.html"><span aria-hidden="true">←</span> Home</a>
     </nav>
-
-    <div class="die-container" id="die-trigger">
-        <div class="cube" id="cube">
-            <div class="cube__face cube__face--1"><div class="dot"></div></div>
-            <div class="cube__face cube__face--2"><div class="dot"></div><div class="dot"></div></div>
-            <div class="cube__face cube__face--3"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-            <div class="cube__face cube__face--4"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-            <div class="cube__face cube__face--5"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-            <div class="cube__face cube__face--6"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-        </div>
-    </div>
-
-    <div id="bg-gif-wrapper">
-        <video id="city-scaling-bg" class="active" src="videos/city-scaling-bg.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-        <div class="bg-overlay"></div>
-        <div class="film-grain"></div>
-
-        <div id="animation-container" class="align-left">
-            <h1 class="project-title align-left">THE SCALE-FREE DYNAMICS OF U.S. CITIES</h1>
-            <div id="detail-header">
-                <span class="detail-meta"><span class="descriptor-track"><span>URBAN DATA MODELING&nbsp;&nbsp;✦&nbsp;&nbsp;344 U.S. CITIES&nbsp;&nbsp;✦&nbsp;&nbsp;MISSING FBI DATA</span><span aria-hidden="true">URBAN DATA MODELING&nbsp;&nbsp;✦&nbsp;&nbsp;344 U.S. CITIES&nbsp;&nbsp;✦&nbsp;&nbsp;MISSING FBI DATA</span></span></span>
-                <span class="detail-subtitle">Ph.D. in Physics · Complex Systems</span>
-                <span class="detail-collaboration">Northwestern University</span>
-                <span class="detail-date">Jan 2022 - Present</span>
-            </div>
-        </div>
-
-        <div id="detail-desc-container" class="align-left">
-            <div id="detail-desc">
-                <span class="detail-project-description">Scaling laws reveal a quiet geometry beneath urban life: as cities grow, patterns emerge in innovation, infrastructure, inequality, and violence.</span>
-                <span class="detail-project-description">This project uses ideas from physics and complex systems to study how U.S. cities change with population size, and how deviations from expected scaling relationships expose the histories and structures that make each city.</span>
-                <span class="detail-subtitle">Publications</span>
+  </header>
+  <main>
+    <header class="data-heading"><h1>The Scale-Free Dynamics of U.S. Cities</h1>
+      <p class="data-meta">Urban data modeling · 344 U.S. metropolitan areas · Missing FBI data</p></header>
+    <div class="data-split">
+      <section class="data-prose" aria-label="Project summary">
+        <p>Scaling laws reveal a quiet geometry beneath urban life: as cities grow, patterns emerge in innovation, infrastructure, inequality, and violence.</p>
+                <p>This project uses ideas from physics and complex systems to study how U.S. cities change with population size, and how deviations from expected scaling relationships expose the histories and structures that make each city.</p>
+                <p>I built Bayesian models to account for gaps in 35 years of FBI reporting across roughly 20,000 agencies.</p>
+                <h2>Publications</h2>
                 <span class="detail-publication-list">
                     <span class="detail-publication-item">
                         <span class="detail-publication-title">Changes in poverty and ethnic diversity explain 60 year of US Murder Rate</span>
                         <span class="detail-authors">Vishnoi<span class="detail-author-marker">2</span></span>
                         <span class="detail-status">2026</span>
+                        <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates">Code</a>
                     </span>
                     <span class="detail-publication-item">
                         <span class="detail-publication-title">A Bayesian Heirarchical scaling model for estimating U.S. Arrest data</span>
@@ -77,39 +44,13 @@
                         <span class="detail-status">2026</span>
                     </span>
                 </span>
-            </div>
-        </div>
+      </section>
+      <aside class="data-aside" aria-label="Research role">
+        <h2>Ph.D. in Physics · Complex Systems</h2>
+        <p>Northwestern University</p>
+        <p class="data-meta">Jan 2022 - Present</p>
+      </aside>
     </div>
-
-    <script>
-        const projectBackBtn = document.getElementById('project-back-btn');
-        const cityScalingBg = document.getElementById('city-scaling-bg');
-
-        function returnToAboutTarget() {
-            let y = 0;
-            try {
-                y = Number(sessionStorage.getItem('aboutReturnY')) || 0;
-            } catch {
-                y = 0;
-            }
-            return `index.html?return=about&y=${encodeURIComponent(y)}`;
-        }
-
-        function keepCityScalingLooping() {
-            if (!cityScalingBg || typeof cityScalingBg.play !== 'function') return;
-            cityScalingBg.muted = true;
-            cityScalingBg.loop = true;
-            cityScalingBg.play().catch(() => {});
-        }
-
-        projectBackBtn.addEventListener('click', () => {
-            window.location.href = returnToAboutTarget();
-        });
-
-        window.addEventListener('DOMContentLoaded', keepCityScalingLooping);
-    </script>
-    <script src="js/site-nav.js?v=20260713-scroll-return"></script>
-    <script src="js/cursor.js"></script>
+  </main>
 </body>
-
 </html>

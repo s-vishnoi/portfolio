@@ -2,28 +2,30 @@ a[href]:is(:not(:has(img)), :has(> img + span)) {
   text-decoration: none;
 }
 
-a[href]:is(:not(:has(img)), :has(> img + span))::after {
-  content: "";
-  display: inline-block;
-  width: .32em;
-  height: .32em;
-  margin-inline-start: .4em;
-  border: solid currentColor;
-  border-width: 1px 1px 0 0;
-  vertical-align: .3em;
+a[href]:is(:not(:has(img)), :has(> img + span)):not(:has(.link-tail))::after,
+.link-tail::after {
+  content: "\2060⌝" / "";
+  padding-inline-start: .32em;
+  font-size: .8em;
+  vertical-align: .16em;
 }
 
-a[href]:is(:hover, :focus-visible)::after {
-  transform: translate(.12em, -.12em);
-}
+.link-tail { display: inline-block; white-space: nowrap; }
+.home-back { font-size: .85rem; white-space: nowrap; }
+.art-back { white-space: nowrap; }
 
 a[href]:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
-.bit-reveal { position: relative; display: inline-block; max-width: 100%; }
-.bit-reveal.is-decoding { color: transparent; text-shadow: none; }
+.bit-reveal.is-decoding {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: transparent;
+  text-shadow: none;
+}
 .bit-reveal.is-decoding::after {
   content: attr(data-bits) / "";
   position: absolute;

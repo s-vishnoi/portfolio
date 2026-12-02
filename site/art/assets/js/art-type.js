@@ -14,7 +14,25 @@ portrait?.addEventListener('pointermove', (event) => {
 });
 portrait?.addEventListener('pointerleave', () => portrait.classList.remove('is-revealing'));
 
-if (!reducedMotion.matches) {
+for (const link of document.querySelectorAll('a[href]:is(:not(:has(img)), :has(> img + span)):not([aria-current="page"])')) {
+  const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+  let lastText;
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.textContent.trim() && !node.parentElement.closest('svg, [aria-hidden="true"]')) {
+      lastText = node;
+    }
+  }
+  if (!lastText) continue;
+  const match = lastText.textContent.match(/(\S+)\s*$/);
+  const tail = document.createElement('span');
+  tail.className = 'link-tail';
+  tail.textContent = match[1];
+  lastText.textContent = lastText.textContent.slice(0, match.index);
+  lastText.after(tail);
+}
+
+if (!reducedMotion.matches && !document.body.classList.contains('portfolio-article')) {
   const pending = new WeakMap();
   const renderBits = (visual, progress = 0) => {
     const original = Array.from(visual.textContent);

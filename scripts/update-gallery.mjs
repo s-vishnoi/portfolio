@@ -4,10 +4,9 @@ const imageExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 const videoExtension = /\.(?:mp4|webm)$/i;
 const gallery = /(<div class="photo-grid">)\s*[\s\S]*?(\s*<\/div>)/;
 const galleries = [
-  { file: 'new-art-site/index.html', folder: 'pics/', alt: 'Deformative Signal project documentation' },
-  { file: 'deformative-signal/index.html', folder: 'pics/', alt: 'Deformative Signal project documentation' },
-  { file: 'signal-tech.html', folder: 'signal-tech-media/', alt: 'Deformative Signal workshop documentation', silent: true },
-  { file: 'vj.html', folder: 'vj/', alt: 'VJ set documentation', captions: { 'vj/IMG_9037.mp4': 'lh-schubas, chicago' } },
+  { file: 'art/deformative-signal.html', folder: 'media/deformative-signal/pics/', alt: 'Deformative Signal project documentation' },
+  { file: 'art/signal-tech.html', folder: 'media/tech/', alt: 'Deformative Signal workshop documentation', silent: true },
+  { file: 'art/vj.html', folder: 'media/vj/', alt: 'VJ set documentation', captions: { 'media/vj/IMG_9037.mp4': 'lh-schubas, chicago' } },
 ];
 let updated = 0;
 

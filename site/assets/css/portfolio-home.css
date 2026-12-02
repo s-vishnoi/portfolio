@@ -1,0 +1,89 @@
+@font-face {
+  font-family: Geist Mono;
+  src: url("../../art/assets/fonts/geist-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ink: #e9e5de;
+  --quiet: #aaa9a2;
+  --line: #353632;
+  --ground: #141513;
+  --research: #9abde0;
+  --consulting: #d9b47f;
+  --art: #c6a8de;
+  --writing: #a6c6a2;
+  --civic: #d6a49c;
+  --roles: #b8b9cd;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--ground);
+  font: 1rem/1.65 "Geist Mono", ui-monospace, monospace;
+}
+
+a { color: inherit; }
+a:hover { color: #a5c7ed; }
+
+.site-header, main { width: min(92%, 69rem); margin-inline: auto; }
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
+.site-header nav { width: 100%; justify-content: flex-start; }
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 62ch) auto;
+  justify-content: start;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  padding-block: clamp(1.75rem, 5vw, 3.75rem) clamp(1.35rem, 4vw, 2.5rem);
+}
+.intro h1 { margin: 0 0 .55rem; font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.15; }
+.intro p { margin: 0; max-width: 62ch; }
+.intro-portrait {
+  display: block;
+  width: clamp(7.5rem, 18vw, 12.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 53%;
+  background: #242622;
+}
+
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 5vw, 3.5rem); }
+.work article { min-width: 0; border-top: 1px solid var(--line); padding-block: 1rem 1.25rem; scroll-margin-top: 1rem; }
+.work article:nth-child(-n + 2) { --project-accent: var(--research); }
+.work article:nth-child(3) { --project-accent: var(--consulting); }
+.work article:nth-child(4) { --project-accent: var(--art); }
+.work h2 { margin: .2rem 0; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 500; line-height: 1.35; }
+.work h2 a { color: var(--project-accent, var(--ink)); }
+.work h2 a:is(:hover, :focus-visible) { color: var(--ink); }
+.work p { margin: 0; font-size: .875rem; }
+.work .project-field { color: var(--quiet); font-size: .8rem; }
+
+.more, footer { border-top: 1px solid var(--line); padding-block: 1rem; }
+.more { font-size: clamp(1.05rem, 2vw, 1.3rem); }
+footer { margin-top: 1rem; padding-bottom: 2rem; }
+#contact-section nav { justify-content: flex-end; }
+
+@media (max-width: 560px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  nav { gap: .3rem .85rem; }
+}
+
+@media (max-width: 420px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .intro-portrait { justify-self: start; }
+}

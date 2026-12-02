@@ -56,6 +56,10 @@
       color: inherit;
       text-underline-offset: .2em;
     }
+    .venue-name {
+      font-size: calc(clamp(1.15rem, 2.2vw, 1.6rem) * var(--art-display-scale, 1));
+      line-height: 1.2;
+    }
     .work-section {
       width: min(92%, 78rem);
       margin: 0 auto;
@@ -70,7 +74,8 @@
       .preview-media, .venue, .preview .gallery-feature { grid-area: auto; }
     }
     .gallery-feature {
-      grid-area: 3 / 1;
+      grid-area: 3 / 1 / 4 / -1;
+      justify-self: center;
       width: min(100%, 30rem);
       margin: 0;
     }
@@ -79,6 +84,9 @@
     .event-group h2 { margin: 0 0 .25rem; }
     .event-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.6rem, 2vw, 1.5rem); }
     .event-group .event-media { margin-top: 1rem; }
+    @media (min-width: 800px) {
+      .event-media.event-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     .event-gallery .event-media > :is(a, video, .loop-player) { grid-column: auto; min-width: 0; }
     @media (max-width: 520px) {
       .event-media { grid-template-columns: minmax(0, 1fr); }
@@ -162,18 +170,74 @@
       }
     }
     a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
+    .dome-archive {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: 1rem clamp(1rem, 4vw, 4rem);
+      width: min(92%, 78rem);
+      margin: clamp(1.5rem, 5vw, 4rem) auto 3rem;
+      padding-top: clamp(1.5rem, 4vw, 3rem);
+      border-top: 1px solid rgb(225 221 206 / .28);
+      text-align: left;
+    }
+    .dome-toggle {
+      justify-self: start;
+      padding: .45rem 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+    }
+    .dome-photos {
+      position: relative;
+      aspect-ratio: 1 / var(--dome-height, .42);
+    }
+    .dome-photos img {
+      position: absolute;
+      top: .5rem;
+      left: 50%;
+      width: min(48%, 30rem);
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transform: translate(var(--dome-x, calc(-50% + var(--offset) * 5%)), var(--dome-y, 0%));
+      transition: transform .32s ease;
+    }
+    .dome-photos img:nth-child(1) { --scatter-x: -103%; --scatter-y: 12%; }
+    .dome-photos img:nth-child(2) { --scatter-x: 3%; --scatter-y: 0%; }
+    .dome-photos img:nth-child(3) { --scatter-x: 3%; --scatter-y: 111%; }
+    .dome-photos img:nth-child(4) { --scatter-x: -103%; --scatter-y: 123%; }
+    .dome-photos img:nth-child(5) { --scatter-x: -38%; --scatter-y: 234%; }
+    @media (hover: hover) {
+      .dome-archive:hover .dome-photos { --dome-height: 1.25; }
+      .dome-archive:hover .dome-photos img { --dome-x: var(--scatter-x); --dome-y: var(--scatter-y); }
+    }
+    .dome-toggle[aria-expanded="true"] + .dome-photos { --dome-height: 1.25; }
+    .dome-toggle[aria-expanded="true"] + .dome-photos img {
+      --dome-x: var(--scatter-x);
+      --dome-y: var(--scatter-y);
+    }
+    @media (max-width: 620px) {
+      .dome-archive { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dome-photos img { transition: none; }
+    }
   </style>
   <link rel="stylesheet" href="assets/css/media-grid.css">
   <script src="assets/js/media-playback.js" defer></script>
   <link rel="stylesheet" href="assets/css/signal-nav.css">
-  <script src="assets/js/signal-theme.js"></script>
   <script src="assets/js/art-type.js" defer></script>
 </head>
 <body>
   <nav class="signal-nav" aria-label="Art projects">
-    <a class="signal-home" href="../index.html">Home</a>
-    <a href="index.html">Art</a>
-    <span aria-current="page">Performance Art</span>
+    <a class="signal-home home-back" href="../index.html"><span aria-hidden="true">←</span> Home</a>
+    <a class="art-back" href="index.html" aria-label="Back to art"><span aria-hidden="true">←</span></a>
+    <span aria-current="page">Performance</span>
     <a href="signal-tech.html">Sensors</a>
     <a href="vj.html">Video</a>
     <a href="cellular-automata.html">Cellular Automata</a>
@@ -186,7 +250,7 @@
           <a href="media/deformative-signal/video_preview.mp4">Download the performance preview</a>
         </video>
       </div>
-      <p class="venue">Custom wearable motion sensors turn the performer’s movements into live sound and stage lighting.<br>Argaez Gallery (<a href="https://www.instagram.com/argaez____/">@argaez____</a>), CDMX.</p>
+      <p class="venue">Custom wearable motion sensors turn the performer’s movements into live sound and stage lighting.<br><span class="venue-name">Argaez Gallery (<a href="https://www.instagram.com/argaez____/">@argaez____</a>), CDMX.</span></p>
       <div class="gallery-feature">
         <a href="media/deformative-signal/pics/IMG_0319.jpg"><img src="media/deformative-signal/pics/IMG_0319.jpg" width="1165" height="1139" alt="Sueños Portales flyer for Deformative Signal by Angeliki and Vishnoi" loading="lazy"></a>
       </div>
@@ -196,9 +260,10 @@
       <section class="event-group" aria-labelledby="no-nation">
         <h2 id="no-nation">No Nation Art, Chicago</h2>
         <a href="https://www.instagram.com/nonationartlab/?hl=en">@nonationartlab</a>
-        <div class="event-media">
+        <div class="event-media event-photos">
           <a href="media/deformative-signal/pics/IMG_0083%202.JPG"><img src="media/deformative-signal/pics/IMG_0083%202.JPG" alt="Deformative Signal setup at No Nation Art" loading="lazy"></a>
           <a href="media/deformative-signal/pics/P1030611.JPG"><img src="media/deformative-signal/pics/P1030611.JPG" alt="Deformative Signal performance under red stage light" loading="lazy"></a>
+          <a href="media/deformative-signal/pics/no-nation-5532.jpg"><img src="media/deformative-signal/pics/no-nation-5532.jpg" width="1800" height="1350" alt="Deformative Signal documentation at No Nation Art" loading="lazy"></a>
         </div>
       </section>
       <div class="event-media project-documentation" aria-label="Additional project documentation">
@@ -234,8 +299,23 @@
         </article>
       </div>
     </section>
+    <section class="dome-archive" aria-label="The Dome, Philadelphia, 2020">
+      <button class="dome-toggle" type="button" aria-expanded="false" aria-controls="dome-photos">curator &amp; performer @ the dome, philadelphia</button>
+      <div class="dome-photos" id="dome-photos">
+        <img src="media/dome/guitar.jpg" alt="Guitar performance" style="--offset: -2" loading="lazy">
+        <img src="media/dome/sax.jpg" alt="Saxophone performance" style="--offset: -1" loading="lazy">
+        <img src="media/dome/costume.png" alt="Performance costume" style="--offset: 2" loading="lazy">
+        <img src="media/dome/me.png" alt="Vishnoi at The Dome" style="--offset: 1" loading="lazy">
+        <img src="media/dome/ambience.JPG" alt="The Dome performance space" style="--offset: 0" loading="lazy">
+      </div>
+    </section>
   </main>
   <script>
+    const domeToggle = document.querySelector('.dome-toggle');
+    domeToggle.addEventListener('click', () => {
+      domeToggle.setAttribute('aria-expanded', String(domeToggle.getAttribute('aria-expanded') !== 'true'));
+    });
+
     const gallery = document.querySelector('.photo-grid');
     const lens = document.createElement('div');
     lens.className = 'photo-lens';

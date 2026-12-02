@@ -159,8 +159,14 @@
       .signal-outputs { border-inline-start: 1px solid var(--wire); padding-inline-start: .75rem; }
     }
     .work-section { padding: 2rem 0 4rem; }
-    .sensor-finale { width: min(100%, 34rem); margin: clamp(3rem, 12vh, 8rem) auto; }
+    .sensor-finale { width: min(100%, 24rem); margin: clamp(3rem, 12vh, 8rem) 0 clamp(3rem, 12vh, 8rem) auto; }
     .sensor-finale video { display: block; width: 100%; height: auto; }
+    .elastic-clip {
+      width: min(100%, 26rem);
+      margin: clamp(1.5rem, 5vw, 4rem) auto;
+      text-align: center;
+    }
+    .elastic-clip video { display: block; width: 100%; height: auto; }
     .work-section .photo-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(.75rem, 2vw, 1.5rem);
@@ -193,15 +199,14 @@
   <link rel="stylesheet" href="assets/css/media-grid.css">
   <script src="assets/js/media-playback.js" defer></script>
   <link rel="stylesheet" href="assets/css/signal-nav.css">
-  <script src="assets/js/signal-theme.js"></script>
   <script src="assets/js/art-type.js" defer></script>
 </head>
 <body>
   <pre class="terminal-trace" aria-hidden="true"><span>// Deformative Signal</span><span>if (mpuReady) sampleMotion();</span><span>sendMotion();</span></pre>
   <nav class="signal-nav" aria-label="Art projects">
-    <a class="signal-home" href="../index.html">Home</a>
-    <a href="index.html">Art</a>
-    <a href="deformative-signal.html">Performance Art</a>
+    <a class="signal-home home-back" href="../index.html"><span aria-hidden="true">←</span> Home</a>
+    <a class="art-back" href="index.html" aria-label="Back to art"><span aria-hidden="true">←</span></a>
+    <a href="deformative-signal.html">Performance</a>
     <span aria-current="page">Sensors</span>
     <a href="vj.html">Video</a>
     <a href="cellular-automata.html">Cellular Automata</a>
@@ -267,6 +272,10 @@
         </figure>
       </div>
     </section>
+    <figure class="media-captioned elastic-arts-5511">
+      <video src="media/tech/elastic-arts-5511.mp4" width="300" muted loop controls playsinline preload="metadata" data-loop-player aria-label="Elastic Arts 16-channel system"></video>
+      <figcaption>Elastic Arts Chicago· 16-channel speaker system</figcaption>
+    </figure>
     <section class="sensor-finale" aria-label="Inverted sensor video">
       <video src="media/tech/Screen%20Recording%202026-11-30%20at%204.33.16%E2%80%AFPM.mp4" muted loop controls playsinline preload="metadata" data-loop-player data-silent aria-label="Inverted footage of the sensor hardware"></video>
     </section>

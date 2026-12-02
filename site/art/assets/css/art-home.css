@@ -27,7 +27,7 @@ main {
 
 h1 {
   margin: 0;
-  font-size: clamp(1.35rem, 5.5vw, 2.6rem);
+  font-size: clamp(1.1rem, 2.35vw, 1.6rem);
   font-weight: 400;
   letter-spacing: -.055em;
   text-shadow: 0 0 12px #df344c55;
@@ -104,7 +104,6 @@ a {
   padding: .4rem .1rem;
 }
 
-.home-link { font-size: 1rem; }
 
 a:hover,
 a:focus-visible {
