@@ -59,7 +59,12 @@
     .venue-name {
       display: inline-block;
       margin-top: .35rem;
-      font-size: calc(clamp(1.5rem, 3.2vw, 2.35rem) * var(--art-display-scale, 1));
+      color: var(--art-heading);
+      font-family: var(--art-display);
+      font-weight: var(--art-display-weight);
+      font-style: var(--art-display-style);
+      letter-spacing: var(--art-display-tracking);
+      font-size: calc(clamp(1.15rem, 2.2vw, 1.6rem) * var(--art-display-scale, 1));
       line-height: 1.2;
     }
     .work-section {
