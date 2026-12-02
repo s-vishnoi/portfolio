@@ -19,6 +19,7 @@
 
 .loop-player { position: relative; }
 .loop-player video { cursor: pointer; }
+.loop-player video::-webkit-media-controls-start-playback-button { display: none; }
 .video-actions { display: flex; justify-content: flex-end; gap: .35rem; }
 .loop-player .video-actions { position: absolute; z-index: 1; top: .4rem; right: .4rem; }
 .video-actions button {
