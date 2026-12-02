@@ -1,32 +1,71 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Experimental Video | Vishnoi</title>
+  <title>Experimental Visuals | Vishnoi</title>
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="assets/css/signal-transition.css">
   <style>
-    body { margin: 0; background: #161714; color: #e1ddce; font-family: ui-monospace, monospace; }
-    main { width: min(92%, 78rem); margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem) 0 4rem; }
-    iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-    a { color: #a1efdd; }
-    .video-credit {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: baseline; gap: .35rem 1rem; margin-top: .75rem;
+    body {
+      margin: 0;
+      background: #161714;
+      color: #e1ddce;
+      font-family: ui-monospace, monospace;
     }
-    .video-caption { margin: 0; font-size: 1rem; }
+
+    main {
+      width: min(92%, 78rem);
+      margin: 0 auto;
+      padding: clamp(1rem, 3vw, 2.5rem) 0 4rem;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+
+    a {
+      color: #a1efdd;
+    }
+
+    .video-credit {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .35rem 1rem;
+      margin-top: .75rem;
+    }
+
+    .video-caption {
+      margin: 0;
+      font-size: 1rem;
+    }
+
     .cdmx-clips {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(.5rem, 1.5vw, 1rem);
     }
-    .cdmx-clips video { display: block; width: 100%; height: auto; }
-    @media (max-width: 620px) {
-      .cdmx-clips { grid-template-columns: minmax(0, 1fr); }
+
+    .cdmx-clips video {
+      display: block;
+      width: 100%;
+      height: auto;
     }
+
+    @media (max-width: 620px) {
+      .cdmx-clips {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     main .photo-grid {
       margin-top: clamp(1.25rem, 4vw, 2.5rem);
       display: flex;
@@ -34,49 +73,95 @@
       justify-content: flex-end;
       gap: clamp(.5rem, 1.5vw, 1rem);
     }
-    main .photo-grid > a { flex: 0 1 21.25rem; }
-    main .photo-grid > figure { flex: 0 1 14.75rem; }
+
+    main .photo-grid>a {
+      flex: 0 1 21.25rem;
+    }
+
+    main .photo-grid>figure {
+      flex: 0 1 14.75rem;
+    }
+
     .instagram {
       width: min(100%, 34rem);
       margin: clamp(3rem, 8vw, 7rem) 0 0;
       text-align: left;
     }
-    .instagram .instagram-media { margin: 0 !important; }
-    .instagram iframe { aspect-ratio: auto; max-width: 100%; margin: 0 !important; }
-    .instagram a { display: inline-block; margin-top: .65rem; }
+
+    .instagram-head {
+      margin: 0 0 .75rem;
+      font-size: .95rem;
+    }
+
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.45rem, 1.2vw, .75rem);
+    }
+
+    .instagram-grid a {
+      display: block;
+      overflow: hidden;
+    }
+
+    .instagram-grid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
   </style>
   <link rel="stylesheet" href="assets/css/media-grid.css">
   <script src="assets/js/media-playback.js" defer></script>
   <link rel="stylesheet" href="assets/css/signal-nav.css">
   <script src="assets/js/art-type.js" defer></script>
 </head>
+
 <body>
   <nav class="signal-nav" aria-label="Art projects">
     <a class="signal-home home-back" href="../index.html"><span aria-hidden="true">←</span> Home</a>
     <a class="art-back" href="index.html" aria-label="Back to art"><span aria-hidden="true">←</span></a>
     <a href="deformative-signal.html">Performance</a>
     <a href="signal-tech.html">Sensors</a>
-    <span aria-current="page">Video</span>
+    <span aria-current="page">Visuals</span>
     <a href="cellular-automata.html">Cellular Automata</a>
   </nav>
   <main>
     <section class="cdmx-clips" aria-label="Featured CDMX set">
-      <video src="media/vj/SaveClip.App_AQMNTw5LVapBIEz33pR6HVlXFMsr3Awh8mqmDKXUlpQn65qQAAEGPITJpU5seMbVNviia0lrWlNWPrnhoGOeot4c0zUt1Lnqe6K7ofI.mp4" width="1280" height="720" poster="media/posters/cdmx-clip-1.jpg" loop controls playsinline preload="metadata" data-loop-player data-sound-on aria-label="CDMX VJ set, clip 1"></video>
-      <video src="media/vj/SaveClip.App_AQN1T4gpZcTe3606aAF11iLUJ-LPjFQBz5ZMeiLzBmcbMkOtHu5D2JmaoD9EWYcCJ1-iGWaTBVc-yfKDbKCtoiQtjeMMJJ1cN5LA8p8.mp4" width="1280" height="720" poster="media/posters/cdmx-clip-2.jpg" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="CDMX VJ set, clip 2"></video>
+      <video
+        src="media/vj/SaveClip.App_AQMNTw5LVapBIEz33pR6HVlXFMsr3Awh8mqmDKXUlpQn65qQAAEGPITJpU5seMbVNviia0lrWlNWPrnhoGOeot4c0zUt1Lnqe6K7ofI.mp4"
+        width="1280" height="720" poster="media/posters/cdmx-clip-1.jpg" loop controls playsinline preload="metadata"
+        data-loop-player data-sound-on aria-label="CDMX VJ set, clip 1"></video>
+      <video
+        src="media/vj/SaveClip.App_AQN1T4gpZcTe3606aAF11iLUJ-LPjFQBz5ZMeiLzBmcbMkOtHu5D2JmaoD9EWYcCJ1-iGWaTBVc-yfKDbKCtoiQtjeMMJJ1cN5LA8p8.mp4"
+        width="1280" height="720" poster="media/posters/cdmx-clip-2.jpg" autoplay muted loop controls playsinline
+        preload="metadata" data-loop-player aria-label="CDMX VJ set, clip 2"></video>
     </section>
     <div class="video-credit">
-      <p class="video-caption">Audio-reactive installation · CDMX VJ set b2b&nbsp;<a href="https://www.instagram.com/bvssett/">@bvssett</a></p>
+      <p class="video-caption">Audio-reactive installation · CDMX VJ set b2b&nbsp;<a
+          href="https://www.instagram.com/bvssett/">@bvssett</a></p>
     </div>
     <div class="photo-grid">
-        <a href="media/vj/IMG_9786.jpg"><img src="media/vj/IMG_9786.jpg" alt="Public Option event flyer crediting visuals by Vishangel" loading="lazy"></a>
-        <figure class="media-captioned"><video src="media/vj/schubas-vj-set.mp4" width="540" height="960" poster="media/posters/schubas-vj-set.jpg" autoplay muted loop controls playsinline preload="metadata" data-loop-player aria-label="Schubas VJ set"></video><figcaption>Schubas VJ set · TouchDesigner</figcaption></figure>
-      </div>
+      <a href="media/vj/IMG_9786.jpg"><img src="media/vj/IMG_9786.jpg"
+          alt="Public Option event flyer crediting visuals by Vishangel" loading="lazy"></a>
+      <figure class="media-captioned"><video src="media/vj/schubas-vj-set.mp4" width="540" height="960"
+          poster="media/posters/schubas-vj-set.jpg" autoplay muted loop controls playsinline preload="metadata"
+          data-loop-player aria-label="Schubas VJ set"></video>
+        <figcaption>Schubas VJ set · TouchDesigner</figcaption>
+      </figure>
+    </div>
     <section class="instagram" aria-label="Vishangel on Instagram">
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/vishangel__/" data-instgrm-version="14">
-        <a href="https://www.instagram.com/vishangel__/">View @vishangel__ on Instagram</a>
-      </blockquote>
+      <p class="instagram-head"><a href="https://www.instagram.com/vishangel__/">@vishangel__ on Instagram</a></p>
+      <div class="instagram-grid">
+        <a href="https://www.instagram.com/p/DgYwUX8xv-X/"><img src="media/vj/instagram/DgYwUX8xv-X.jpg"
+            alt="Wearable sensor test post by @vishangel__" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DgYijzTAi1A/"><img src="media/vj/instagram/DgYijzTAi1A.jpg"
+            alt="Generative horse matrix visual by @vishangel__" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DgWB7b8RsJ9/"><img src="media/vj/instagram/DgWB7b8RsJ9.jpg"
+            alt="Generative numeric matrix visual by @vishangel__" loading="lazy"></a>
+      </div>
     </section>
-    <script async src="https://www.instagram.com/embed.js"></script>
   </main>
 </body>
+
 </html>

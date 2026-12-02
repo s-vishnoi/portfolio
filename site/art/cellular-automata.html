@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,56 +12,64 @@
   <script src="assets/js/art-type.js" defer></script>
   <script src="assets/js/gallery-life.js" defer></script>
 </head>
+
 <body class="life-page">
   <nav class="signal-nav" aria-label="Art projects">
     <a class="signal-home home-back" href="../index.html"><span aria-hidden="true">←</span> Home</a>
     <a class="art-back" href="index.html" aria-label="Back to art"><span aria-hidden="true">←</span></a>
     <a href="deformative-signal.html">Performance</a>
     <a href="signal-tech.html">Sensors</a>
-    <a href="vj.html">Video</a>
+    <a href="vj.html">Visuals</a>
     <span aria-current="page">Cellular Automata</span>
   </nav>
   <main>
     <article class="project">
-      <p class="life-aim">I'm going to make the Game of Life algorithm come to life in an interactive sensory art installation.</p>
+      <p class="life-aim">I'm going to make the Game of Life algorithm come to life in an interactive sensory art
+        installation.</p>
       <div class="life">
-        <canvas id="life-canvas" width="960" height="480" tabindex="0" aria-label="Conway’s Game of Life. Draw with left click or touch, erase with right click. Space plays or pauses, C clears, V toggles Void Seed."></canvas>
+        <canvas id="life-canvas" width="960" height="480" tabindex="0"
+          aria-label="Conway’s Game of Life. Draw with left click or touch, erase with right click. Space plays or pauses, C clears, V toggles Void Seed."></canvas>
       </div>
       <div class="life-controls">
         <button id="life-toggle" class="life-button is-playing" type="button" aria-label="Pause Game of Life"></button>
-        <span>click to feed a square life</span>
+        <span>click + drag to feed life</span>
       </div>
     </article>
     <details class="life-explainer">
       <summary>What’s an automaton?</summary>
       <ol class="life-passages" role="list">
-      <li>
-        <span aria-hidden="true">01</span>
-        <div>
-          <p>How does a flock of birds swivel so gracefully around the modern city skyline?</p>
-          <p>How do two flowers, on mountains across corners of the planet, grow to evolve similar geometries?</p>
-        </div>
-      </li>
-      <li>
-        <span aria-hidden="true">02</span>
-        <div>
-          <p>50 years ago, John Conway conceived a discrete grid model of computation where complex, emergent behaviors arise from incredibly simple local rules.</p>
-          <p>The mesmerizing diversity of the natural world, our biology, and our societies, can be interpreted through finite local rules.</p>
-        </div>
-      </li>
-      <li>
-        <span aria-hidden="true">03</span>
-        <div>
-          <p>While most generative artificial intelligence today relies on regurgitation and remixing of spoon-fed and stolen data, I believe we can generate a beautiful landscape from capturing token concepts as simple rules and letting them self-evolve.</p>
-        </div>
-      </li>
-      <li>
-        <span aria-hidden="true">04</span>
-        <div>
-          <p>I explore local interactions as a generative source of beauty in vision and sound.</p>
-          <p>Can core sounds self-interact to generate a sonic landscape as graceful to the human ear, as a flock of birds is to the human eye?</p>
-        </div>
-      </li>
+        <li>
+          <span aria-hidden="true">01</span>
+          <div>
+            <p>How does a flock of birds swivel so gracefully around the modern city skyline?</p>
+            <p>How do two flowers, on mountains across corners of the planet, grow to evolve similar geometries?</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">02</span>
+          <div>
+            <p>50 years ago, John Conway conceived a discrete grid model of computation where complex, emergent
+              behaviors arise from incredibly simple local rules.</p>
+            <p>The mesmerizing diversity of the natural world, our biology, and our societies, can be interpreted
+              through finite local rules.</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">03</span>
+          <div>
+            <p>While most generative artificial intelligence today relies on regurgitation and remixing of spoon-fed and
+              stolen data, I believe we can generate a beautiful landscape from capturing token concepts as simple rules
+              and letting them self-evolve.</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">04</span>
+          <div>
+            <p>I explore local interactions as a generative source of beauty in vision and sound.</p>
+            <p>Can core sounds self-interact to generate a sonic landscape as graceful to the human ear, as a flock of
+              birds is to the human eye?</p>
+          </div>
+        </li>
       </ol>
     </details>
     <section class="living-wall" aria-label="Living light installation">
@@ -68,4 +77,5 @@
     </section>
   </main>
 </body>
+
 </html>
