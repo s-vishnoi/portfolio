@@ -43,36 +43,14 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 66ch) auto;
+  grid-template-columns: minmax(0, 62ch) auto;
   justify-content: start;
   align-items: center;
   gap: clamp(1rem, 3vw, 2.25rem);
   padding-block: clamp(1.75rem, 5vw, 3.75rem) clamp(1.35rem, 4vw, 2.5rem);
 }
-.intro-copy { display: grid; gap: .9rem; }
-.intro h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.15; }
-.intro p { margin: 0; max-width: 66ch; }
-.intro .intro-kicker {
-  color: var(--research);
-  font-size: .875rem;
-  font-weight: 500;
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
-.intro .availability {
-  color: var(--ink);
-  padding-left: .85rem;
-  border-left: 2px solid var(--consulting);
-}
-.intro-actions { align-items: center; margin-top: .15rem; }
-.intro-actions a { text-underline-offset: .2em; }
-.intro-actions .primary-action {
-  padding: .45rem .7rem;
-  color: var(--ground);
-  background: var(--ink);
-  text-decoration: none;
-}
-.intro-actions .primary-action:is(:hover, :focus-visible) { color: var(--ground); background: var(--research); }
+.intro h1 { margin: 0 0 .55rem; font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.15; }
+.intro p { margin: 0; max-width: 62ch; }
 .intro-portrait {
   display: block;
   width: clamp(7.5rem, 18vw, 12.5rem);
