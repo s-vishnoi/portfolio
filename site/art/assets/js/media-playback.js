@@ -71,6 +71,7 @@ function playInView(element, play, pause) {
 for (const video of document.querySelectorAll('video[data-loop-player]')) {
   const soundOn = video.hasAttribute('data-sound-on');
   video.muted = !soundOn;
+  video.defaultMuted = !soundOn;
   const container = document.createElement('div');
   container.className = 'loop-player';
   video.before(container);
@@ -81,12 +82,19 @@ for (const video of document.querySelectorAll('video[data-loop-player]')) {
     play: () => video.play().catch(() => {}),
     pause: () => video.pause(),
     isMuted: () => video.muted,
-    setMuted: muted => { video.muted = muted; },
+    setMuted: muted => {
+      video.muted = muted;
+      video.defaultMuted = muted;
+    },
   }, { silent: video.hasAttribute('data-silent') });
 
   for (const event of ['play', 'pause', 'ended', 'volumechange']) {
     video.addEventListener(event, sync);
   }
+  video.addEventListener('click', () => {
+    if (video.paused || video.ended) video.play().catch(() => {});
+    else video.pause();
+  });
   video.controls = false;
   playInView(video, async isActive => {
     try {
@@ -94,7 +102,11 @@ for (const video of document.querySelectorAll('video[data-loop-player]')) {
     } catch (error) {
       if (error.name !== 'NotAllowedError' || video.muted || !isActive()) return;
       video.muted = true;
+      video.defaultMuted = true;
+      sync();
       await video.play().catch(() => {});
+    } finally {
+      sync();
     }
   }, () => video.pause());
 }
