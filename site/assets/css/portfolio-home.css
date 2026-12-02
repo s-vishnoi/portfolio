@@ -43,7 +43,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 62ch) auto;
+  grid-template-columns: minmax(0, 62ch) auto minmax(0, 1fr);
   justify-content: start;
   align-items: center;
   gap: clamp(1rem, 3vw, 2.25rem);
@@ -55,6 +55,10 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
   margin-block: .8rem;
   color: var(--research);
   font-weight: 500;
+}
+.intro-hire {
+  grid-column: 1 / -1;
+  justify-self: end;
 }
 .intro-portrait {
   display: block;
