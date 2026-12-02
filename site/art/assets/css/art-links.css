@@ -1,0 +1,45 @@
+a[href]:is(:not(:has(img)), :has(> img + span)) {
+  text-decoration: none;
+}
+
+a[href]:is(:not(:has(img)), :has(> img + span))::after {
+  content: "";
+  display: inline-block;
+  width: .32em;
+  height: .32em;
+  margin-inline-start: .4em;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  vertical-align: .3em;
+}
+
+a[href]:is(:hover, :focus-visible)::after {
+  transform: translate(.12em, -.12em);
+}
+
+a[href]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.bit-reveal { position: relative; display: inline-block; max-width: 100%; }
+.bit-reveal.is-decoding { color: transparent; text-shadow: none; }
+.bit-reveal.is-decoding::after {
+  content: attr(data-bits) / "";
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: #65b8ff;
+  text-shadow: 0 0 .4em #65b8ff;
+  filter: blur(.55px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bit-reveal.is-decoding { color: inherit; }
+  .bit-reveal.is-decoding::after { content: none; }
+}
+
+:focus-visible .bit-reveal.is-decoding { color: inherit; }
+:focus-visible .bit-reveal.is-decoding::after { content: none; }

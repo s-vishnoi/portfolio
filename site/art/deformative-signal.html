@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Performance</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="assets/css/signal-transition.css">
+  <style>
+    :root {
+      --signal: #e1ddce;
+      --instrument-type: ui-monospace, monospace;
+    }
+    body { margin: 0; background: #161714; color: var(--signal); isolation: isolate; }
+    @media (prefers-reduced-motion: no-preference) {
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: url("media/deformative-signal/Sequence_03_loop.gif") center / cover no-repeat;
+        opacity: .25;
+      }
+    }
+    .work-page.body-map { display: block; padding: 0; }
+    .preview {
+      width: min(92%, 78rem);
+      min-height: calc(100svh - 3rem);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-content: center;
+      align-items: end;
+      gap: .75rem clamp(1rem, 4vw, 4rem);
+      padding: 1rem 0;
+      box-sizing: border-box;
+    }
+    .preview-media { grid-area: 1 / 1 / 2 / -1; min-width: 0; width: 100%; }
+    .preview .preview-media .loop-player { width: 100%; margin: 0; }
+    .preview .preview-media video {
+      display: block;
+      width: 100%;
+      max-height: 84svh;
+      background: #080a07;
+    }
+    .venue {
+      grid-area: 2 / 1 / 3 / -1;
+      margin: 0;
+      color: var(--signal);
+      font: 600 .875rem/1.5 var(--instrument-type);
+      text-align: center;
+    }
+    .venue a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+    .work-section {
+      width: min(92%, 78rem);
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+    .work-section h2 {
+      color: var(--signal);
+      font: 600 clamp(1.25rem, 3vw, 2rem)/1.2 var(--instrument-type);
+    }
+    @media (max-width: 620px) {
+      .preview { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .preview-media, .venue, .preview .gallery-feature { grid-area: auto; }
+    }
+    .gallery-feature {
+      grid-area: 3 / 1;
+      width: min(100%, 30rem);
+      margin: 0;
+    }
+    .work-section.event-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+    .event-gallery > * { width: 100%; min-width: 0; }
+    .event-group h2 { margin: 0 0 .25rem; }
+    .event-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.6rem, 2vw, 1.5rem); }
+    .event-group .event-media { margin-top: 1rem; }
+    .event-gallery .event-media > :is(a, video, .loop-player) { grid-column: auto; min-width: 0; }
+    @media (max-width: 520px) {
+      .event-media { grid-template-columns: minmax(0, 1fr); }
+    }
+    .gallery-feature img { display: block; width: 100%; height: auto; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(.6rem, 1.5vw, 1.2rem);
+    }
+    .photo-grid a {
+      grid-column: span 4;
+    }
+    @media (max-width: 700px) {
+      .photo-grid a { grid-column: span 6; }
+    }
+    .photo-grid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: contain;
+      background: #080a07;
+    }
+    .photo-grid.is-magnifying img { cursor: none; }
+    .photo-lens {
+      position: fixed;
+      z-index: 1;
+      width: 8rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--signal);
+      background: #080a07 no-repeat;
+      box-shadow: 0 0 .75rem #080a0780;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    .work-section p { max-width: 68ch; font: 1rem/1.7 var(--instrument-type); }
+    .project-description {
+      display: grid;
+      grid-template-columns: minmax(0, 20rem) minmax(0, 40ch);
+      justify-content: center;
+      align-items: center;
+      gap: clamp(1rem, 3vw, 2.5rem);
+      text-align: center;
+    }
+    .project-clip { width: min(100%, 20rem); justify-self: center; }
+    .project-clip video { display: block; width: 100%; height: auto; }
+    @media (max-width: 620px) {
+      .project-description { grid-template-columns: minmax(0, 1fr); }
+    }
+    .work-section.project-description p { margin-inline: auto; }
+    .work-section .project-statement {
+      max-width: 40ch;
+    }
+    .work-section a { color: #a1efdd; }
+    .collaborators {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(13rem, 22rem) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: center;
+    }
+    .collaborator-bio h3 {
+      margin: 0 0 .75rem;
+      color: var(--signal);
+      font: 600 1rem/1.3 var(--instrument-type);
+    }
+    .collaborator-bio p { margin: 0; }
+    .collaborator-photo {
+      display: block;
+      color: inherit;
+    }
+    .collaborator-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    @media (max-width: 760px) {
+      .collaborators { grid-template-columns: 1fr; }
+      .collaborator-photo {
+        width: min(100%, 22rem);
+        margin: 0 auto;
+      }
+    }
+    a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
+  </style>
+  <link rel="stylesheet" href="assets/css/media-grid.css">
+  <script src="assets/js/media-playback.js" defer></script>
+  <link rel="stylesheet" href="assets/css/signal-nav.css">
+  <script src="assets/js/signal-theme.js"></script>
+  <script src="assets/js/art-type.js" defer></script>
+</head>
+<body>
+  <nav class="signal-nav" aria-label="Art projects">
+    <a class="signal-home" href="../index.html">Home</a>
+    <a href="index.html">Art</a>
+    <span aria-current="page">Performance Art</span>
+    <a href="signal-tech.html">Sensors</a>
+    <a href="vj.html">Video</a>
+    <a href="cellular-automata.html">Cellular Automata</a>
+  </nav>
+  <main class="work-page body-map" aria-label="Deformative Signal">
+    <section class="preview" aria-label="Performance video and flyer">
+      <div class="preview-media">
+        <video loop controls playsinline preload="metadata" poster="media/deformative-signal/video_poster.jpg" data-loop-player data-sound-on aria-label="Deformative Signal preview">
+          <source src="media/deformative-signal/video_preview.mp4" type="video/mp4">
+          <a href="media/deformative-signal/video_preview.mp4">Download the performance preview</a>
+        </video>
+      </div>
+      <p class="venue">Custom wearable motion sensors turn the performer’s movements into live sound and stage lighting.<br>Argaez Gallery (<a href="https://www.instagram.com/argaez____/">@argaez____</a>), CDMX.</p>
+      <div class="gallery-feature">
+        <a href="media/deformative-signal/pics/IMG_0319.jpg"><img src="media/deformative-signal/pics/IMG_0319.jpg" width="1165" height="1139" alt="Sueños Portales flyer for Deformative Signal by Angeliki and Vishnoi" loading="lazy"></a>
+      </div>
+    </section>
+
+    <section class="work-section photo-grid event-gallery" aria-label="Project gallery">
+      <section class="event-group" aria-labelledby="no-nation">
+        <h2 id="no-nation">No Nation Art, Chicago</h2>
+        <a href="https://www.instagram.com/nonationartlab/?hl=en">@nonationartlab</a>
+        <div class="event-media">
+          <a href="media/deformative-signal/pics/IMG_0083%202.JPG"><img src="media/deformative-signal/pics/IMG_0083%202.JPG" alt="Deformative Signal setup at No Nation Art" loading="lazy"></a>
+          <a href="media/deformative-signal/pics/P1030611.JPG"><img src="media/deformative-signal/pics/P1030611.JPG" alt="Deformative Signal performance under red stage light" loading="lazy"></a>
+        </div>
+      </section>
+      <div class="event-media project-documentation" aria-label="Additional project documentation">
+        <a href="media/deformative-signal/pics/IMG_0320.jpg"><img src="media/deformative-signal/pics/IMG_0320.jpg" alt="Deformative Signal project documentation" loading="lazy"></a>
+        <a href="media/deformative-signal/pics/IMG_0321.jpg"><img src="media/deformative-signal/pics/IMG_0321.jpg" alt="Deformative Signal project documentation" loading="lazy"></a>
+      </div>
+    </section>
+
+    <section class="work-section project-description" aria-label="Project description">
+      <div class="project-clip">
+        <video src="media/deformative-signal/pics/sensor-performance-crop.mp4" width="540" height="960" muted loop controls playsinline preload="metadata" data-loop-player aria-label="Deformative Signal project documentation video"></video>
+      </div>
+      <div>
+      <p class="project-statement">The aim of the work is to bridge the boundary of experience between the performer and the audience. Through custom wearable sensors, the performer’s movements and poses directly drive carefully curated light and sound installations in real time.</p>
+      <p><a href="signal-tech.html">Explore the sensors</a></p>
+      </div>
+    </section>
+
+    <section class="work-section" aria-label="Collaborators">
+      <div class="collaborators">
+        <article class="collaborator-bio">
+          <h3>Alexia</h3>
+          <p>Alexia is a contortionist whose movement drives the work’s live sound, light, and physiological signals.</p>
+        </article>
+
+        <a class="collaborator-photo" href="media/deformative-signal/IMG_5383.jpg">
+          <img src="media/deformative-signal/IMG_5383.jpg" alt="Alexia and Vishnoi together" loading="lazy">
+        </a>
+
+        <article class="collaborator-bio">
+          <h3>Vishnoi</h3>
+          <p>Vishnoi is a complexity physicist and data artist who builds the wearable sensing, computational, sound, and light systems behind the performance.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const gallery = document.querySelector('.photo-grid');
+    const lens = document.createElement('div');
+    lens.className = 'photo-lens';
+    lens.hidden = true;
+    lens.setAttribute('aria-hidden', 'true');
+    document.body.append(lens);
+
+    function hideLens() {
+      lens.hidden = true;
+      gallery.classList.remove('is-magnifying');
+    }
+
+    gallery.addEventListener('pointermove', event => {
+      const photo = event.target;
+      if (event.pointerType !== 'mouse' || !(photo instanceof HTMLImageElement) || !photo.naturalWidth) {
+        hideLens();
+        return;
+      }
+
+      const box = photo.getBoundingClientRect();
+      const scale = Math.min(box.width / photo.naturalWidth, box.height / photo.naturalHeight);
+      const width = photo.naturalWidth * scale;
+      const height = photo.naturalHeight * scale;
+      const x = event.clientX - box.left - (box.width - width) / 2;
+      const y = event.clientY - box.top - (box.height - height) / 2;
+      if (x < 0 || x > width || y < 0 || y > height) {
+        hideLens();
+        return;
+      }
+
+      const zoom = 2.5;
+      lens.style.left = `${event.clientX}px`;
+      lens.style.top = `${event.clientY}px`;
+      lens.style.backgroundImage = `url(${JSON.stringify(photo.currentSrc)})`;
+      lens.style.backgroundSize = `${width * zoom}px ${height * zoom}px`;
+      lens.style.backgroundPosition = `calc(4rem - ${x * zoom}px) calc(4rem - ${y * zoom}px)`;
+      lens.hidden = false;
+      gallery.classList.add('is-magnifying');
+    });
+    gallery.addEventListener('pointerleave', hideLens);
+    window.addEventListener('scroll', hideLens, { passive: true });
+  </script>
+</body>
+</html>

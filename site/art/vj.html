@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Experimental Video | Vishnoi</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="assets/css/signal-transition.css">
+  <style>
+    body { margin: 0; background: #161714; color: #e1ddce; font-family: ui-monospace, monospace; }
+    main { width: min(92%, 78rem); margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem) 0 4rem; }
+    iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .youtube-player iframe { min-height: 200px; }
+    .youtube-player { position: relative; }
+    .youtube-player:not(.is-ready) iframe { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+    .youtube-fallback { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+    .youtube-fallback img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+    .youtube-fallback span { position: relative; padding: .65rem .9rem; background: #111d; }
+    .youtube-player.is-ready .youtube-fallback { display: none; }
+    a { color: #a1efdd; }
+    .video-credit {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: baseline; gap: .35rem 1rem; margin-top: .75rem;
+    }
+    .video-caption { margin: 0; font-size: 1rem; }
+    .watch-link { margin: 0; font-size: .875rem; }
+    main .photo-grid {
+      margin-top: clamp(1.25rem, 4vw, 2.5rem);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: clamp(.5rem, 1.5vw, 1rem);
+    }
+    main .photo-grid > a { flex: 0 1 21.25rem; }
+    main .photo-grid > figure { flex: 0 1 14.75rem; }
+    .instagram {
+      width: min(100%, 34rem);
+      margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+      text-align: left;
+    }
+    .instagram .instagram-media { margin: 0; }
+    .instagram iframe { aspect-ratio: auto; max-width: 100%; }
+    .instagram a { display: inline-block; margin-top: .65rem; }
+  </style>
+  <link rel="stylesheet" href="assets/css/media-grid.css">
+  <script src="assets/js/media-playback.js" defer></script>
+  <link rel="stylesheet" href="assets/css/signal-nav.css">
+  <script src="assets/js/signal-theme.js"></script>
+  <script src="assets/js/art-type.js" defer></script>
+</head>
+<body>
+  <nav class="signal-nav" aria-label="Art projects">
+    <a class="signal-home" href="../index.html">Home</a>
+    <a href="index.html">Art</a>
+    <a href="deformative-signal.html">Performance Art</a>
+    <a href="signal-tech.html">Sensors</a>
+    <span aria-current="page">Video</span>
+    <a href="cellular-automata.html">Cellular Automata</a>
+  </nav>
+  <main>
+    <div class="youtube-player">
+      <a class="youtube-fallback" href="https://www.youtube.com/watch?v=fpFua45RuFo">
+        <img src="https://i.ytimg.com/vi/fpFua45RuFo/hqdefault.jpg" alt="">
+        <span>Watch the CDMX set on YouTube</span>
+      </a>
+      <iframe id="vj-youtube" data-youtube-player
+        data-src="https://www.youtube.com/embed/fpFua45RuFo?autoplay=0&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;enablejsapi=1&amp;loop=1&amp;playlist=fpFua45RuFo"
+        title="VJ set in CDMX" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-credit">
+      <p class="video-caption">TouchDesigner-based generative projection art · CDMX</p>
+      <p class="watch-link"><a href="https://www.youtube.com/watch?v=fpFua45RuFo">Watch the full set on YouTube</a></p>
+    </div>
+    <div class="photo-grid">
+        <a href="media/vj/IMG_9786.jpg"><img src="media/vj/IMG_9786.jpg" alt="Public Option event flyer crediting visuals by Vishangel" loading="lazy"></a>
+        <figure class="media-captioned"><video src="media/vj/IMG_9037.mp4" muted loop controls playsinline preload="metadata" data-loop-player aria-label="lh-schubas, chicago"></video><figcaption>lh-schubas, chicago</figcaption></figure>
+      </div>
+    <section class="instagram" aria-label="Vishangel on Instagram">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/vishangel__/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/vishangel__/">View @vishangel__ on Instagram</a>
+      </blockquote>
+    </section>
+    <script async src="https://www.instagram.com/embed.js"></script>
+  </main>
+</body>
+</html>

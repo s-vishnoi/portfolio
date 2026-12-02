@@ -1,0 +1,112 @@
+@import url("art-links.css");
+
+@font-face {
+  font-family: Geist Mono;
+  src: url("../fonts/geist-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  background: #090506;
+  color: #f0d9d9;
+  font-family: "Geist Mono", monospace;
+}
+
+main {
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vh, 2.5rem);
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 5.5vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  text-shadow: 0 0 12px #df344c55;
+}
+
+.face-scan {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.face-scan img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.face-scan .face-code {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.face-scan .face-code {
+  display: none;
+  pointer-events: none;
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .face-scan.has-cursor-reveal .face-code { display: block; }
+  .face-scan.is-revealing .face-code {
+    --left: clamp(0px, calc(var(--cursor-x) - 60px), 100%);
+    --right: clamp(0px, calc(var(--cursor-x) + 60px), 100%);
+    --top: clamp(0px, calc(var(--cursor-y) - 60px), 100%);
+    --bottom: clamp(0px, calc(var(--cursor-y) + 60px), 100%);
+    clip-path: polygon(evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      var(--left) var(--top), var(--right) var(--top),
+      var(--right) var(--bottom), var(--left) var(--bottom),
+      var(--left) var(--top), 0 0
+    );
+  }
+}
+
+nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, 26rem)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.4rem, 3vw, 2.5rem);
+  width: min(100%, 65rem);
+}
+.links-left,
+.links-right {
+  display: grid;
+  gap: clamp(1rem, 8vh, 4rem);
+}
+
+.links-left { text-align: right; }
+.links-right { text-align: left; }
+.home-link { grid-column: 2; justify-self: center; }
+
+@media (max-width: 420px) {
+  nav { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .face-scan { grid-area: 1 / 1 / 2 / -1; width: min(75vw, 19rem); justify-self: center; }
+  .links-left, .links-right { gap: .65rem; text-align: center; }
+  .home-link { grid-column: 1 / -1; }
+}
+
+a {
+  color: inherit;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  padding: .4rem .1rem;
+}
+
+.home-link { font-size: 1rem; }
+
+a:hover,
+a:focus-visible {
+  color: #ff9aa8;
+}

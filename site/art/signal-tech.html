@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Sensors | Deformative Signal</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="assets/css/signal-transition.css">
+  <style>
+    :root { color-scheme: dark; --ink: #e1ddce; --signal: #c0dbcd; }
+    body { margin: 0; color: var(--ink); background: #151613; isolation: isolate; font: 1rem/1.55 ui-monospace, monospace; }
+    .terminal-trace {
+      position: fixed; z-index: -1; inset: 12vh 4vw auto auto; pointer-events: none;
+      margin: 0; color: #899b90; opacity: .21; font: .875rem/1.85 ui-monospace, monospace;
+      max-width: 90vw; max-height: 82svh; overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 22%);
+    }
+    .terminal-trace span { display: block; width: max-content; }
+    .trace-toggle {
+      margin-inline-start: auto; padding: 0; border: 0; background: none;
+      color: #899b90; font: inherit; cursor: pointer;
+    }
+    .trace-toggle[aria-pressed="true"] { color: var(--signal); }
+    .trace-toggle:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .terminal-trace:not(.is-static) span { animation: type-trace .55s steps(30, end) both; }
+      @keyframes type-trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    }
+    main { width: min(92%, 78rem); margin: auto; }
+    a { color: var(--signal); }
+    .pose {
+      min-height: calc(100svh - 3rem); display: grid; place-items: center; align-content: center;
+      gap: 1rem; text-align: center; margin: 0;
+    }
+    .pose-layout {
+      --flow-gap: clamp(1rem, 4vw, 4rem);
+      --wire: #65b8ff;
+      container-type: inline-size;
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center; gap: var(--flow-gap); width: 100%;
+    }
+    .sensor-figure { position: relative; width: 100%; justify-self: start; }
+    .pose img { display: block; width: min(100%, 43svh); height: auto; }
+    .sensor-leads { position: absolute; inset: 0; width: min(100%, 43svh); height: 100%; pointer-events: none; }
+    .sensor-leads path, .sensor-leads circle { fill: none; stroke: var(--wire); stroke-width: 3; }
+    .callouts { display: grid; gap: clamp(1rem, 8vh, 4rem); text-align: left; }
+    .callouts.sensor-input { position: relative; gap: 1.5rem; }
+    @media (min-width: 681px) {
+      .sensor-figure::after {
+        content: ""; position: absolute; top: 50%; left: min(100%, 43svh); right: 0;
+        border-top: 1px solid var(--wire); pointer-events: none;
+      }
+      .sensor-input .callout:last-child > summary { text-align: center; }
+      .sensor-input .callout:first-child {
+        position: absolute;
+        bottom: calc(100% + .7rem);
+        inset-inline-start: calc(-24cqw - var(--flow-gap) * .25);
+        width: max-content;
+      }
+    }
+    .sensor-input .callout:last-child::before {
+      content: ""; position: absolute; top: 50%; right: 100%;
+      width: var(--flow-gap); border-top: 1px solid var(--wire); pointer-events: none;
+    }
+    .callouts.signal-outputs {
+      --output-gap: clamp(7rem, 24vh, 14rem);
+      position: relative;
+      gap: var(--output-gap);
+    }
+    .signal-outputs .callout::before {
+      content: ""; position: absolute; right: 100%; width: calc(var(--flow-gap) / 2);
+      top: .8em; height: calc(50% + var(--output-gap) / 2);
+      border: solid var(--wire); border-width: 1px 0 0 1px; pointer-events: none;
+    }
+    .signal-outputs .callout:last-child::before {
+      top: auto; bottom: calc(100% - .8em); border-width: 0 0 1px 1px;
+    }
+    .sensor-input .callout:last-child::after {
+      content: ""; position: absolute; left: 100%; top: 50%;
+      width: calc(var(--flow-gap) / 2); border-top: 1px solid var(--wire); pointer-events: none;
+    }
+    .callout { position: relative; margin: 0; }
+    .callout summary { display: block; cursor: pointer; list-style: none; font-size: clamp(1.05rem, 2vw, 1.5rem); }
+    .callout summary::-webkit-details-marker { display: none; }
+    .callout summary span { display: block; color: var(--signal); font-size: clamp(.875rem, 1.25vw, 1.05rem); }
+    .callout summary .code-indicator {
+      display: inline-block; margin-inline-end: .45em; color: #a7b3aa;
+    }
+    .code-indicator::before { content: "[+]"; }
+    .callout[open] .code-indicator::before { content: "[-]"; }
+    .callout:is([open], :hover) summary .code-indicator { color: #e1f4e7; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pose-layout { perspective: 850px; }
+      .pose-layout .callout {
+        animation: flow-forward .55s var(--flow-delay) cubic-bezier(.2, .8, .3, 1) backwards;
+      }
+      .sensor-input .callout:first-child { --flow-delay: .35s; --flow-depth: 80px; }
+      .sensor-input .callout:last-child { --flow-delay: .85s; --flow-depth: 155px; }
+      .signal-outputs .callout { --flow-delay: 1.25s; --flow-depth: 240px; }
+      .signal-outputs .callout:last-child { --flow-delay: 1.45s; }
+      .work-section:not(:focus-within) { animation: gallery-in .45s 1.55s ease-out both; }
+      @keyframes flow-forward {
+        from { opacity: 0; transform: translate3d(-.7rem, .25rem, calc(-1 * var(--flow-depth))); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      @media (min-width: 681px) {
+        .pose-layout > .sensor-figure {
+          animation: figure-retreat .95s .2s cubic-bezier(.25, .75, .25, 1) backwards;
+        }
+        @keyframes figure-retreat {
+          from { transform: translate3d(31cqw, 0, 110px); }
+          to { transform: translate3d(0, 0, 0); }
+        }
+      }
+      @keyframes gallery-in {
+        from { opacity: 0; transform: translateY(.6rem); }
+        to { opacity: 1; transform: none; }
+      }
+      .callout:nth-child(2) { --hint-delay: 3s; }
+      .callouts:last-of-type .callout:first-child { --hint-delay: 6s; }
+      .callouts:last-of-type .callout:nth-child(2) { --hint-delay: 9s; }
+      .pose-layout:not(:hover, :focus-within, :has(.callout[open])) .code-indicator {
+        animation: next-callout 12s linear infinite;
+        animation-delay: calc(1.95s + var(--hint-delay, 0s));
+      }
+      @keyframes next-callout {
+        0%, 24% { color: #e1f4e7; background: #304238; }
+        25%, 100% { color: #a7b3aa; background: transparent; }
+      }
+    }
+    .callout summary:hover, .callout[open] summary { color: #b9f1cd; }
+    .callout summary:focus-visible { outline: 2px solid #b9f1cd; outline-offset: 5px; }
+    .callout[open] { z-index: 3; }
+    .code-pop {
+      position: absolute; top: 100%; left: 0; width: min(17rem, 75vw);
+      box-sizing: border-box; padding: .45rem .5rem .6rem; text-align: left;
+      max-height: min(33svh, 13rem); overflow: auto;
+      color: rgb(128 220 155 / .48);
+    }
+    .callouts:last-of-type .code-pop { left: auto; right: 0; }
+    .code-pop p { margin: 0 0 .35rem; color: inherit; font-size: .75rem; }
+    .code-pop pre { margin: 0; font: .75rem/1.45 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .code-pop code { font: inherit; }
+    .code-pop code span { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .callout[open] code span {
+        animation: type-trace 220ms steps(22, end) both;
+        animation-delay: calc(var(--line) * 100ms);
+      }
+    }
+    @media (max-width: 680px) {
+      .pose-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sensor-figure { grid-column: 1 / -1; width: min(75%, 17rem); }
+      .callouts.sensor-input { gap: 1rem; }
+      .callouts.signal-outputs { gap: 4rem; }
+      .sensor-input .callout:last-child::before, .sensor-input .callout:last-child::after,
+      .signal-outputs .callout::before { display: none; }
+      .signal-outputs { border-inline-start: 1px solid var(--wire); padding-inline-start: .75rem; }
+    }
+    .work-section { padding: 2rem 0 4rem; }
+    .sensor-finale { width: min(100%, 34rem); margin: clamp(3rem, 12vh, 8rem) auto; }
+    .sensor-finale video { display: block; width: 100%; height: auto; }
+    .work-section .photo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.75rem, 2vw, 1.5rem);
+    }
+    .work-section .photo-grid > :is(a, figure) { width: 100%; }
+    .work-section .photo-grid :is(img, video) {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #080a07;
+    }
+    .photo-grid a span { display: inline-block; margin-top: .55rem; font-size: .875rem; }
+    a:focus-visible { outline: 2px solid #e4ff91; outline-offset: 4px; }
+    @media (max-width: 700px) {
+      .terminal-trace { inset: 12vh .5rem auto auto; opacity: .12; font-size: .75rem; }
+      .work-section .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .photo-grid.is-magnifying img { cursor: none; }
+    .photo-lens {
+      position: fixed;
+      z-index: 1;
+      width: 8rem;
+      aspect-ratio: 1;
+      background: #080a07 no-repeat;
+      box-shadow: 0 0 .75rem #080a0780;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/media-grid.css">
+  <script src="assets/js/media-playback.js" defer></script>
+  <link rel="stylesheet" href="assets/css/signal-nav.css">
+  <script src="assets/js/signal-theme.js"></script>
+  <script src="assets/js/art-type.js" defer></script>
+</head>
+<body>
+  <pre class="terminal-trace" aria-hidden="true"><span>// Deformative Signal</span><span>if (mpuReady) sampleMotion();</span><span>sendMotion();</span></pre>
+  <nav class="signal-nav" aria-label="Art projects">
+    <a class="signal-home" href="../index.html">Home</a>
+    <a href="index.html">Art</a>
+    <a href="deformative-signal.html">Performance Art</a>
+    <span aria-current="page">Sensors</span>
+    <a href="vj.html">Video</a>
+    <a href="cellular-automata.html">Cellular Automata</a>
+    <button class="trace-toggle" type="button" aria-label="Animate background code" aria-pressed="true" title="Toggle background typing" hidden>&lt;/&gt;</button>
+  </nav>
+  <main>
+    <figure class="pose" aria-label="Sensor system diagram">
+      <div class="pose-layout">
+        <div class="sensor-figure">
+          <img src="media/deformative-signal/figure.png" width="406" height="614"
+            alt="Figure in a pose with sensor patches on the arms and torso" fetchpriority="high">
+          <svg class="sensor-leads" viewBox="0 0 406 614" aria-hidden="true">
+            <path d="M187 253H312V307H406 M283 332H312V307 M162 371H312V332"/>
+            <circle cx="180" cy="253" r="7"/>
+            <circle cx="276" cy="332" r="7"/>
+            <circle cx="155" cy="371" r="7"/>
+          </svg>
+        </div>
+        <div class="callouts sensor-input">
+          <details class="callout">
+            <summary><span class="code-indicator" aria-hidden="true"></span>Motion sensors<span>MPU6050 · 6-axis IMU</span></summary>
+            <div class="code-pop">
+              <p>sensor_wrist.ino</p>
+              <pre><code><span style="--line: 0">constexpr unsigned long SAMPLE_MS = 5;</span><span style="--line: 1">constexpr unsigned long SEND_MS = 10;</span><span style="--line: 2"> </span><span style="--line: 3">void loop() {</span><span style="--line: 4">  unsigned long now = millis();</span><span style="--line: 5">  if (now - lastSampleAt &gt;= SAMPLE_MS) {</span><span style="--line: 6">    lastSampleAt = now;</span><span style="--line: 7">    if (mpuReady) sampleMotion();</span><span style="--line: 8">    else mpuReady = startMpu();</span><span style="--line: 9">  }</span><span style="--line: 10">  if (mpuReady &amp;&amp; now - lastSendAt &gt;= SEND_MS) {</span><span style="--line: 11">    lastSendAt = now;</span><span style="--line: 12">    sendMotion();</span><span style="--line: 13">  }</span><span style="--line: 14">  // …</span><span style="--line: 15">}</span></code></pre>
+            </div>
+          </details>
+          <details class="callout">
+            <summary><span class="code-indicator" aria-hidden="true"></span>Wireless System<span>ESP32-C3 · ESP-NOW</span></summary>
+            <div class="code-pop">
+              <p>sensor_wrist.ino</p>
+              <pre><code><span style="--line: 0">void sendMotion() {</span><span style="--line: 1">  lastSentImpact = static_cast&lt;uint8_t&gt;(peakImpact * 255.0f);</span><span style="--line: 2">  int16_t packetVertical = static_cast&lt;int16_t&gt;(</span><span style="--line: 3">    constrain(verticalVelocity, -1.0f, 1.0f) * 32767.0f);</span><span style="--line: 4">  uint8_t packetIntensity = static_cast&lt;uint8_t&gt;(intensity * 255.0f);</span><span style="--line: 5">  uint8_t packetTwist = static_cast&lt;uint8_t&gt;(twist * 255.0f);</span><span style="--line: 6">  uint8_t packetImpact = lastSentImpact;</span><span style="--line: 7"> </span><span style="--line: 8">  MotionPacket packet = {</span><span style="--line: 9">    PACKET_MAGIC, PACKET_VERSION, sequenceNumber++,</span><span style="--line: 10">    packetVertical, packetIntensity, packetTwist, packetImpact</span><span style="--line: 11">  };</span><span style="--line: 12">  esp_now_send(broadcastMac, reinterpret_cast&lt;uint8_t *&gt;(&amp;packet), sizeof(packet));</span><span style="--line: 13">  peakImpact = 0.0f;</span><span style="--line: 14">}</span></code></pre>
+            </div>
+          </details>
+        </div>
+        <div class="callouts signal-outputs">
+          <details class="callout">
+            <summary><span class="code-indicator" aria-hidden="true"></span>Stage lighting<span>TouchDesigner RGB → LEDs</span></summary>
+            <div class="code-pop">
+              <p>pulser_spine.ino</p>
+              <pre><code><span style="--line: 0">void renderSpine() {</span><span style="--line: 1">  unsigned long tdNow = millis();</span><span style="--line: 2">  if (tdFrameActive &amp;&amp; tdNow - tdFrameReceivedAt &lt;= TD_FRAME_TIMEOUT_MS) {</span><span style="--line: 3">    for (uint16_t i = 0; i &lt; NUM_LEDS; ++i)</span><span style="--line: 4">      leds[i] = CRGB(tdRgb[i * 3], tdRgb[i * 3 + 1], tdRgb[i * 3 + 2]);</span><span style="--line: 5">    FastLED.show();</span><span style="--line: 6">    return;</span><span style="--line: 7">  }</span><span style="--line: 8">  tdFrameActive = false;</span><span style="--line: 9">  // …</span><span style="--line: 10">}</span></code></pre>
+            </div>
+          </details>
+          <details class="callout">
+            <summary><span class="code-indicator" aria-hidden="true"></span>Live sound<span>ESP32-S3 · USB audio + MIDI</span></summary>
+            <div class="code-pop">
+              <p>music_brain.c</p>
+              <pre><code><span style="--line: 0">uint8_t incoming[4];</span><span style="--line: 1">while (tud_midi_available()) {</span><span style="--line: 2">  if (!tud_midi_packet_read(incoming)) continue;</span><span style="--line: 3"> </span><span style="--line: 4">  const uint8_t status = incoming[1] &amp; 0xf0;</span><span style="--line: 5">  const uint8_t note = incoming[2] &amp; 0x7f;</span><span style="--line: 6">  const uint8_t velocity = incoming[3] &amp; 0x7f;</span><span style="--line: 7">  if (status == 0x90 &amp;&amp; note == AUDIOSYNC_NOTE &amp;&amp; velocity &gt; 0) {</span><span style="--line: 8">    broadcast_audiosync(velocity);</span><span style="--line: 9">    ESP_LOGI(TAG, "AUDIOSYNC velocity=%u -&gt; rope + metallic", velocity);</span><span style="--line: 10">  } else if (status == 0xb0 &amp;&amp; note == AUDIOSYNC_CC &amp;&amp; velocity &gt; 4) {</span><span style="--line: 11">    broadcast_audiosync(velocity);</span><span style="--line: 12">    // …</span><span style="--line: 13">  }</span><span style="--line: 14">}</span></code></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </figure>
+    <section class="work-section" aria-label="Workshop documentation">
+      <div class="photo-grid">
+        <a href="media/tech/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg"><img src="media/tech/AFE7CB7E-AEC6-4386-9982-8CCC2E0045FF_1_105_c.jpeg" alt="USB-C microcontroller held in a soldering jig" loading="lazy"><span>Radio</span></a>
+        <a href="media/tech/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg"><img src="media/tech/A10DCCD4-07D0-4582-A93E-0FA863A21A92_1_102_o.jpeg" alt="Two driver modules mounted on a red breakout board" loading="lazy"><span>Drivers</span></a>
+        <a href="media/tech/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png"><img src="media/tech/Screenshot%202026-11-30%20at%204.12.01%E2%80%AFPM.png" alt="Circuit board with a blue display and illuminated status LEDs" loading="lazy"><span>Prototype</span></a>
+        <a href="media/tech/IMG_7685%202.jpg"><img src="media/tech/IMG_7685%202.jpg" alt="Sensor hardware and wiring" loading="lazy"><span>Sensor hardware</span></a>
+        <a href="media/tech/IMG_5409.jpeg"><img src="media/tech/IMG_5409.jpeg" alt="Wearable sensors positioned on hands" loading="lazy"><span>Wearable sensors</span></a>
+        <figure class="media-captioned">
+          <video src="media/tech/IMG_5216.mp4" muted loop controls playsinline preload="metadata" data-loop-player data-silent aria-label="Deformative Signal workshop documentation video"></video>
+          <figcaption>Workshop footage</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="sensor-finale" aria-label="Inverted sensor video">
+      <video src="media/tech/Screen%20Recording%202026-11-30%20at%204.33.16%E2%80%AFPM.mp4" muted loop controls playsinline preload="metadata" data-loop-player data-silent aria-label="Inverted footage of the sensor hardware"></video>
+    </section>
+  </main>
+  <script>
+    const callouts = [...document.querySelectorAll('.callout')];
+    const trace = document.querySelector('.terminal-trace');
+    const traceToggle = document.querySelector('.trace-toggle');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const traceLines = callouts.flatMap(callout => [
+      ' ',
+      `// ${callout.querySelector('.code-pop p').textContent}`,
+      ...[...callout.querySelectorAll('code span')].map(line => line.textContent),
+    ]);
+    let traceIndex = 0;
+    let traceTimer;
+    let traceEnabled = true;
+
+    function advanceTrace() {
+      const row = document.createElement('span');
+      row.textContent = traceLines[traceIndex];
+      traceIndex = (traceIndex + 1) % traceLines.length;
+      trace.append(row);
+      if (trace.childElementCount > 64) trace.firstElementChild.remove();
+      trace.scrollTop = trace.scrollHeight;
+    }
+
+    function syncTrace() {
+      clearInterval(traceTimer);
+      const animate = traceEnabled && !reducedMotion.matches;
+      traceToggle.hidden = reducedMotion.matches;
+      traceToggle.setAttribute('aria-pressed', String(animate));
+      trace.classList.toggle('is-static', !animate);
+      if (animate && !document.hidden) traceTimer = setInterval(advanceTrace, 780);
+    }
+
+    traceToggle.addEventListener('click', () => {
+      traceEnabled = !traceEnabled;
+      syncTrace();
+    });
+    reducedMotion.addEventListener('change', syncTrace);
+    document.addEventListener('visibilitychange', syncTrace);
+    syncTrace();
+
+    let pinned = null;
+
+    function showCallout(selected) {
+      callouts.forEach(callout => { callout.open = callout === selected; });
+    }
+
+    for (const callout of callouts) {
+      const summary = callout.querySelector('summary');
+      summary.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+
+        if (pinned !== callout) pinned = null;
+        showCallout(callout);
+        callout.querySelector('.code-pop').scrollTop = 0;
+      });
+      callout.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && pinned !== callout) callout.open = false;
+      });
+      summary.addEventListener('click', event => {
+        event.preventDefault();
+        pinned = pinned === callout ? null : callout;
+        showCallout(pinned);
+      });
+    }
+    document.addEventListener('pointerdown', event => {
+      if (!event.target.closest('.callout')) {
+        pinned = null;
+        showCallout(null);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        pinned = null;
+        showCallout(null);
+      }
+    });
+
+    const gallery = document.querySelector('.photo-grid');
+    const lens = document.createElement('div');
+    lens.className = 'photo-lens';
+    lens.hidden = true;
+    lens.setAttribute('aria-hidden', 'true');
+    document.body.append(lens);
+
+    function hideLens() {
+      lens.hidden = true;
+      gallery.classList.remove('is-magnifying');
+    }
+
+    gallery.addEventListener('pointermove', event => {
+      const photo = event.target;
+      if (event.pointerType !== 'mouse' || !(photo instanceof HTMLImageElement) || !photo.naturalWidth) {
+        hideLens();
+        return;
+      }
+
+      const box = photo.getBoundingClientRect();
+      const scale = Math.min(box.width / photo.naturalWidth, box.height / photo.naturalHeight);
+      const width = photo.naturalWidth * scale;
+      const height = photo.naturalHeight * scale;
+      const x = event.clientX - box.left - (box.width - width) / 2;
+      const y = event.clientY - box.top - (box.height - height) / 2;
+      if (x < 0 || x > width || y < 0 || y > height) {
+        hideLens();
+        return;
+      }
+
+      const zoom = 2.5;
+      lens.style.left = `${event.clientX}px`;
+      lens.style.top = `${event.clientY}px`;
+      lens.style.backgroundImage = `url(${JSON.stringify(photo.currentSrc)})`;
+      lens.style.backgroundSize = `${width * zoom}px ${height * zoom}px`;
+      lens.style.backgroundPosition = `calc(4rem - ${x * zoom}px) calc(4rem - ${y * zoom}px)`;
+      lens.hidden = false;
+      gallery.classList.add('is-magnifying');
+    });
+    gallery.addEventListener('pointerleave', hideLens);
+    window.addEventListener('scroll', hideLens, { passive: true });
+  </script>
+</body>
+</html>
