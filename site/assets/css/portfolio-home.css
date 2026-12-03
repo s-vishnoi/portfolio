@@ -88,7 +88,9 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .work .project-tools { margin-top: .35rem; color: var(--quiet); font-size: .8rem; }
 
 .publications, .more, footer { border-top: 1px solid var(--line); padding-block: 1rem; }
-.publications h2 { margin: 0; font-size: 1.15rem; font-weight: 500; }
+.publications :is(h2, summary) { margin: 0; font-size: 1.15rem; font-weight: 500; }
+.publications summary { cursor: pointer; }
+.publications summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .publications ul { display: grid; gap: .75rem; margin: .65rem 0 0; padding: 0; list-style: none; }
 .publications a { color: var(--research); }
 .publications a:is(:hover, :focus-visible) { color: var(--ink); }
