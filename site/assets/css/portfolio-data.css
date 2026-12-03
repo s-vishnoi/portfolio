@@ -72,6 +72,9 @@
 .portfolio-data .research-detail .data-heading p { margin: 0; }
 .research-publications { margin-top: 1.75rem; }
 .research-publications h2 { font-size: 1.15rem; }
+.work-deliverables { margin-block: 1.5rem; max-width: 72ch; }
+.work-deliverables h2 { font-size: 1.15rem; }
+.work-deliverables ul { display: grid; gap: .65rem; margin: 0; padding-inline-start: 1.3em; }
 .detail-publication-list { margin: 0; padding: 0; list-style: none; }
 .detail-publication-item { border-top: 1px solid var(--line); padding-block: .75rem; }
 .detail-publication-title { display: block; color: var(--accent); line-height: 1.45; margin-bottom: .2rem; }
