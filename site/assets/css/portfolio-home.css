@@ -86,7 +86,6 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .work p { margin: 0; font-size: .875rem; }
 .work .project-field { color: var(--quiet); font-size: .8rem; }
 .work .project-tools { margin-top: .35rem; color: var(--quiet); font-size: .8rem; }
-.workshop-links { margin-top: .4rem; }
 
 .publications, .more, footer { border-top: 1px solid var(--line); padding-block: 1rem; }
 .publications h2 { margin: 0; font-size: 1.15rem; font-weight: 500; }
@@ -94,6 +93,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .publications a { color: var(--research); }
 .publications a:is(:hover, :focus-visible) { color: var(--ink); }
 .publications li > span { display: block; color: var(--quiet); font-size: .875rem; }
+.workshop-summary { margin: .2rem 0; font-size: .875rem; }
 .more { font-size: clamp(1.05rem, 2vw, 1.3rem); }
 footer { margin-top: 1rem; padding-bottom: 2rem; }
 #contact-section nav { justify-content: flex-end; }
