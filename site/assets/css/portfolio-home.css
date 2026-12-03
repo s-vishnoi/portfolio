@@ -87,6 +87,15 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .work .project-field { color: var(--quiet); font-size: .8rem; }
 .work .project-tools { margin-top: .35rem; color: var(--quiet); font-size: .8rem; }
 
+@media (hover: hover) and (pointer: fine) {
+  .work .project-blurb { opacity: 0; }
+  .work article:is(:hover, :focus-within) .project-blurb { opacity: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work .project-blurb { transition: opacity .16s ease; }
+}
+
 .publications, .more, footer { border-top: 1px solid var(--line); padding-block: 1rem; }
 .publications :is(h2, summary) { margin: 0; font-size: 1.15rem; font-weight: 500; }
 .publications summary { cursor: pointer; }
