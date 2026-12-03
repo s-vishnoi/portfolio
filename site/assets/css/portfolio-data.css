@@ -97,6 +97,11 @@
 .portfolio-data :is(.section-block, .workshop-block) { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
 .section-head { margin-bottom: .75rem; color: var(--accent); }
 .role-org, .role-date { display: block; }
+.portfolio-data .consulting-intro { margin-bottom: 1.5rem; }
+.consulting-intro h1 { font-size: clamp(1.65rem, 4vw, 2.75rem); margin-bottom: .45rem; }
+.portfolio-data .consulting-intro .data-meta { margin: 0; }
+.consulting-years { white-space: nowrap; }
+.portfolio-data .consulting-summary { max-width: 66ch; margin: .8rem 0 0; }
 .impact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem 1.5rem; }
 .impact-item { border-top: 1px solid var(--line); padding-top: .8rem; }
 .impact-number { display: block; color: var(--accent); font-size: clamp(1.2rem, 2.65vw, 1.8rem); }
