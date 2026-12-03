@@ -46,20 +46,24 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
   grid-template-columns: minmax(0, 62ch) auto minmax(0, 1fr);
   justify-content: start;
   align-items: center;
-  gap: clamp(1rem, 3vw, 2.25rem);
+  gap: .65rem clamp(1rem, 3vw, 2.25rem);
   padding-block: clamp(1.75rem, 5vw, 3.75rem) clamp(1.35rem, 4vw, 2.5rem);
 }
 .intro h1 { margin: 0 0 .55rem; font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.15; }
 .intro p { margin: 0; max-width: 62ch; }
 .intro .intro-focus {
-  margin-block: .8rem;
+  max-width: none;
   color: var(--research);
   font-weight: 500;
 }
-.intro-hire {
+.intro-bottom {
   grid-column: 1 / -1;
-  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem 1rem;
 }
+.intro-hire { margin-inline-start: auto; white-space: nowrap; }
 .intro-portrait {
   display: block;
   width: clamp(7.5rem, 18vw, 12.5rem);
