@@ -66,11 +66,16 @@
 .data-aside h2 { color: var(--accent); }
 .data-aside > :last-child { margin-bottom: 0; }
 .portfolio-data .source-link { margin-top: .65rem; }
-.detail-publication-list { display: grid; }
-.detail-publication-item { display: grid; gap: .2rem; border-top: 1px solid var(--line); padding-block: 1rem; }
-.detail-publication-title { color: var(--accent); }
-.detail-author-marker { vertical-align: super; font-size: .65em; }
-.detail-publication-item :is(.detail-authors, .detail-status) { color: var(--quiet); font-size: .9rem; }
+.portfolio-data .research-detail { width: min(92%, 52rem); }
+.research-detail h1 { font-size: clamp(1.65rem, 4vw, 2.75rem); margin-bottom: .45rem; text-wrap: wrap; }
+.portfolio-data .research-detail .data-heading { margin-bottom: 1.35rem; }
+.portfolio-data .research-detail .data-heading p { margin: 0; }
+.research-publications { margin-top: 1.75rem; }
+.research-publications h2 { font-size: 1.15rem; }
+.detail-publication-list { margin: 0; padding: 0; list-style: none; }
+.detail-publication-item { border-top: 1px solid var(--line); padding-block: .75rem; }
+.detail-publication-title { display: block; color: var(--accent); line-height: 1.45; margin-bottom: .2rem; }
+.detail-publication-item .data-meta a { white-space: nowrap; }
 .detail-work-link { display: inline-block; margin-bottom: 1rem; }
 
 .portfolio-data :is(.projects-list, .writings-list, .consult-grid) {
