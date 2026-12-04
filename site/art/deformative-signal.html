@@ -47,32 +47,20 @@
     }
     .venue {
       grid-area: 2 / 1 / 3 / -1;
-      margin: 0;
-      color: var(--signal);
-      font: 600 .875rem/1.5 var(--instrument-type);
       text-align: center;
     }
-    .venue a {
-      color: inherit;
-      text-underline-offset: .2em;
-    }
-    .venue-name {
-      display: inline-block;
-      margin-top: .35rem;
-      color: var(--art-heading);
-      font-family: var(--art-display);
-      font-weight: var(--art-display-weight);
-      font-style: var(--art-display-style);
-      letter-spacing: var(--art-display-tracking);
-      font-size: calc(clamp(1.15rem, 2.2vw, 1.6rem) * var(--art-display-scale, 1));
-      line-height: 1.2;
+    .venue h2 { text-align: center; }
+    .venue > p {
+      margin: 0 0 .75rem;
+      color: var(--signal);
+      font: 600 .875rem/1.5 var(--instrument-type);
     }
     .work-section {
       width: min(92%, 78rem);
       margin: 0 auto;
       padding: 2rem 0 4rem;
     }
-    .work-section h2 {
+    .work-section h2, .venue h2 {
       color: var(--signal);
       font: 600 clamp(1.25rem, 3vw, 2rem)/1.2 var(--instrument-type);
     }
@@ -257,7 +245,13 @@
           <a href="media/deformative-signal/video_preview.mp4">Download the performance preview</a>
         </video>
       </div>
-      <p class="venue">custom wearable motion sensors turn the performer’s movements into live sound and stage lighting.<br><span class="venue-name">argaez gallery (<a href="https://www.instagram.com/argaez____/">@argaez____</a>), CDMX.</span></p>
+      <div class="venue">
+        <p>custom wearable motion sensors turn the performer’s movements into live sound and stage lighting.</p>
+        <section class="event-group" aria-labelledby="argaez">
+          <h2 id="argaez">argaez gallery, CDMX</h2>
+          <a href="https://www.instagram.com/argaez____/">@argaez____</a>
+        </section>
+      </div>
       <div class="gallery-feature">
         <a href="media/deformative-signal/pics/IMG_0319.jpg"><img src="media/deformative-signal/pics/IMG_0319.jpg" width="1165" height="1139" alt="Sueños Portales flyer for Deformative Signal by Angeliki and Vishnoi" loading="lazy"></a>
       </div>

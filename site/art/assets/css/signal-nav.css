@@ -114,7 +114,7 @@ header h1,
   letter-spacing: var(--art-display-tracking);
 }
 
-.work-section h2:not(#gallery-heading) {
+:is(.work-section, .venue) h2:not(#gallery-heading) {
   font-size: calc(clamp(1.15rem, 2.2vw, 1.6rem) * var(--art-display-scale));
 }
 .pose h1 {
@@ -123,7 +123,7 @@ header h1,
   font-style: var(--art-display-style);
   font-size: calc(clamp(1.1rem, 2vw, 1.45rem) * var(--art-display-scale));
 }
-.pose h1, main > h1, .work-section :is(h2, h3) { color: var(--art-heading); }
+.pose h1, main > h1, .work-section :is(h2, h3), .venue h2 { color: var(--art-heading); }
 
 .life-passages p { font-family: var(--art-body); }
 
