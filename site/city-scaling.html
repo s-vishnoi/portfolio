@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bayesian hierarchical modeling of incomplete FBI arrest reports across 344 U.S. metropolitan areas.">
+  <link rel="canonical" href="https://vishnoi.site/city-scaling.html">
+  <meta property="og:title" content="Estimating U.S. Arrest Rates | Samvardhan Vishnoi">
+  <meta property="og:description" content="Bayesian hierarchical modeling of incomplete FBI arrest reports across 344 U.S. metropolitan areas.">
+  <meta property="og:url" content="https://vishnoi.site/city-scaling.html">
   <meta name="color-scheme" content="dark">
   <meta property="og:image" content="https://vishnoi.site/assets/images/megrid.png">
   <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
@@ -27,26 +32,39 @@
       <h1>The Scale-Free Dynamics of U.S. Cities</h1>
       <p class="data-meta">Data Scientist · Northwestern University · Jan 2022–Present</p>
       <p class="data-meta">Doctoral research in complex systems physics · Python · Stan</p>
+      <p class="data-meta">Manuscript under review at <em>Nature Cities</em></p>
     </header>
 
     <p>I built a workflow for estimating public-safety trends across 344 U.S. metropolitan areas from FBI records with uneven reporting.</p>
+    <figure class="case-result">
+      <div class="result-stat">≈20%</div>
+      <figcaption>Improvement in predictive accuracy over national FBI estimates on held-out arrest data.</figcaption>
+    </figure>
 
     <section class="work-deliverables" aria-labelledby="deliverables-heading">
       <h2 id="deliverables-heading">What I built</h2>
       <ul>
         <li><strong>Longitudinal dataset.</strong> Structured and audited 35 years of FBI records covering about 20,000 agencies and 50 million events.</li>
         <li><strong>Reporting-gap model.</strong> Built Bayesian hierarchical and panel-data models to estimate arrest rates and quantify uncertainty with 95% credible intervals.</li>
-        <li><strong>Validation workflow.</strong> Developed missing-data imputation and anomaly detection, then compared predictive performance against baseline approaches on held-out data.</li>
-        <li><strong>Metropolitan analysis.</strong> Built notebooks to test how poverty and demographic shifts relate to murder rates over six decades. <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates/blob/HEAD/notebooks/README.md">Notebook guide</a></li>
+        <li><strong>Validation workflow.</strong> Developed missing-data imputation and anomaly detection and tested predictions on held-out data.</li>
+        <li><strong>Murder trends.</strong> Built pooled and time-varying Stan models, evaluated them with Bayesian R² and WAIC, and generated manuscript figures. <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates/blob/HEAD/notebooks/README.md">Notebook guide</a></li>
       </ul>
     </section>
 
+    <section aria-labelledby="murder-trends-heading">
+      <h2 id="murder-trends-heading">Model fits for four metropolitan areas</h2>
+      <figure class="case-result">
+        <img src="assets/images/us-metropolitan-homicide-rates.jpg" width="1300" height="825" loading="lazy" alt="Four time-series panels compare modeled and observed log murder counts from 1960 to 2020 in Chicago, New York–Newark, Los Angeles–Long Beach, and Atlanta.">
+        <figcaption>Figure 4 from the metropolitan murder study. Lines show model fits, shaded bands show uncertainty, and points show observations. <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates/blob/main/figures/fig4.pdf">Original figure (PDF)</a></figcaption>
+      </figure>
+    </section>
+
     <section class="research-publications" aria-labelledby="publications-heading">
-      <h2 id="publications-heading">Publications</h2>
+      <h2 id="publications-heading">Manuscripts</h2>
       <ul class="detail-publication-list">
         <li class="detail-publication-item">
           <span class="detail-publication-title">A Bayesian hierarchical scaling model for estimating U.S. arrest data</span>
-          <span class="data-meta">Vishnoi · 2026</span>
+          <span class="data-meta">Arrest estimation · 2026</span>
         </li>
         <li class="detail-publication-item">
           <span class="detail-publication-title">Changes in poverty and ethnic diversity explain 60 years of U.S. murder rates</span>

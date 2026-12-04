@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A civic data project combining Chicago crash data and cycling infrastructure.">
+  <link rel="canonical" href="https://vishnoi.site/passion.html">
+  <meta property="og:title" content="Chicago Bike Safety Map | Samvardhan Vishnoi">
+  <meta property="og:description" content="A civic data project combining Chicago crash data and cycling infrastructure.">
+  <meta property="og:url" content="https://vishnoi.site/passion.html">
   <meta name="color-scheme" content="dark">
   <meta property="og:image" content="https://vishnoi.site/assets/images/megrid.png">
   <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
   <meta name="view-transition" content="same-origin">
-  <title>Biking in Chicago | Samvardhan Vishnoi</title>
+  <title>Chicago Bike Safety Map | Samvardhan Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
@@ -23,21 +28,27 @@
     </nav>
   </header>
   <main>
-    <header class="data-heading"><h1>Biking in Chicago</h1></header>
+    <header class="data-heading">
+      <h1>Chicago Bike Safety Map</h1>
+      <p class="data-meta">Python · JavaScript · HTML · CSS · GitHub Actions · GitHub Pages</p>
+    </header>
     <div class="data-split">
       <section class="data-prose" aria-label="Project summary">
-        <p>I built and deployed an interactive Chicago bike safety dashboard that combines crash records, cycling infrastructure, and neighborhood data.</p>
+        <p>I built an interactive bike safety map with a weekly data refresh and deployment.</p>
         <section class="work-deliverables" aria-labelledby="bike-deliverables">
           <h2 id="bike-deliverables">What I built</h2>
           <ul>
-            <li><strong>Spatial dataset.</strong> Combined Chicago traffic crash records with bike lane data, OpenStreetMap, and community data to compare crash severity and infrastructure across neighborhoods.</li>
-            <li><strong>Interactive dashboard.</strong> Built a neighborhood cartogram in JavaScript, HTML, and CSS. Riders and advocates can compare reported crashes since 2018, injury risk, and bike lanes by type.</li>
+            <li><strong>Data pipeline.</strong> Python pulls Chicago crash records, community data, and OpenStreetMap roads. GitHub Actions rebuilds the dataset and deploys the map weekly.</li>
+            <li><strong>Interactive map.</strong> Bundled a neighborhood cartogram into one HTML file. Compare reported crashes since 2018, injuries, and bike lanes by type.</li>
           </ul>
         </section>
       </section>
       <aside class="data-aside" aria-label="Interactive map">
-        <a href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open the Chicago bike map</a>
-        <p class="source-link"><a href="https://github.com/s-vishnoi/chicago-bikeability-map">Code</a> · <a href="https://medium.com/@s-vishnoi/riding-upstream-the-windy-city-113a6a8415a9">Project write-up</a></p>
+        <nav class="bike-map-links" aria-label="Map links">
+          <a href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open map</a>
+          <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Code</a>
+          <a href="https://medium.com/@s-vishnoi/riding-upstream-the-windy-city-113a6a8415a9">Project write-up</a>
+        </nav>
       </aside>
     </div>
   </main>

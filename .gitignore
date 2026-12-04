@@ -8,6 +8,11 @@ ehthumbs.db
 Thumbs.db
 
 # Sensitive directories
+/CAREER_RECORDS/
+/.wrangler/
+/site.zip
+/site/old content/
+/dist/
 site/CONSULTS/
 site/archive/
 .ipynb_checkpoints/

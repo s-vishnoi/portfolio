@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://vishnoi.site/">
+  <meta property="og:title" content="Samvardhan Vishnoi | Applied Data Scientist">
+  <meta property="og:description" content="Applied data science, Bayesian modeling, longitudinal research, and forecasting by Samvardhan Vishnoi.">
+  <meta property="og:url" content="https://vishnoi.site/">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Samvardhan Vishnoi is an applied data scientist and machine learning researcher who turns complex data into interpretable models, actionable insights, and intelligent systems.">
   <meta name="google-site-verification" content="pFsiTdduBSGDXvgMKV5TpU9cyCfzx26ew2CLpg9ZSAE">
@@ -11,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
   <meta name="view-transition" content="same-origin">
-  <title>Vishnoi | Data Science &amp; Machine Learning</title>
+  <title>Samvardhan Vishnoi | Applied Data Scientist</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
@@ -22,77 +26,80 @@
     <header class="intro">
       <div>
         <h1>Vishnoi</h1>
-        <p>I’m an applied data scientist and physicist with 4+ years in statistical modeling and consulting. I turn noisy, real-world datasets into clear findings that help teams decide what to do next.</p>
+        <p>I’m an applied data scientist specializing in end-to-end study design, Bayesian modeling, and forecasting with noisy real-world data.</p>
       </div>
       <img class="intro-portrait" src="assets/images/vishnoi-profile.png" width="410" height="544" alt="Vishnoi in profile">
-      <div class="intro-bottom">
-        <p class="intro-focus">Bayesian hierarchical modeling · Applied machine learning · Statistical inference</p>
-        <a class="intro-hire" href="mailto:svishnoi@u.northwestern.edu">Hire <span class="link-tail">me</span></a>
-      </div>
+      <dl class="intro-education" aria-label="Education">
+        <div>
+          <dt>Northwestern University</dt>
+          <dd>M.S. in Physics</dd>
+          <dd>Ph.D. in Physics <span>· Expected Dec 2026</span></dd>
+        </div>
+        <div>
+          <dt>Temple University</dt>
+          <dd>B.S. in Physics <span>· Computer Science minor</span></dd>
+        </div>
+      </dl>
     </header>
 
-    <section class="work" aria-label="Selected data science and research projects">
+    <section class="work" id="selected-work" aria-label="Selected data science and research projects">
       <article id="current-work-section">
         <p class="project-field">Data Scientist · Northwestern University · Jan 2022–Present</p>
         <h2><a href="city-scaling.html">The Scale-Free Dynamics of U.S. <span class="link-tail">Cities</span></a></h2>
-        <p>Used Bayesian hierarchical scaling to estimate arrest rates and studied how social outcomes vary across 344 U.S. metropolitan areas.</p>
+        <p>Estimated arrest rates from incomplete FBI reports. Modeled six decades of murder trends across 344 U.S. metro areas.</p>
         <p class="project-tools">Python · Stan · <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates"><span class="link-tail">GitHub</span></a></p>
+        <p class="project-field">Manuscript under review at <em>Nature Cities</em></p>
       </article>
       <article>
         <p class="project-field">Visiting Data Scientist · Max Planck Institute · Jun 2023–Present</p>
         <h2><a href="scientific-equality.html">A Global Measure of Scientific <span class="link-tail">Equality</span></a></h2>
-        <p>Analyzed 47 million publications to map academic growth, migration, and inequality across 183 countries. Used ARIMA to forecast demographic trends in academia.</p>
-        <p class="project-tools">Python · SQL · <a href="https://www.demogr.mpg.de/papers/working/wp-2026-019.pdf"><span class="link-tail">Paper</span></a></p>
+        <p>Analyzed 47 million publications across 183 countries and found that progress toward greater representation of women in science stalled in more than half.</p>
+        <p class="project-tools">Python · SQL · <a href="https://www.demogr.mpg.de/papers/working/wp-2026-019.pdf">Working paper</a></p>
+        <p class="project-field">Manuscript under review at <em>Nature Human Behaviour</em></p>
       </article>
       <article id="consulting-section">
         <p class="project-field">Data Science Consultant · Northwestern University · 2023–2026</p>
         <h2><a href="consulting.html">Data Science <span class="link-tail">Consulting</span></a></h2>
-        <p>Designed rigorous studies and explainable models that help research teams make confident decisions.</p>
+        <p>Supported 15 research consults and cut the average turnaround from about a month to two weeks.</p>
       </article>
-      <article>
-        <p class="project-field">Art</p>
-        <h2><a href="art/index.html">Vision &amp; <span class="link-tail">Sound</span></a></h2>
-        <p>Performance, wearable sensors, generative visuals, and interactive light.</p>
-        <p class="project-tools">TouchDesigner · ESP32 · MIDI</p>
+      <article class="amsterdam-project">
+        <p class="project-field">Machine Learning Intern · University of Amsterdam · 2024</p>
+        <h2><a href="past-roles.html#amsterdam">Political Narrative Classification</a></h2>
+        <p>Fine-tuned Llama on 500,000 tweets about political violence and co-designed the annotation workflow.</p>
       </article>
-      <article>
-        <p class="project-field">Jupyter tutorial</p>
-        <h2><a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Bayesian Marketing Mix <span class="link-tail">Modeling</span></a></h2>
-        <p>Used simulated spend and revenue to model delayed effects and diminishing returns, test forecasts on held-out weeks, and compare budget allocations.</p>
-        <p class="project-tools">Python · PyMC</p>
-      </article>
-      <article>
-        <p class="project-field">SICSS Amsterdam · 2024</p>
-        <h2><a href="past-roles.html#amsterdam">Political Discourse <span class="link-tail">Analysis</span></a></h2>
-        <p>Co-designed prompts and labels to classify political narratives in tweets about the 2020 U.S. election and January 6.</p>
-        <p class="project-tools">LLM annotation · Text classification</p>
-      </article>
-    </section>
-
-    <section class="publications" aria-label="Bayesian regression workshop">
-      <ul>
-        <li>
-          <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian Regression <span class="link-tail">Workshop</span></a>
-          <p class="workshop-summary">Learn to fit a Bayesian regression in Stan and interpret posterior estimates and uncertainty.</p>
-          <span><a href="https://github.com/s-vishnoi/bayesian-inference-workshop">GitHub <span class="link-tail">repository</span></a></span>
-        </li>
-      </ul>
     </section>
 
     <details class="publications">
-      <summary>Selected publications</summary>
+      <summary>Workshops</summary>
+      <ul>
+        <li>
+          <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Bayesian Marketing Mix Modeling</a>
+          <p class="workshop-summary">Learn to model simulated ad spend in PyMC, test forecasts on 26 held-out weeks, and estimate how much a new budget allocation might improve revenue.</p>
+          <span><a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling" aria-label="GitHub repository for Bayesian Marketing Mix Modeling">GitHub repository</a></span>
+        </li>
+        <li>
+          <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian Regression <span class="link-tail">Workshop</span></a>
+          <p class="workshop-summary">Learn to fit a Bayesian regression in Stan and interpret posterior estimates and uncertainty.</p>
+          <span>2024 and 2025 · Delivered to 30+ Northwestern research faculty</span>
+          <span><a href="https://github.com/nuitrcs/bayesian_inference_stan" aria-label="GitHub repository for the Bayesian Regression Workshop">GitHub repository</a></span>
+        </li>
+      </ul>
+    </details>
+
+    <details class="publications">
+      <summary>Publications</summary>
       <ul>
         <li>
           <a href="city-scaling.html">A Bayesian hierarchical scaling model for estimating U.S. arrest <span class="link-tail">data</span></a>
-          <span>Vishnoi · 2026</span>
+          <span>Doctoral research · 2026</span>
         </li>
         <li>
           <a href="city-scaling.html">Changes in poverty and ethnic diversity explain 60 years of U.S. murder <span class="link-tail">rates</span></a>
-          <span>Vishnoi · 2026 · <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates"><span class="link-tail">Code</span></a></span>
+          <span>Doctoral research · 2026 · <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates"><span class="link-tail">Code</span></a></span>
         </li>
         <li>
           <a href="https://www.demogr.mpg.de/en/publications_databases_6118/publications_1904/mpidr_working_papers/global_improvements_in_the_representation_of_women_in_science_are_stalling_8968">Global improvements in the representation of women in science are <span class="link-tail">stalling</span></a>
-          <span>Kim, Carrasco, Vishnoi et al. · MPIDR working paper · 2026 · <a href="https://www.demogr.mpg.de/papers/working/wp-2026-019.pdf"><span class="link-tail">Paper</span></a></span>
+          <span>Kim, Carrasco, Vishnoi et al. · 2026 · Manuscript under review at <em>Nature Human Behaviour</em> · <a href="https://www.demogr.mpg.de/papers/working/wp-2026-019.pdf">Manuscript</a></span>
         </li>
         <li>
           <a href="https://medium.com/data-science/a-practical-guide-to-becoming-a-bayesian-data-scientist-i-c4f7a1844825">Bayesian Data Science: The What, Why, and <span class="link-tail">How</span></a>
@@ -101,15 +108,23 @@
       </ul>
     </details>
 
-    <nav class="more" aria-label="More work">
-      <a id="writings-section" href="writings.html"><span class="link-tail">Writings</span></a>
-      <a href="past-roles.html">Past <span class="link-tail">roles</span></a>
-      <a href="passion.html">Chicago bike <span class="link-tail">map</span></a>
+    <nav class="more more-work" aria-label="More work">
+      <div class="bike-listing">
+        <a class="bike-link" href="passion.html">Chicago Bike Safety Map</a>
+        <p class="bike-tools">Python · JavaScript · HTML · CSS · GitHub Actions</p>
+      </div>
+      <div class="more-work-links">
+        <a href="past-roles.html">Past Roles</a>
+        <a href="writings.html">Writings</a>
+        <a href="teaching.html">Teaching</a>
+        <a class="art-link" href="art/index.html"><span aria-hidden="true">✦</span> Art <span aria-hidden="true">✧</span></a>
+      </div>
     </nav>
 
     <footer id="contact-section">
       <nav aria-label="Contact links">
-        <a href="mailto:svishnoi@u.northwestern.edu"><span class="link-tail">Email</span></a>
+        <a href="Samvardhan-Vishnoi-Resume.pdf" download>Résumé PDF</a>
+        <a href="mailto:svishnoi@u.northwestern.edu?subject=Applied%20data%20science%20opportunity">Email</a>
         <a href="https://www.linkedin.com/in/samvardhan-vishnoi/"><span class="link-tail">LinkedIn</span></a>
         <a href="https://github.com/s-vishnoi"><span class="link-tail">GitHub</span></a>
         <a href="https://www.instagram.com/vishhnnoi/"><span class="link-tail">Instagram</span></a>
