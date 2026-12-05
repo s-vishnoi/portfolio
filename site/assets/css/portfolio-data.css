@@ -82,7 +82,7 @@
 .detail-publication-item .data-meta a { white-space: nowrap; }
 .detail-work-link { display: inline-block; margin-bottom: 1rem; }
 
-.portfolio-data :is(.projects-list, .writings-list, .consult-grid) {
+.portfolio-data :is(.projects-list, .writings-list, .consult-grid, .teaching-roles) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.9rem, 2vw, 1.6rem) clamp(1.5rem, 5vw, 4rem);
@@ -101,6 +101,72 @@
 .article-stats, .workshop-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 .article-meta { display: block; margin-bottom: .35rem; }
 .writing-intro { max-width: 64ch; }
+.teaching-experience { --role-gap: clamp(1.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.teaching-experience .writing-item { border-top: 0; }
+.teaching-impact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 2rem;
+  list-style: none;
+  margin: 0;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: .9rem;
+}
+.teaching-impact strong { color: var(--consulting); font-size: 1.2rem; }
+.teaching-impact li + li strong { color: var(--research); }
+@media (min-width: 651px) {
+  .teaching-experience .teaching-impact {
+    position: relative;
+    justify-content: center;
+    border-bottom: 0;
+    padding-bottom: 1.35rem;
+  }
+  .teaching-experience .teaching-impact::after {
+    position: absolute;
+    inset: auto 50% 0 auto;
+    height: .7rem;
+    border-inline-start: 1px solid var(--accent);
+    content: "";
+  }
+  .teaching-experience .teaching-roles {
+    position: relative;
+    column-gap: var(--role-gap);
+    padding-top: .6rem;
+  }
+  .teaching-experience .writing-item {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+  }
+  .teaching-experience .teaching-courses { text-align: start; }
+  .teaching-experience .teaching-roles::before {
+    position: absolute;
+    inset: 0 calc((100% - var(--role-gap)) / 4) auto;
+    height: .6rem;
+    border: 1px solid var(--accent);
+    border-bottom: 0;
+    border-radius: .35rem .35rem 0 0;
+    content: "";
+  }
+}
+.teaching-feedback-stat strong { color: var(--accent); font-size: 1.5rem; }
+.teaching-quotes figure:nth-child(2) .teaching-quote-mark { color: var(--consulting); }
+.teaching-quotes figure:nth-child(3) .teaching-quote-mark { color: var(--research); }
+.teaching-page .publications { padding-block: clamp(1.15rem, 3vw, 1.8rem); }
+.teaching-page .publications h2 { margin-bottom: .75rem; }
+.teaching-mentorship { text-align: center; }
+.teaching-page .teaching-roles .writing-item > :last-child { margin-bottom: 0; }
+.teaching-page .writing-item .teaching-courses {
+  display: block;
+  margin: 0;
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+.teaching-courses li::marker { color: var(--accent); }
+.teaching-page .publications > p:not(.data-meta) { max-width: 64ch; }
 .stat-icon { margin-inline-end: .3rem; }
 
 .portfolio-data :is(.section-block, .workshop-block) { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
@@ -127,7 +193,7 @@
 
 @media (max-width: 650px) {
   .data-split,
-  .portfolio-data :is(.projects-list, .writings-list, .consult-grid) {
+  .portfolio-data :is(.projects-list, .writings-list, .consult-grid, .teaching-roles) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

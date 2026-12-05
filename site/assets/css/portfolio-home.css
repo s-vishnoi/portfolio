@@ -108,11 +108,21 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .publications a:is(:hover, :focus-visible) { color: var(--ink); }
 .publications li > span { display: block; color: var(--quiet); font-size: .875rem; }
 .workshop-summary { margin: .2rem 0; font-size: .875rem; }
-.teaching-roles { display: grid; gap: .5rem; }
-.teaching-quotes { display: grid; gap: .9rem; margin-top: 1rem; }
-.teaching-quotes figure { margin: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--line); }
-.teaching-quotes blockquote { margin: 0; }
-.teaching-quotes figcaption { margin-top: .25rem; color: var(--quiet); font-size: .8rem; }
+.teaching-quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .9rem;
+  margin-top: 1rem;
+}
+.teaching-quotes figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-block: .85rem 1rem;
+}
+.teaching-quote-mark { color: var(--accent); font: 3.3rem/.75 Georgia, serif; }
+.teaching-quote-close { align-self: flex-end; }
+.teaching-quotes blockquote { flex: 1; margin: 0; font-style: italic; }
 .more { font-size: clamp(1.05rem, 2vw, 1.3rem); }
 .more-work { display: grid; gap: .55rem; }
 .more-work-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem clamp(.45rem, 2vw, 1.2rem); border-top: 1px solid var(--line); padding-top: .55rem; }
