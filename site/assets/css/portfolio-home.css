@@ -120,9 +120,8 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
   margin: 0;
   padding-block: .85rem 1rem;
 }
-.teaching-quote-mark { color: var(--accent); font: 3.3rem/.75 Georgia, serif; }
-.teaching-quote-close { align-self: flex-end; }
-.teaching-quotes blockquote { flex: 1; margin: 0; font-style: italic; }
+.teaching-quote-mark { color: var(--accent); font: 700 1.5em/0 Georgia, serif; }
+.teaching-quotes blockquote { flex: 1; margin: 0; font-family: Georgia, serif; font-style: italic; }
 .more { font-size: clamp(1.05rem, 2vw, 1.3rem); }
 .more-work { display: grid; gap: .55rem; }
 .more-work-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem clamp(.45rem, 2vw, 1.2rem); border-top: 1px solid var(--line); padding-top: .55rem; }

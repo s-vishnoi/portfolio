@@ -158,6 +158,10 @@
 .teaching-page .publications { padding-block: clamp(1.15rem, 3vw, 1.8rem); }
 .teaching-page .publications h2 { margin-bottom: .75rem; }
 .teaching-mentorship { text-align: center; }
+.teaching-mentorship ul { gap: .45rem; }
+.teaching-mentorship li { display: block; line-height: 1.35; }
+.teaching-mentorship li strong { display: inline; }
+.teaching-mentorship li .data-meta { display: block; line-height: 1.35; }
 .teaching-page .teaching-roles .writing-item > :last-child { margin-bottom: 0; }
 .teaching-page .writing-item .teaching-courses {
   display: block;
