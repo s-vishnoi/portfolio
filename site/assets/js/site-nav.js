@@ -11,7 +11,6 @@
         passion: 'passion.html',
         writings: 'writings.html',
         projects: 'projects.html',
-        pastRoles: 'past-roles.html',
         visionSound: 'art/index.html'
     };
 
@@ -25,7 +24,6 @@
         'passion.html': 'passion',
         'writings.html': 'writings',
         'projects.html': 'projects',
-        'past-roles.html': 'pastRoles',
         'art': 'visionSound',
         'art/': 'visionSound',
         'art/index.html': 'visionSound'
@@ -47,11 +45,10 @@
         consulting: 5,
         passion: 3,
         writings: 4,
-        pastRoles: 6,
         visionSound: 1
     };
 
-    const portalTargets = new Set([pages.home, pages.about, pages.city, pages.equality, pages.consulting, pages.passion, pages.writings, pages.pastRoles, pages.visionSound]);
+    const portalTargets = new Set([pages.home, pages.about, pages.city, pages.equality, pages.consulting, pages.passion, pages.writings, pages.visionSound]);
     const randomPageKeys = ['about', 'city', 'equality', 'consulting', 'passion', 'writings'];
 
     const baseRotations = {
@@ -70,7 +67,6 @@
         consulting: baseRotations[5],
         passion: baseRotations[3],
         writings: baseRotations[4],
-        pastRoles: baseRotations[6],
         visionSound: baseRotations[1]
     };
 
