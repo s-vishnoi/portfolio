@@ -13,8 +13,9 @@
     <nav aria-label="Résumé">
       <a href="index.html">← Home</a>
       <a href="/Samvardhan-Vishnoi-Resume.pdf">View PDF</a>
-      <a href="/Samvardhan-Vishnoi-Resume.pdf" download="Samvardhan-Vishnoi-Resume.pdf">Download PDF</a>
+      <a id="resume-download" href="/Samvardhan-Vishnoi-Resume.pdf" download="Samvardhan-Vishnoi-Resume.pdf">Download PDF</a>
     </nav>
+    <p id="resume-download-status" role="status"></p>
   </header>
   <main>
     <h1>Samvardhan Vishnoi</h1>
@@ -53,5 +54,11 @@
       <p>Python, SQL, Stan, PyMC, Slurm · Bayesian inference, time-series forecasting, survival analysis, validation</p>
     </section>
   </main>
+  <script>
+    document.getElementById('resume-download').addEventListener('click', () => {
+      document.getElementById('resume-download-status').textContent =
+        'Download requested. Check your browser’s downloads for the résumé PDF.';
+    });
+  </script>
 </body>
 </html>
