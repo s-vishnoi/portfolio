@@ -16,10 +16,59 @@
     let lastStep = 0;
     let hoverCell = null;
     let grid = Array.from({ length: rows }, () => Array(cols).fill(false));
-    const glider = [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]];
-    for (const [originX, originY] of [[5, 4], [18, 12], [33, 6]]) {
-        for (const [x, y] of glider) grid[originY + y][originX + x] = true;
+    const figure = [
+        [24, 2], [26, 3], [27, 5], [26, 7], [29, 8], [32, 14],
+        [30, 15], [27, 11], [27, 15], [29, 21], [26, 22], [24, 17],
+        [22, 22], [19, 21], [21, 15], [21, 11], [18, 15], [16, 14],
+        [19, 8], [22, 7], [21, 5], [22, 3], [24, 2]
+    ];
+    const fadeDuration = 1400;
+    const holdDuration = 900;
+    let introStart = null;
+    let introActive = true;
+    let outlineOpacity = 1;
+    let portraitOutline = null;
+
+    for (let i = 1; i < figure.length; i += 1) {
+        const [x, y] = figure[i - 1];
+        const [endX, endY] = figure[i];
+        const samples = Math.ceil(Math.hypot(endX - x, endY - y) * 4);
+        for (let j = 0; j <= samples; j += 1) {
+            const t = j / samples;
+            grid[Math.floor(y + (endY - y) * t)][Math.floor(x + (endX - x) * t)] = true;
+        }
     }
+
+    const portrait = new Image();
+    let portraitLoading = true;
+    portrait.addEventListener('load', () => {
+        portraitLoading = false;
+        if (!introActive) return;
+        const mask = document.createElement('canvas');
+        mask.height = 160;
+        mask.width = Math.round(mask.height * portrait.naturalWidth / portrait.naturalHeight);
+        const maskContext = mask.getContext('2d');
+        maskContext.drawImage(portrait, 0, 0, mask.width, mask.height);
+        const { data } = maskContext.getImageData(0, 0, mask.width, mask.height);
+        const inside = (x, y) => x >= 0 && x < mask.width && y >= 0 && y < mask.height
+            && data[(y * mask.width + x) * 4 + 3] >= 128;
+        const scale = 20 / mask.height;
+        const left = (cols - mask.width * scale) / 2;
+        const outline = [];
+        for (let y = 0; y < mask.height; y += 1) {
+            for (let x = 0; x < mask.width; x += 1) {
+                if (!inside(x, y)) continue;
+                if (inside(x - 1, y) && inside(x + 1, y) && inside(x, y - 1) && inside(x, y + 1)) continue;
+                outline.push([left + x * scale, 2 + y * scale]);
+            }
+        }
+        if (!outline.length) return;
+        portraitOutline = outline;
+        grid = Array.from({ length: rows }, () => Array(cols).fill(false));
+        for (const [x, y] of outline) grid[Math.floor(y)][Math.floor(x)] = true;
+    });
+    portrait.addEventListener('error', () => { portraitLoading = false; });
+    portrait.src = 'media/home/me-no-bg.png';
 
     const updateStatus = () => {
         toggle.setAttribute('aria-label', paused ? 'Play Game of Life' : 'Pause Game of Life');
@@ -50,7 +99,7 @@
         for (let y = 0; y < rows; y += 1) {
             for (let x = 0; x < cols; x += 1) {
                 if (!grid[y][x]) continue;
-                ctx.fillStyle = '#ffffff';
+                ctx.fillStyle = `rgba(255, 255, 255, ${1 - outlineOpacity * 0.8})`;
                 ctx.shadowColor = ctx.fillStyle;
                 ctx.shadowBlur = 0;
                 ctx.fillRect(
@@ -61,6 +110,22 @@
                 );
                 ctx.shadowBlur = 0;
             }
+        }
+
+        if (outlineOpacity > 0 && portraitOutline) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${outlineOpacity})`;
+            for (const [x, y] of portraitOutline) {
+                ctx.fillRect(x * cellW, y * cellH, 3, 3);
+            }
+        } else if (outlineOpacity > 0) {
+            ctx.strokeStyle = `rgba(255, 255, 255, ${outlineOpacity})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo((figure[0][0] + 0.5) * cellW, (figure[0][1] + 0.5) * cellH);
+            for (const [x, y] of figure.slice(1)) {
+                ctx.lineTo((x + 0.5) * cellW, (y + 0.5) * cellH);
+            }
+            ctx.stroke();
         }
 
         if (hoverCell) {
@@ -144,6 +209,8 @@
         document.body.classList.add('life-cursor');
     });
     canvas.addEventListener('pointerdown', (event) => {
+        introActive = false;
+        outlineOpacity = 0;
         canvas.focus({ preventScroll: true });
         drawing = true;
         drawValue = event.button !== 2;
@@ -183,6 +250,8 @@
             paused = !paused;
             updateStatus();
         } else if (key === 'c') {
+            introActive = false;
+            outlineOpacity = 0;
             grid = Array.from({ length: rows }, () => Array(cols).fill(false));
             updateStatus();
             draw();
@@ -193,7 +262,14 @@
     });
 
     const loop = (time) => {
-        if (!paused && time - lastStep > 1000 / fps) {
+        if (introActive && !portraitLoading) {
+            introStart ??= time;
+            const elapsed = time - introStart;
+            outlineOpacity = Math.max(0, 1 - elapsed / fadeDuration);
+            introActive = elapsed < fadeDuration + holdDuration;
+            lastStep = time;
+            draw();
+        } else if (!introActive && !paused && time - lastStep > 1000 / fps) {
             step();
             lastStep = time;
             updateStatus();
@@ -203,6 +279,5 @@
     };
 
     updateStatus();
-    draw();
     requestAnimationFrame(loop);
 })();
