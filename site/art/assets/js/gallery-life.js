@@ -16,6 +16,7 @@
     let lastStep = 0;
     let hoverCell = null;
     let grid = Array.from({ length: rows }, () => Array(cols).fill(false));
+    let newborns = new Set();
     const figure = [
         [24, 2], [26, 3], [27, 5], [26, 7], [29, 8], [32, 14],
         [30, 15], [27, 11], [27, 15], [29, 21], [26, 22], [24, 17],
@@ -99,7 +100,8 @@
         for (let y = 0; y < rows; y += 1) {
             for (let x = 0; x < cols; x += 1) {
                 if (!grid[y][x]) continue;
-                ctx.fillStyle = `rgba(255, 255, 255, ${1 - outlineOpacity * 0.8})`;
+                const color = newborns.has(y * cols + x) || lastStep === 0 || introActive ? '255, 154, 66' : '255, 255, 255';
+                ctx.fillStyle = `rgba(${color}, ${1 - outlineOpacity * 0.8})`;
                 ctx.shadowColor = ctx.fillStyle;
                 ctx.shadowBlur = 0;
                 ctx.fillRect(
@@ -157,6 +159,7 @@
 
     const step = () => {
         const next = Array.from({ length: rows }, () => Array(cols).fill(false));
+        const births = new Set();
         const liveCells = liveCount();
         for (let y = 0; y < rows; y += 1) {
             for (let x = 0; x < cols; x += 1) {
@@ -174,20 +177,29 @@
                 const survive = grid[y][x] && (neighbors === 2 || neighbors === 3);
                 const seedBirth = voidSeedEnabled && liveCells < 3 && !grid[y][x] && neighbors === 0 && Math.random() < 0.05;
                 next[y][x] = born || survive || seedBirth;
+                if (next[y][x] && !grid[y][x]) births.add(y * cols + x);
             }
         }
         if (next.some((row) => row.some(Boolean))) {
             grid = next;
         }
+        newborns = births;
     };
 
-    const setCellFromEvent = (event, value) => {
+    const setCellFromEvent = (event, value, radius = 0) => {
         const rect = canvas.getBoundingClientRect();
         const x = Math.floor(((event.clientX - rect.left) / rect.width) * cols);
         const y = Math.floor(((event.clientY - rect.top) / rect.height) * rows);
         if (x < 0 || x >= cols || y < 0 || y >= rows) return;
         hoverCell = { x, y };
-        grid[y][x] = value;
+        for (let row = Math.max(0, y - radius); row <= Math.min(rows - 1, y + radius); row += 1) {
+            for (let col = Math.max(0, x - radius); col <= Math.min(cols - 1, x + radius); col += 1) {
+                const cell = row * cols + col;
+                if (value && !grid[row][col]) newborns.add(cell);
+                if (!value) newborns.delete(cell);
+                grid[row][col] = value;
+            }
+        }
         updateStatus();
         draw();
     };
@@ -215,7 +227,7 @@
         drawing = true;
         drawValue = event.button !== 2;
         canvas.setPointerCapture(event.pointerId);
-        setCellFromEvent(event, drawValue);
+        setCellFromEvent(event, drawValue, drawValue ? 1 : 0);
     });
     canvas.addEventListener('pointermove', (event) => {
         if (drawing) {
@@ -253,6 +265,7 @@
             introActive = false;
             outlineOpacity = 0;
             grid = Array.from({ length: rows }, () => Array(cols).fill(false));
+            newborns.clear();
             updateStatus();
             draw();
         } else if (key === 'v') {
@@ -266,9 +279,9 @@
             introStart ??= time;
             const elapsed = time - introStart;
             outlineOpacity = Math.max(0, 1 - elapsed / fadeDuration);
-            introActive = elapsed < fadeDuration + holdDuration;
             lastStep = time;
             draw();
+            introActive = elapsed < fadeDuration + holdDuration;
         } else if (!introActive && !paused && time - lastStep > 1000 / fps) {
             step();
             lastStep = time;
