@@ -158,10 +158,9 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .teaching-quote-mark { color: var(--accent); font: 700 1.5em/0 Georgia, serif; }
 .teaching-quotes blockquote { flex: 1; margin: 0; font-family: Georgia, serif; font-style: italic; }
 .more { font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.past-roles strong { color: var(--research); font-weight: 400; }
 .more-work { display: grid; gap: .55rem; }
-.more-work-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem clamp(.45rem, 2vw, 1.2rem); border-top: 1px solid var(--line); padding-top: .55rem; }
-.more-work .bike-link { color: #f0a39d; }
-.bike-tools { margin: .2rem 0 0; color: var(--quiet); font-size: .8rem; }
+.more-work-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem clamp(.45rem, 2vw, 1.2rem); }
 .more-work .art-link { margin-inline-start: auto; color: #e4c9ff; text-shadow: 0 0 .55em #bd82f0; white-space: nowrap; }
 .art-link span { display: inline-block; animation: art-twinkle 2.8s ease-in-out 2; }
 .art-link span:last-child { animation-delay: .45s; }
