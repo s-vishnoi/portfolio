@@ -112,8 +112,6 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .work article { min-width: 0; border-top: 1px solid var(--line); padding-block: 1rem 1.25rem; scroll-margin-top: 1rem; }
 .work article:nth-child(-n + 2) { --project-accent: var(--research); }
 .work article:nth-child(3) { --project-accent: var(--consulting); }
-.work .amsterdam-project { grid-column: 1; --project-accent: var(--roles); }
-.work article:nth-child(4) { --project-accent: var(--art); }
 .work h2 { margin: .2rem 0; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 500; line-height: 1.35; }
 .work h2 a { color: var(--project-accent, var(--ink)); }
 .work h2 a:is(:hover, :focus-visible) { color: var(--ink); }
