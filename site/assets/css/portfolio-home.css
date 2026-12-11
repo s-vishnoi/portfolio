@@ -67,6 +67,18 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 }
 .intro h1 { margin: 0 0 .55rem; font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.15; }
 .intro p { margin: 0; max-width: 62ch; }
+.intro .intro-role {
+  margin-bottom: .45rem;
+  color: var(--research);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.intro .intro-stack { margin-top: .65rem; color: var(--quiet); font-size: .8rem; }
+.intro .intro-proof { margin-top: .25rem; font-size: .85rem; }
+.intro .intro-proof a { color: var(--research); }
+.intro .intro-proof a:is(:hover, :focus-visible) { color: var(--ink); }
 .intro .intro-availability {
   position: relative;
   margin-top: .75rem;
