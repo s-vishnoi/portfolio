@@ -73,8 +73,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .life-button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer; }
 .life-button::before { content: ""; border: 7px solid transparent; border-left: 11px solid currentColor; margin-left: 7px; }
 .life-button.is-playing::before { width: 11px; height: 14px; margin: 0; border: solid currentColor; border-width: 0 3px; }
-.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.video-grid video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: #101010; }
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.6rem, 1.5vw, 1.2rem); }
+.video-grid video { display: block; width: 100%; height: auto; background: #101010; }
 .project h2 a { text-decoration: none; }
 .project h2 a:hover { color: var(--accent); }
 .album-player { display: block; width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1.13; border: 0; }
@@ -142,8 +142,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .living-wall p { max-width: 52ch; margin: 0; line-height: 1.65; }
 
+.progress-videos { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.progress-videos h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--accent);
+}
+.progress-videos .media-captioned { min-width: 0; }
+
 @media (max-width: 620px) {
   .gallery { grid-template-columns: 1fr; }
+  .video-grid { grid-template-columns: 1fr; }
   .life-passages li { width: 88%; }
   .feature img { height: clamp(320px, 58svh, 520px); }
 }
