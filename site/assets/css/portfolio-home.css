@@ -121,26 +121,6 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .work .project-tools { margin-top: .55rem; color: var(--quiet); font-size: .8rem; }
 .work .project-tools a { color: var(--research); }
 .work .project-tools a:is(:hover, :focus-visible) { color: var(--ink); }
-.work article > p:not(.project-field) {
-  margin-block: 0;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(-.3rem);
-  visibility: hidden;
-  transition: max-height .35s ease, opacity .2s ease, transform .35s ease, visibility 0s .35s;
-}
-.work article:is(:hover, :focus-within) > p:not(.project-field) {
-  max-height: 9rem;
-  overflow: visible;
-  opacity: 1;
-  transform: none;
-  visibility: visible;
-  transition-delay: 0s;
-}
-.work article:is(:hover, :focus-within) > p:not(.project-field) + p:not(.project-field) { margin-top: .4rem; }
-.work article:is(:hover, :focus-within) > .project-tools { margin-top: .55rem; }
-.work article:focus-visible { outline: 2px solid var(--project-accent, var(--research)); outline-offset: 4px; }
 
 .publications, .more, footer { border-top: 1px solid var(--line); padding-block: 1rem; }
 .publications :is(h2, summary) { margin: 0; font-size: 1.15rem; font-weight: 500; }
@@ -176,7 +156,6 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 @keyframes art-twinkle { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) {
   .art-link span { animation: none; }
-  .work article > p:not(.project-field) { transition: none; }
 }
 footer { margin-top: 1rem; padding-bottom: 2rem; }
 #contact-section nav { justify-content: flex-end; }
