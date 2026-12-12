@@ -119,6 +119,9 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .work p { margin: 0; font-size: .875rem; }
 .work h2 ~ p:not(.project-tools) + p:not(.project-tools) { margin-top: .4rem; }
 .work .project-field { color: var(--quiet); font-size: .8rem; }
+.work .project-proof { margin-top: .55rem; color: var(--quiet); font-size: .8rem; }
+.work .project-proof a { color: var(--research); }
+.work .project-proof a:is(:hover, :focus-visible) { color: var(--ink); }
 .work .project-tools { margin-top: .55rem; color: var(--quiet); font-size: .8rem; }
 .work .project-tools a { color: var(--research); }
 .work .project-tools a:is(:hover, :focus-visible) { color: var(--ink); }
