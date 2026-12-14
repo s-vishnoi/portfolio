@@ -126,10 +126,11 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .work .project-tools a { color: var(--research); }
 .work .project-tools a:is(:hover, :focus-visible) { color: var(--ink); }
 
-.publications, .more, footer { border-top: 1px solid var(--line); padding-block: 1rem; }
-.publications :is(h2, summary) { margin: 0; font-size: 1.15rem; font-weight: 500; }
-.publications summary { cursor: pointer; }
-.publications summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.project-list .work { margin-top: 1rem; }
+.project-list, .publications, .more, footer { border-top: 1px solid var(--line); padding-block: 1rem; }
+.project-list summary, .publications :is(h2, summary) { margin: 0; font-size: 1.15rem; font-weight: 500; }
+:is(.project-list, .publications) summary { cursor: pointer; }
+:is(.project-list, .publications) summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .publications ul { display: grid; gap: .75rem; margin: .65rem 0 0; padding: 0; list-style: none; }
 .publications a { color: var(--research); }
 .publications a:is(:hover, :focus-visible) { color: var(--ink); }
