@@ -1,27 +1,10 @@
 @font-face {
-  font-family: Geist;
-  src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Geist;
-  src: url("../fonts/geist-latin-wght-italic.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
   font-family: Geist Mono;
   src: url("../../art/assets/fonts/geist-mono.woff2") format("woff2");
   font-display: swap;
 }
 
 :root {
-  --mono: "Geist Mono", ui-monospace, monospace;
   --ink: #e9e5de;
   --quiet: #aaa9a2;
   --line: #353632;
@@ -38,25 +21,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--ground);
-  font: 1.0625rem/1.65 Geist, system-ui, sans-serif;
-  overflow-wrap: anywhere;
-}
-
-h1, h2, h3, summary, nav, .intro-skills, .intro-education, .project-field,
-.project-tools, .project-proof, .result-stat {
-  font-family: var(--mono);
-}
-
-main :is(p, li, figcaption, dd) a[href], main a.detail-work-link[href],
-main a.detail-publication-title[href] {
-  text-decoration: underline;
-  text-decoration-thickness: .065em;
-  text-underline-offset: .18em;
-}
-
-main .link-tail {
-  max-width: 100%;
-  white-space: normal;
+  font: 1rem/1.65 "Geist Mono", ui-monospace, monospace;
 }
 
 a { color: inherit; }
@@ -70,10 +35,6 @@ a:focus-visible { outline: 2px solid var(--research); outline-offset: 4px; }
 .result-timeline { display: flex; flex-wrap: wrap; gap: .75rem; }
 .result-timeline span { flex: 1 1 12rem; padding-top: .5rem; border-top: 3px solid var(--research); }
 .result-timeline span + span { border-top-style: dashed; }
-
-@media screen {
-  .resume main { max-width: 74ch; }
-}
 
 @media print {
   body.resume { color: #171717; background: #fff; font: 11pt/1.4 system-ui, sans-serif; }
@@ -93,9 +54,8 @@ a:focus-visible { outline: 2px solid var(--research); outline-offset: 4px; }
   border-bottom: 1px solid var(--line);
 }
 
-nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .site-header nav { width: 100%; justify-content: flex-start; }
-.site-header .home-back { font-size: 1rem; }
 
 .intro {
   display: grid;
@@ -107,7 +67,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: 1rem; }
 }
 .intro h1 { margin: 0 0 .55rem; font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.15; }
 .intro p { margin: 0; max-width: 62ch; }
-.intro .intro-skills { margin-top: .65rem; color: var(--quiet); font-size: .875rem; }
+.intro .intro-skills { margin-top: .65rem; color: var(--quiet); font-size: .8rem; }
 .intro .intro-availability {
   position: relative;
   margin-top: .75rem;
@@ -132,7 +92,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: 1rem; }
     50% { box-shadow: 0 0 0 6px #5cd67d12; }
   }
 }
-.intro-education { display: grid; gap: .65rem; margin: 0; font-size: .875rem; }
+.intro-education { display: grid; gap: .65rem; margin: 0; font-size: .8rem; }
 .intro-education > div { --school-color: var(--art); padding-inline-start: .65rem; border-inline-start: 2px solid var(--school-color); }
 .intro-education > div + div { --school-color: var(--civic); }
 .intro-education dt { color: var(--school-color); font-weight: 600; }
@@ -153,16 +113,16 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: 1rem; }
 .work article { min-width: 0; border-top: 1px solid var(--line); padding-block: 1rem 1.25rem; scroll-margin-top: 1rem; }
 .work article:nth-child(-n + 2) { --project-accent: var(--research); }
 .work article:nth-child(3) { --project-accent: var(--consulting); }
-.work h2 { margin: .2rem 0; font-size: clamp(1.125rem, 2vw, 1.3rem); font-weight: 500; line-height: 1.35; }
+.work h2 { margin: .2rem 0; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 500; line-height: 1.35; }
 .work h2 a { color: var(--project-accent, var(--ink)); }
 .work h2 a:is(:hover, :focus-visible) { color: var(--ink); }
-.work p { margin: 0; font-size: 1rem; }
+.work p { margin: 0; font-size: .875rem; }
 .work h2 ~ p:not(.project-tools) + p:not(.project-tools) { margin-top: .4rem; }
-.work .project-field { color: var(--quiet); font-size: .875rem; }
-.work .project-proof { margin-top: .55rem; color: var(--quiet); font-size: .875rem; }
+.work .project-field { color: var(--quiet); font-size: .8rem; }
+.work .project-proof { margin-top: .55rem; color: var(--quiet); font-size: .8rem; }
 .work .project-proof a { color: var(--research); }
 .work .project-proof a:is(:hover, :focus-visible) { color: var(--ink); }
-.work .project-tools { margin-top: .55rem; color: var(--quiet); font-size: .875rem; }
+.work .project-tools { margin-top: .55rem; color: var(--quiet); font-size: .8rem; }
 .work .project-tools a { color: var(--research); }
 .work .project-tools a:is(:hover, :focus-visible) { color: var(--ink); }
 
@@ -174,7 +134,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: 1rem; }
 .publications a { color: var(--research); }
 .publications a:is(:hover, :focus-visible) { color: var(--ink); }
 .publications li > span { display: block; color: var(--quiet); font-size: .875rem; }
-.workshop-summary { margin: .2rem 0; max-width: 70ch; font-size: 1rem; }
+.workshop-summary { margin: .2rem 0; font-size: .875rem; }
 .teaching-quotes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -203,14 +163,17 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: 1rem; }
 footer { margin-top: 1rem; padding-bottom: 2rem; }
 #contact-section nav { justify-content: flex-end; }
 
-@media (max-width: 47.5em) {
+@media (max-width: 560px) {
   .work { grid-template-columns: minmax(0, 1fr); }
   nav { gap: .3rem .85rem; }
+}
+
+@media (max-width: 720px) {
   .intro { grid-template-columns: minmax(0, 1fr) auto; }
   .intro-education { grid-column: 1 / -1; }
 }
 
-@media (max-width: 30em) {
+@media (max-width: 420px) {
   .intro { grid-template-columns: minmax(0, 1fr); }
   .intro-portrait { justify-self: start; }
 }
