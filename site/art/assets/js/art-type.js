@@ -34,6 +34,7 @@ for (const link of document.querySelectorAll('a[href]:is(:not(:has(img)), :has(>
 }
 
 if (!reducedMotion.matches && !document.body.classList.contains('portfolio-article')) {
+  const portfolio = document.body.matches('[data-page="about"], .portfolio-data');
   const pending = new WeakMap();
   const renderBits = (visual, progress = 0) => {
     const original = Array.from(visual.textContent);
@@ -78,7 +79,7 @@ if (!reducedMotion.matches && !document.body.classList.contains('portfolio-artic
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       return node.textContent.trim() &&
-        node.parentElement.closest('main, nav') &&
+        node.parentElement.closest(portfolio ? 'main h1' : 'main, nav') &&
         !node.parentElement.closest('script, style, pre, code, svg, .callout summary, [aria-hidden="true"], [id="life-status"]')
         ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
@@ -90,7 +91,7 @@ if (!reducedMotion.matches && !document.body.classList.contains('portfolio-artic
     visual.className = 'bit-reveal';
     node.before(visual);
     visual.append(node);
-    if (observer) {
+    if (observer && !portfolio) {
       renderBits(visual);
       observer.observe(visual);
     }
