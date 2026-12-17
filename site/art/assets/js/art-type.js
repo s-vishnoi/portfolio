@@ -66,7 +66,8 @@ if (!reducedMotion.matches && !document.body.classList.contains('portfolio-artic
     pending.set(visual, requestAnimationFrame(decode));
   };
 
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  const loadOnly = document.currentScript?.dataset.decode === 'load';
+  const observer = !loadOnly && 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       cancelAnimationFrame(pending.get(target));
       pending.delete(target);
