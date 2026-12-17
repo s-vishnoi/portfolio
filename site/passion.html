@@ -25,7 +25,12 @@
   <header class="site-header">
     <nav aria-label="Portfolio">
       <a class="home-back" href="index.html"><span aria-hidden="true">←</span> Home</a>
-      <a href="index.html#selected-work">Selected work</a>
+      <div class="nav-links">
+        <a href="projects.html">All work</a>
+        <a href="consulting.html">Consulting</a>
+        <a href="writings.html">Writing</a>
+        <a href="Samvardhan-Vishnoi-Resume.pdf">Résumé</a>
+      </div>
     </nav>
   </header>
   <main class="research-detail">
@@ -33,32 +38,43 @@
       <h1>Chicago Bike Safety Map</h1>
       <p class="data-meta">Civic Data Product · Python · JavaScript · GitHub Actions · GitHub Pages</p>
     </header>
-    <p class="case-gap">Where do cyclists get injured in Chicago, and what bike infrastructure exists in those neighborhoods? I built an automated geospatial pipeline and interactive map joining fragmented public datasets to community area boundaries.</p>
-    <p>As a regular Chicago cyclist, I wanted neighborhood-level visibility into crashes since 2018, injury severity, and lane types (protected, buffered, shared) across the city.</p>
-    <section>
-      <h2>Explore the live map</h2>
-      <p>Compare any two community areas with similar crash totals to see how injury counts and bike-lane coverage differ.</p>
-      <nav class="bike-map-links" aria-label="Map links">
-        <a href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open live map</a>
-        <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Source code</a>
-        <a href="https://medium.com/data-science-collective/riding-upstream-the-windy-city-113a6a8415a9">Project write-up</a>
-      </nav>
+    <p class="case-gap">Where do cyclists get injured in Chicago, and how does bike infrastructure vary across those neighborhoods? I built an automated geospatial pipeline and interactive map joining fragmented public datasets to community area boundaries.</p>
+    <p>Tracking reported crashes since 2018 alongside injury severity and OpenStreetMap bike-lane classifications, the product lets cyclists and civic planners compare neighborhoods on an equal-area tile cartogram.</p>
+
+    <nav class="bike-map-links" aria-label="Map links">
+      <a class="cta-pill" href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open live map</a>
+      <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Source code</a>
+      <a href="https://medium.com/data-science-collective/riding-upstream-the-windy-city-113a6a8415a9">Write-up</a>
+    </nav>
+
+    <section aria-labelledby="pipeline-heading">
+      <h2 id="pipeline-heading">Automated pipeline architecture</h2>
+      <div class="pipeline-flow">
+        <article class="pipeline-step">
+          <span class="pipeline-step-num">01 · Ingest</span>
+          <h3>Multi-source records</h3>
+          <p>Pulls Chicago municipal traffic crash records (2018–present), community boundaries, and OpenStreetMap bike-lane geometries.</p>
+        </article>
+        <article class="pipeline-step">
+          <span class="pipeline-step-num">02 · Spatial Join</span>
+          <h3>Python aggregation</h3>
+          <p>Harmonizes crashes, injury counts, and lane types onto consistent community-area boundaries for equal-area cartogram display.</p>
+        </article>
+        <article class="pipeline-step">
+          <span class="pipeline-step-num">03 · CI / CD</span>
+          <h3>Weekly GitHub Actions</h3>
+          <p>Rebuilds derived geospatial JSON/assets on a weekly schedule and deploys automatically to GitHub Pages with zero manual upkeep.</p>
+        </article>
+      </div>
     </section>
-    <section class="work-deliverables" aria-labelledby="bike-deliverables">
-      <h2 id="bike-deliverables">Data pipeline &amp; architecture</h2>
-      <ul>
-        <li><strong>Spatial joins.</strong> Used Python to match Chicago municipal crash records and community boundaries with street-level bike infrastructure from OpenStreetMap.</li>
-        <li><strong>Equal-area comparison.</strong> Built a neighborhood tile cartogram so geographically small, high-density areas remain easy to inspect and compare.</li>
-        <li><strong>Automated weekly refresh.</strong> Configured GitHub Actions to fetch updated crash records, rebuild geospatial aggregations, and deploy to GitHub Pages weekly.</li>
-      </ul>
-    </section>
+
     <section>
-      <h2>Denominator &amp; interpretation caveat</h2>
-      <p>Higher raw crash counts can reflect higher cycling volume rather than higher per-trip risk. Estimating true injury rates per mile or per ride requires exposure denominators (trip counts) across neighborhoods.</p>
+      <h2>Exposure &amp; denominator caveat</h2>
+      <p>Higher raw crash counts can reflect higher cycling ridership rather than higher per-trip hazard. Estimating true injury risk per mile or per ride requires neighborhood-level trip-volume denominators.</p>
     </section>
     <nav class="case-nav" aria-label="More projects">
-      <a href="projects.html">All work</a>
-      <a href="index.html#contact-section">Get in touch</a>
+      <a href="marketing-mix.html">← Bayesian marketing mix</a>
+      <a href="consulting.html">Next: Data science consulting →</a>
     </nav>
   </main>
 </body>

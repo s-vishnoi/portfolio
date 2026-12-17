@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://vishnoi.site/">
   <meta property="og:title" content="Samvardhan Vishnoi | Applied Data Scientist">
-  <meta property="og:description" content="Applied data scientist and Northwestern Physics Ph.D. specializing in Bayesian modeling, forecasting, large-scale data pipelines, and decision-making under uncertainty.">
+  <meta property="og:description" content="Applied data scientist specializing in incomplete longitudinal data, uncertainty-aware forecasting, and decisions where model fit isn’t enough.">
   <meta property="og:url" content="https://vishnoi.site/">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Applied data scientist and Northwestern Physics Ph.D. specializing in Bayesian modeling, forecasting, large-scale data pipelines, and decision-making under uncertainty.">
+  <meta name="description" content="Applied data scientist specializing in incomplete longitudinal data, uncertainty-aware forecasting, and decisions where model fit isn’t enough.">
   <meta name="google-site-verification" content="pFsiTdduBSGDXvgMKV5TpU9cyCfzx26ew2CLpg9ZSAE">
   <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
-  <meta property="og:image:alt" content="Samvardhan Vishnoi — Applied Data Scientist, Ph.D. Physics">
+  <meta property="og:image:alt" content="Samvardhan Vishnoi — Applied Data Scientist">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
   <meta name="view-transition" content="same-origin">
@@ -27,16 +27,14 @@
     <header class="intro">
       <div class="identity">
         <h1>Samvardhan Vishnoi</h1>
-        <p class="intro-role">Applied data scientist · Bayesian modeling &amp; forecasting · Ph.D. Physics</p>
+        <p class="intro-role">Applied Data Scientist · Ph.D. Physics (Northwestern, Dec 2026)</p>
       </div>
       <div class="bio">
-        <p>I’m completing my Ph.D. in physics at Northwestern University (Dec 2026), building statistical and machine learning models for messy, incomplete, and high-dimensional data.</p>
-        <p>I’ve built 50M-row longitudinal pipelines, improved held-out missing-data forecasts by ~20% over FBI baselines across 344 U.S. metro areas, fine-tuned Llama models on 500K posts, and led 15 end-to-end data science consulting projects.</p>
-        <p>I focus on interpretable Bayesian and forecasting workflows that teams can validate, audit, and act on under uncertainty.</p>
-        <p class="intro-availability">Available for applied data science and decision science roles · Jan 2027.</p>
+        <p>Most real-world data problems don’t fail because of the algorithm—they fail because records are missing, top-line metrics hide churn, or a model that fits well on paper gives bad advice when money or policy is on the line.</p>
+        <p>I build transparent statistical and machine learning models for teams that need honest answers under uncertainty—and want to know where a model can be trusted and where it shouldn’t be.</p>
+        <p class="intro-availability">Available for applied data science &amp; decision science roles · Jan 2027</p>
         <nav aria-label="Résumé and contact">
-          <a href="Samvardhan-Vishnoi-Resume.pdf">Résumé PDF</a>
-          <a href="resume.html">HTML Résumé</a>
+          <a class="cta-pill" href="Samvardhan-Vishnoi-Resume.pdf">Résumé PDF</a>
           <a href="mailto:svishnoi@u.northwestern.edu?subject=Applied%20data%20science%20opportunity">Email</a>
           <a href="https://www.linkedin.com/in/samvardhan-vishnoi/"><span class="link-tail">LinkedIn</span></a>
           <a href="https://github.com/s-vishnoi"><span class="link-tail">GitHub</span></a>
@@ -46,33 +44,74 @@
       <img class="intro-portrait" src="assets/images/samvardhan-portrait.jpg" width="1536" height="2048" alt="Samvardhan Vishnoi" fetchpriority="high">
     </header>
 
-    <section class="skills-strip" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Core stack &amp; methods</h2>
-      <dl class="skills-grid">
-        <div>
-          <dt>Languages &amp; pipelines</dt>
-          <dd>Python, SQL, Stan, PyMC, JavaScript, Slurm, GitHub Actions</dd>
-        </div>
-        <div>
-          <dt>Modeling &amp; ML</dt>
-          <dd>Bayesian hierarchical inference, time-series forecasting, survival analysis, marketing mix modeling, LLM fine-tuning</dd>
-        </div>
-        <div>
-          <dt>Validation &amp; delivery</dt>
-          <dd>Held-out backtesting, uncertainty quantification, experimental design, stakeholder scoping</dd>
-        </div>
-      </dl>
+    <div class="sticky-nav-shell">
+      <nav class="portfolio-tabs" aria-label="Portfolio sections">
+        <a href="#problems">Problems I Solve</a>
+        <a href="#experience">Track Record</a>
+        <a href="#enablement">Enablement &amp; Writing</a>
+        <a href="#contact-section">Contact</a>
+      </nav>
+    </div>
+
+    <section class="problems-section" id="problems" tabindex="-1">
+      <div class="section-header-row">
+        <h2>Problems you can trust me with</h2>
+        <a class="section-more-link" href="projects.html">All 6 projects</a>
+      </div>
+      <p class="problems-lead">Instead of listing credentials in the abstract, here are four messy situations teams bring to me—and the work showing how I prevent them from turning into bad decisions.</p>
+      <div class="problems-grid">
+        <article class="problem-card">
+          <div>
+            <span class="problem-kicker">01 · Missing &amp; biased data</span>
+            <h3>When reporting gaps look like real trends</h3>
+            <p>Missing submissions make drops in collection look like drops in activity. Across 60 years of U.S. arrest data (~20% missing), I built 23 Stan models for 344 metros—putting honest uncertainty bands where naive baselines fail and flagging MNAR limits.</p>
+          </div>
+          <div class="problem-footer">
+            <span class="problem-tools">Python · Stan · ~20% vs. FBI baseline</span>
+            <a href="city-scaling.html">Case study</a>
+          </div>
+        </article>
+
+        <article class="problem-card">
+          <div>
+            <span class="problem-kicker">02 · Retention &amp; forecasting</span>
+            <h3>When aggregate growth masks underlying churn</h3>
+            <p>Rising totals often hide slowing entry or rising attrition. Linking 47M publication records across 183 countries with SQL and survival analysis, I separated cohort entry from career longevity and projected retention through 2040.</p>
+          </div>
+          <div class="problem-footer">
+            <span class="problem-tools">Python · SQL · Survival · ARIMA</span>
+            <a href="scientific-equality.html">Case study</a>
+          </div>
+        </article>
+
+        <article class="problem-card">
+          <div>
+            <span class="problem-kicker">03 · Decisions under uncertainty</span>
+            <h3>When a good holdout fit gives bad budget advice</h3>
+            <p>Strong aggregate fit doesn’t guarantee trustworthy attribution. My PyMC marketing mix model cut 26-week holdout MAE by 41.5%, yet parameter checks caught a $4,600/wk channel distortion—proving why an experiment must precede moving spend.</p>
+          </div>
+          <div class="problem-footer">
+            <span class="problem-tools">Python · PyMC · 88% interval coverage</span>
+            <a href="marketing-mix.html">Case study</a>
+          </div>
+        </article>
+
+        <article class="problem-card">
+          <div>
+            <span class="problem-kicker">04 · Scoping &amp; automation</span>
+            <h3>When stakeholders need a working answer fast</h3>
+            <p>Teams rarely arrive with a clean spec. Across 15 consulting engagements and civic products—from automating court-record pulls and ward 911 maps to fine-tuning Llama on 500K posts and weekly Chicago bike-safety pipelines—I turn open questions into repeatable systems.</p>
+          </div>
+          <div class="problem-footer">
+            <span class="problem-tools">4 → 2 wk cycles · GitHub Actions · LLMs</span>
+            <a href="consulting.html">Consulting</a> · <a href="passion.html">Bike map</a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <nav class="portfolio-tabs" aria-label="Portfolio sections">
-      <a href="#experience">Experience</a>
-      <a href="#selected-work">Projects</a>
-      <a href="#consulting-section">Consulting</a>
-      <a href="#writing-art">Writing</a>
-    </nav>
-
     <section class="publications past-roles" id="experience" tabindex="-1">
-      <h2>Experience &amp; education</h2>
+      <h2>Track record &amp; education</h2>
       <div class="career-plot">
         <div class="career-axis" aria-hidden="true">
           <div class="years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
@@ -84,7 +123,7 @@
             <span class="year-track" aria-hidden="true"><i style="grid-column: 1 / span 5"></i></span>
           </button>
           <button type="button" class="appointment" aria-controls="work-consultant" aria-pressed="false">
-            <span class="role-line"><span>Data Science Consultant (Promoted Aug 2025)</span> <small>2023–2026</small></span>
+            <span class="role-line"><span>Core Data Science Consultant</span> <small>2023–2026</small></span>
             <span class="year-track" aria-hidden="true"><i style="grid-column: 2 / span 4"></i></span>
           </button>
         </section>
@@ -105,28 +144,24 @@
       </div>
       <div class="role-preview">
         <article class="role-project" id="work-doctoral">
-          <span class="role-project-meta">Northwestern University · 2022–2026</span>
-          <h3>Bayesian scaling models for incomplete data</h3>
-          <p>Validated 50M arrest events across 20,000 agencies and compared 23 Bayesian hierarchical models in Stan across 344 metro areas—recovering ~20% missing reports and improving held-out accuracy by ~20% over FBI baselines.</p>
-          <a href="city-scaling.html">View case study</a>
+          <span class="role-project-meta">Northwestern · 2022–2026</span>
+          <h3>Longitudinal urban modeling</h3>
+          <p>Turned six decades of inconsistent municipal reporting into a validated dataset and two manuscripts, including research under review at <em>Nature Cities</em>.</p>
         </article>
         <article class="role-project" id="work-consultant">
-          <span class="role-project-meta">Northwestern RCDS · 2023–2026 · Core Consultant / Fellow</span>
-          <h3>Research consulting &amp; Bayesian training</h3>
-          <p>Led 15 end-to-end engagements (automated APIs, geospatial 911 mapping, clinical image alignment) and standardized project scoping to cut average turnaround from 4 weeks to 2. Taught Northwestern IT’s first Bayesian regression workshop to 30+ faculty.</p>
-          <a href="consulting.html">Explore engagements</a>
+          <span class="role-project-meta">Northwestern RCDS · 2023–2026</span>
+          <h3>Applied research consulting</h3>
+          <p>Promoted to Core Consultant (Aug 2025); delivered 15 cross-domain projects and standardized scoping at intake to halve average turnaround from 4 weeks to 2.</p>
         </article>
         <article class="role-project" id="work-visiting">
           <span class="role-project-meta">Max Planck Institute · 2023–present</span>
-          <h3>Modeling and forecasting scientific careers</h3>
-          <p>Co-led an international study linking 47M publication records across 183 countries via Python/SQL pipelines, combining survival analysis and multi-horizon ARIMA forecasts to project workforce trends through 2040.</p>
-          <a href="scientific-equality.html">View case study</a>
+          <h3>Global workforce forecasting</h3>
+          <p>Co-led an international team building career-history pipelines across 183 countries and forecasting retention shifts through 2040.</p>
         </article>
         <article class="role-project" id="work-intern">
           <span class="role-project-meta">University of Amsterdam · 2024</span>
-          <h3>Classifying political narratives with LLMs</h3>
-          <p>Co-designed the annotation framework for reliable training labels and fine-tuned and evaluated Llama models on 500,000 tweets to measure shifts in political violence narratives over time.</p>
-          <a href="projects.html#amsterdam-ml">View summary</a>
+          <h3>NLP &amp; narrative classification</h3>
+          <p>Co-designed the annotation guidelines for consistent training labels and fine-tuned Llama models on 500,000 tweets.</p>
         </article>
       </div>
       <div class="degrees">
@@ -145,54 +180,29 @@
       </div>
     </section>
 
-    <section class="project-list" id="selected-work" tabindex="-1">
-      <h2>Selected work</h2>
-      <div class="work">
-        <article id="current-work-section">
-          <h3><a href="city-scaling.html">Bayesian scaling models for incomplete data</a></h3>
-          <p class="project-field">Northwestern · Python &amp; Stan · 50M events · ~20% accuracy gain over FBI baselines</p>
-          <p class="project-action">About one in five expected reports was missing from six decades of U.S. arrest data. I built and compared 23 Bayesian hierarchical models across 344 metro areas to impute missing counts, forecast trends, and quantify uncertainty.</p>
+    <section class="publications" id="enablement" tabindex="-1">
+      <h2>Enablement &amp; writing</h2>
+      <div class="enablement-grid">
+        <article class="enablement-card">
+          <h3><a href="consulting.html">Helping teams adopt Bayesian methods</a></h3>
+          <p class="workshop-summary">Designed and taught Northwestern IT’s first hands-on Bayesian regression workshop for 30+ research faculty, turning hierarchical modeling into a reusable Stan template.</p>
+          <div class="enablement-links">
+            <a href="consulting.html">15 consulting projects</a>
+            <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Stan workshop notebook</a>
+          </div>
         </article>
-        <article>
-          <h3><a href="scientific-equality.html">Modeling and forecasting scientific careers</a></h3>
-          <p class="project-field">Max Planck Institute · Python &amp; SQL · 47M records · Survival analysis &amp; ARIMA</p>
-          <p class="project-action">Publication totals can hide retention and churn. I co-led a Python/SQL pipeline tracking career histories across 183 countries, modeling attrition with survival analysis and projecting parity trajectories through 2040.</p>
-        </article>
-        <article>
-          <h3><a href="marketing-mix.html">Bayesian marketing mix modeling</a></h3>
-          <p class="project-field">Decision Science Case Study · Python &amp; PyMC · Adstock, saturation &amp; budget allocation</p>
-          <p class="project-action">Modeled carryover effects and diminishing returns across three ad channels, cutting 26-week holdout revenue MAE from $1,300 to $760 (88% interval coverage) while flagging channel-level attribution bias before reallocating spend.</p>
-        </article>
-        <article>
-          <h3><a href="passion.html">Chicago Bike Safety Map</a></h3>
-          <p class="project-field">Civic Data Product · Python, JavaScript &amp; GitHub Actions · Weekly automated pipeline</p>
-          <p class="project-action">Built and deployed an interactive neighborhood cartogram that updates weekly via GitHub Actions, joining municipal crash records with OpenStreetMap bike infrastructure across Chicago community areas.</p>
+        <article class="enablement-card is-writing">
+          <h3><a href="writings.html">Making technical judgment legible</a></h3>
+          <p class="workshop-summary">Articles on Bayesian regression, decision-making under uncertainty, geospatial mapping, and nonlinear dynamics—written for practitioners outside narrow subfields.</p>
+          <div class="enablement-links">
+            <a href="writings.html">All 7 articles</a>
+            <a href="articles/chaos-power-law-article.html">Featured essay</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="publications" id="consulting-section" tabindex="-1">
-      <h2>Consulting &amp; teaching</h2>
-      <ul>
-        <li>
-          <a href="consulting.html">Research consulting at Northwestern (Promoted to Core Consultant, Aug 2025)</a>
-          <p class="workshop-summary">Led 15 end-to-end projects—from automated court-record retrieval to Chicago ward 911 mapping and clinical image registration—standardizing intake scoping to cut average turnaround from four weeks to two.</p>
-        </li>
-        <li>
-          <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian regression workshop (30+ research faculty)</a>
-          <p class="workshop-summary">Designed and taught Northwestern IT’s first hands-on Bayesian regression workshop, translating hierarchical modeling and diagnostics into a reusable <a href="https://github.com/nuitrcs/bayesian_inference_stan">Stan workflow</a>.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="publications more-work" id="writing-art" tabindex="-1" aria-labelledby="writing-heading">
-      <div class="more-work-links">
-        <h2 id="writing-heading"><a href="writings.html">Technical writing</a></h2>
-      </div>
-      <p class="workshop-summary">Practical guides on Bayesian regression, decision-making under uncertainty, geospatial visualization, and nonlinear dynamics—written to make technical methods usable outside narrow academic rooms.</p>
-    </section>
-
-    <footer id="contact-section">
+    <footer id="contact-section" tabindex="-1">
       <h2>Get in touch</h2>
       <nav aria-label="Contact links">
         <a href="Samvardhan-Vishnoi-Resume.pdf">Résumé PDF</a>
@@ -200,7 +210,6 @@
         <a href="mailto:svishnoi@u.northwestern.edu?subject=Applied%20data%20science%20opportunity">Email</a>
         <a href="https://www.linkedin.com/in/samvardhan-vishnoi/"><span class="link-tail">LinkedIn</span></a>
         <a href="https://github.com/s-vishnoi"><span class="link-tail">GitHub</span></a>
-        <a href="projects.html">All work</a>
         <a class="art-link" href="art/index.html"><span aria-hidden="true">✦</span> Art <span aria-hidden="true">✧</span></a>
       </nav>
     </footer>

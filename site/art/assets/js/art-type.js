@@ -15,7 +15,10 @@ portrait?.addEventListener('pointermove', (event) => {
 portrait?.addEventListener('pointerleave', () => portrait.classList.remove('is-revealing'));
 
 for (const link of document.querySelectorAll('a[href]:is(:not(:has(img)), :has(> img + span)):not([aria-current="page"])')) {
-  if (link.querySelector('.link-tail')) continue;
+  if (
+    link.matches('.cta-pill, .work-card, .about-work-card, .portfolio-tabs a, .site-header a, .case-nav a') ||
+    link.querySelector('.link-tail')
+  ) continue;
   const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
   let lastText;
   while (walker.nextNode()) {

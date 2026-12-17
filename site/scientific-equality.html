@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Python/SQL career pipelines, survival analysis, and multi-horizon ARIMA forecasts across 47 million publications and 183 countries.">
   <link rel="canonical" href="https://vishnoi.site/scientific-equality.html">
-  <meta property="og:title" content="Modeling and forecasting scientific careers | Samvardhan Vishnoi">
+  <meta property="og:title" content="Forecasting scientific career retention | Samvardhan Vishnoi">
   <meta property="og:description" content="Python/SQL career pipelines, survival analysis, and multi-horizon ARIMA forecasts across 47 million publications and 183 countries.">
   <meta property="og:url" content="https://vishnoi.site/scientific-equality.html">
   <meta name="color-scheme" content="dark">
@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
   <meta name="view-transition" content="same-origin">
-  <title>Modeling and forecasting scientific careers | Samvardhan Vishnoi</title>
+  <title>Forecasting scientific career retention | Samvardhan Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
@@ -25,51 +25,64 @@
   <header class="site-header">
     <nav aria-label="Portfolio">
       <a class="home-back" href="index.html"><span aria-hidden="true">←</span> Home</a>
-      <a href="index.html#selected-work">Selected work</a>
+      <div class="nav-links">
+        <a href="projects.html">All work</a>
+        <a href="consulting.html">Consulting</a>
+        <a href="writings.html">Writing</a>
+        <a href="Samvardhan-Vishnoi-Resume.pdf">Résumé</a>
+      </div>
     </nav>
   </header>
   <main class="research-detail">
     <header class="data-heading">
-      <h1>Modeling and forecasting scientific careers</h1>
+      <h1>Forecasting scientific career retention</h1>
       <p class="data-meta">Visiting Data Scientist · Max Planck Institute for Demographic Research · 2023–present</p>
       <p class="data-meta">Python · SQL · Survival analysis · Multi-horizon ARIMA forecasting</p>
     </header>
 
-    <p class="case-gap">Aggregate totals hide user/researcher churn: an apparent rise in output can come from more people entering, or from the same cohort publishing more often.</p>
-    <p>I co-led an international research team and built Python/SQL pipelines linking 47 million publication records (Scopus, 1996–2023) into longitudinal individual career histories across 183 countries. By decomposing representation, retention, and cross-country migration, we identified where parity progress is stalling and generated uncertainty-bounded projections through 2040.</p>
+    <p class="case-gap">Aggregate totals mask user and workforce churn: rising publication output can reflect broader participation—or the same cohort simply publishing more frequently.</p>
+    <p>I co-led an international research team and built Python/SQL pipelines linking 47 million publication records (Scopus, 1996–2023) into individual career trajectories across 183 countries. Decomposing entry, retention, and migration showed gender-parity progress stalling in over half of the countries studied, with multi-horizon forecasts extending through 2040.</p>
 
     <div class="metric-grid" aria-label="Study scale">
       <div class="metric-card">
         <div class="result-stat">47M</div>
-        <span class="metric-label">Publication records resolved into longitudinal career trajectories.</span>
+        <span class="metric-label">Publication records resolved into longitudinal researcher career histories.</span>
       </div>
       <div class="metric-card">
         <div class="result-stat">183</div>
-        <span class="metric-label">Countries modeled with representation, retention, and migration metrics.</span>
+        <span class="metric-label">Countries modeled with entry, retention, and cross-border migration metrics.</span>
       </div>
       <div class="metric-card">
         <div class="result-stat">2040</div>
-        <span class="metric-label">Forecast horizon using validated multi-horizon ARIMA models with uncertainty intervals.</span>
+        <span class="metric-label">Projection horizon using multi-horizon ARIMA models and uncertainty intervals.</span>
       </div>
     </div>
 
     <figure class="case-result">
-      <a href="assets/images/scholar-growth.png" aria-label="Open the full-size growth rate figure"><img src="assets/images/scholar-growth.png" width="1470" height="825" loading="lazy" alt="Growth rate differences for women and men in eight countries. The projected difference falls below zero in South Africa and Australia by 2040."></a>
+      <a href="assets/images/scholar-growth.png" aria-label="Open full-size growth rate figure"><img src="assets/images/scholar-growth.png" width="1470" height="825" loading="lazy" alt="Growth rate differences for women and men in eight countries. The projected difference falls below zero in South Africa and Australia by 2040."></a>
       <figcaption>Above zero, the active pool of women publishing grows faster than men. Black lines show observed estimates (2001–2018); blue lines and bands show median projections and uncertainty through 2040. <a href="wp-2026-019.pdf#page=8">Figure 2 in working paper (PDF, 13 MB)</a></figcaption>
     </figure>
 
-    <section class="work-deliverables" aria-labelledby="deliverables-heading">
-      <h2 id="deliverables-heading">Pipeline, retention &amp; forecasting</h2>
-      <ul>
-        <li><strong>Entity-linked career panels.</strong> Engineered Python and SQL workflows to transform 47M raw publication records into individual-level career, affiliation, and country-transition histories.</li>
-        <li><strong>Retention &amp; survival analysis.</strong> Separated entry rates from career longevity using survival analysis, pinpointing retention bottlenecks masked by aggregate publication volume.</li>
-        <li><strong>Multi-horizon forecasting.</strong> Evaluated ARIMA forecasts across multiple lead times and computed calibrated uncertainty intervals for country-level projections through 2040.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Data coverage &amp; censoring caveats</h2>
-      <p>Observed growth rates are estimated through 2018 and projected from 2019 onward using 1996–2023 Scopus records to avoid right-censoring bias when defining career exits. A gap in observed publications can still reflect a temporary career break or publishing outside Scopus-indexed journals rather than permanent attrition.</p>
+    <section aria-labelledby="specs-heading">
+      <h2 id="specs-heading">Pipeline &amp; analytical design</h2>
+      <dl class="spec-grid">
+        <div class="spec-card">
+          <dt>Entity-Linked ETL</dt>
+          <dd>Python and SQL workflows linking 47M raw publication records into longitudinal career, affiliation, and country-mobility panels.</dd>
+        </div>
+        <div class="spec-card">
+          <dt>Retention &amp; Churn</dt>
+          <dd>Survival analysis separating new cohort entry from career longevity to isolate where attrition slows parity gains.</dd>
+        </div>
+        <div class="spec-card">
+          <dt>Forecasting</dt>
+          <dd>Multi-horizon ARIMA models validated across lead times with calibrated uncertainty bands through 2040.</dd>
+        </div>
+        <div class="spec-card">
+          <dt>Right-Censoring Guard</dt>
+          <dd>Using 1996–2023 Scopus records, observed growth rates end in 2018 so a 5-year lookahead separates true exits from normal publishing gaps.</dd>
+        </div>
+      </dl>
     </section>
 
     <section class="research-publications" aria-labelledby="publications-heading">
@@ -77,13 +90,13 @@
       <ul class="detail-publication-list">
         <li class="detail-publication-item">
           <a class="detail-publication-title" href="https://www.demogr.mpg.de/en/publications_databases_6118/publications_1904/mpidr_working_papers/global_improvements_in_the_representation_of_women_in_science_are_stalling_8968" target="_blank" rel="noreferrer noopener">Global improvements in the representation of women in science are stalling</a>
-          <span class="data-meta">Kim, Carrasco, Vishnoi et al. · 2026 · Manuscript under review at <em>Nature Human Behaviour</em> · <a href="wp-2026-019.pdf">Working paper (PDF, 13 MB)</a></span>
+          <span class="data-meta">Kim, Carrasco, Vishnoi et al. · 2026 · Under review at <em>Nature Human Behaviour</em> · <a href="wp-2026-019.pdf">Working paper (PDF, 13 MB)</a></span>
         </li>
       </ul>
     </section>
     <nav class="case-nav" aria-label="More projects">
-      <a href="projects.html">All work</a>
-      <a href="index.html#contact-section">Get in touch</a>
+      <a href="city-scaling.html">← Bayesian scaling</a>
+      <a href="marketing-mix.html">Next: Bayesian marketing mix →</a>
     </nav>
   </main>
 </body>

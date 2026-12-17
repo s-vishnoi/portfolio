@@ -34,7 +34,7 @@
       if (visible.length) {
         setCurrent(visible[0].target.id);
       }
-    }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+    }, { rootMargin: '-18% 0px -60% 0px', threshold: 0 });
 
     sections.forEach(section => observer.observe(section));
     setCurrent(sections[0].id);
