@@ -19,6 +19,7 @@
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
+  <script src="assets/js/portfolio-tabs.js" defer></script>
   <script src="art/assets/js/art-type.js" data-decode="load" defer></script>
 </head>
 <body data-page="about">
@@ -30,7 +31,8 @@
       </div>
       <div class="bio">
         <p>I’m finishing my PhD in complex systems physics at Northwestern University. I combine statistical physics, machine learning, and large-scale data analysis to study how human systems change over time.</p>
-        <p>I build probabilistic models that people can understand, question, and use to make decisions under uncertainty.</p>
+        <p>I’ve identified and modeled reporting gaps in decades of data from U.S. cities and developed measures of gender parity in the global research workforce.</p>
+        <p>I specialize in Bayesian models that people can understand, question, and use to make decisions under uncertainty.</p>
         <p class="intro-availability">Available for applied data science and decision science roles from January 2027.</p>
         <nav aria-label="Résumé and contact">
           <a href="Samvardhan-Vishnoi-Resume.pdf">Résumé PDF</a>
@@ -42,31 +44,68 @@
       <img class="intro-portrait" src="assets/images/samvardhan-portrait.jpg" width="1536" height="2048" alt="Samvardhan Vishnoi" fetchpriority="high">
     </header>
 
-    <section class="publications past-roles">
+    <div class="portfolio-tabs" role="tablist" aria-label="Portfolio sections" hidden>
+      <button role="tab" id="experience-tab" aria-controls="experience">Experience</button>
+      <button role="tab" id="projects-tab" aria-controls="selected-work">Projects</button>
+      <button role="tab" id="consulting-tab" aria-controls="consulting-section">Consulting</button>
+      <button role="tab" id="writing-tab" aria-controls="writing-art">Writing</button>
+    </div>
+
+    <section class="publications past-roles" id="experience">
       <h2>Experience &amp; education</h2>
-      <div class="background-grid">
-        <ul>
-          <li>
-            <strong>Visiting Data Scientist · 2023–present</strong>
-            <span class="institution">Max Planck Institute for Demographic Research, Germany</span>
-            <span>I co-led an international study of scientific careers across 183 countries.</span>
-          </li>
-          <li>
-            <strong>Data Science Consultant · 2023–2026</strong>
-            <span class="institution">Northwestern Research Computing and Data Services</span>
-            <span>I led 15 projects and earned a promotion to Core Consultant / Interdisciplinary Fellow in August 2025.</span>
-          </li>
-          <li>
-            <strong>Machine Learning Intern · 2024</strong>
-            <span class="institution">University of Amsterdam, Netherlands</span>
-            <span>I helped design the labeling guide and fine-tuned Llama models on 500,000 tweets to classify political narratives.</span>
-          </li>
-          <li>
-            <strong>Doctoral Researcher · 2022–2026</strong>
-            <span class="institution">Northwestern University</span>
-            <span>I developed Bayesian scaling models to estimate missing observations in large datasets.</span>
-          </li>
-        </ul>
+      <div class="career-plot">
+        <div class="career-axis" aria-hidden="true">
+          <div class="years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+        </div>
+        <section class="employer">
+          <h3>Max Planck Institute for Demographic Research</h3>
+          <button type="button" class="appointment" aria-controls="work-visiting">
+            <span class="role-line"><span>Visiting Data Scientist</span> <small>2023–present</small></span>
+            <span class="year-track" aria-hidden="true"><i style="grid-column: 2 / span 4"></i></span>
+          </button>
+        </section>
+        <section class="employer">
+          <h3>Northwestern University</h3>
+          <button type="button" class="appointment" aria-controls="work-consultant">
+            <span class="role-line"><span>Data Science Consultant</span> <small>2023–2026</small></span>
+            <span class="year-track" aria-hidden="true"><i style="grid-column: 2 / span 4"></i></span>
+          </button>
+          <button type="button" class="appointment" aria-controls="work-doctoral">
+            <span class="role-line"><span>Doctoral Researcher</span> <small>2022–2026</small></span>
+            <span class="year-track" aria-hidden="true"><i style="grid-column: 1 / span 5"></i></span>
+          </button>
+        </section>
+        <section class="employer">
+          <h3>University of Amsterdam</h3>
+          <button type="button" class="appointment" aria-controls="work-intern">
+            <span class="role-line"><span>Machine Learning Intern</span> <small>2024</small></span>
+            <span class="year-track" aria-hidden="true"><i style="grid-column: 3 / span 1"></i></span>
+          </button>
+        </section>
+      </div>
+      <div class="role-preview" aria-live="polite" aria-atomic="true">
+        <article class="role-project" id="work-visiting">
+          <h3>Modeling and forecasting scientific careers</h3>
+          <p>I co-led a study that linked 47 million publication records across 183 countries. We tracked who entered research, who stayed and who moved between countries, then projected trends through 2040.</p>
+          <a href="scientific-equality.html">View study</a>
+        </article>
+        <article class="role-project" id="work-consultant">
+          <h3>Research consulting at Northwestern</h3>
+          <p>I led 15 projects, from automating court record retrieval to mapping mental health calls in Chicago. Defining the scope at intake cut average turnaround from four weeks to two.</p>
+          <a href="consulting.html">Explore engagements</a>
+        </article>
+        <article class="role-project" id="work-doctoral">
+          <h3>Bayesian scaling models for incomplete data</h3>
+          <p>About one in five expected reports was missing from six decades of U.S. arrest data. I used patterns across cities of different sizes to estimate missing arrest rates and quantify uncertainty.</p>
+          <a href="city-scaling.html">View analysis</a>
+        </article>
+        <article class="role-project" id="work-intern">
+          <h3>Classifying political narratives</h3>
+          <p>I helped design a labeling guide for political narratives and fine-tuned Llama models on 500,000 tweets. The goal was to track how conversations about political violence changed over time.</p>
+        </article>
+      </div>
+      <div class="degrees">
+        <h3>Education</h3>
         <dl class="intro-education" aria-label="Education">
           <div>
             <dt>Northwestern University</dt>
@@ -121,10 +160,9 @@
       </ul>
     </section>
 
-    <section class="publications more-work" aria-labelledby="writing-heading">
+    <section class="publications more-work" id="writing-art" aria-labelledby="writing-heading">
       <div class="more-work-links">
         <h2 id="writing-heading"><a href="writings.html">Writing</a></h2>
-        <a class="art-link" href="art/index.html"><span aria-hidden="true">✦</span> Art <span aria-hidden="true">✧</span></a>
       </div>
       <p class="workshop-summary">I care about accessibility.<br>
         I believe in making technical ideas legible, useful, and reachable outside the small rooms where they are usually discussed.</p>
@@ -138,6 +176,7 @@
         <a href="https://www.linkedin.com/in/samvardhan-vishnoi/"><span class="link-tail">LinkedIn</span></a>
         <a href="https://github.com/s-vishnoi"><span class="link-tail">GitHub</span></a>
         <a href="https://www.instagram.com/vishhnnoi/"><span class="link-tail">Instagram</span></a>
+        <a class="art-link" href="art/index.html"><span aria-hidden="true">✦</span> Art <span aria-hidden="true">✧</span></a>
       </nav>
     </footer>
   </main>
