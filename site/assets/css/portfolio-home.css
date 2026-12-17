@@ -208,9 +208,7 @@ nav {
   grid-area: portrait;
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 14%;
+  height: auto;
   border-radius: 8px;
   border: 1px solid var(--line-strong);
   box-shadow: 0 24px 56px #00000066;
