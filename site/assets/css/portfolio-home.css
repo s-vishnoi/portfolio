@@ -17,6 +17,10 @@
   --roles: #b8b9cd;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -180,7 +184,7 @@ footer { margin-top: 1rem; padding-bottom: 2rem; }
   .intro h1 { font-size: clamp(1.35rem, 7.6vw, 2.5rem); }
 }
 
-.portfolio-tabs:not([hidden]) {
+.portfolio-tabs {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -189,37 +193,68 @@ footer { margin-top: 1rem; padding-bottom: 2rem; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-block: 1px solid var(--line);
   scroll-margin-top: 1rem;
+  scroll-target-group: auto;
+  gap: 0;
 }
-.portfolio-tabs button {
-  background: transparent;
-  border: 0;
+.portfolio-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
   border-bottom: 2px solid transparent;
   color: var(--quiet);
-  padding: .85rem .25rem;
+  padding: .65rem .25rem;
   font: inherit;
-  cursor: pointer;
+  font-size: .925rem;
+  text-align: center;
 }
-.portfolio-tabs button:hover { color: var(--ink); }
-.portfolio-tabs button[aria-selected="true"] {
+.portfolio-tabs a:hover { color: var(--ink); }
+.portfolio-tabs a:is(:target-current, .target-current) {
   color: var(--research);
-  border-color: currentColor;
+  border-bottom-color: currentColor;
   background: #9abde00c;
+  font-weight: 500;
 }
-.portfolio-tabs button:focus-visible, [role="tabpanel"]:focus-visible {
+.portfolio-tabs a:focus-visible, [data-page="about"] main section:focus-visible {
   outline: 2px solid var(--research);
   outline-offset: -2px;
 }
-[role="tabpanel"] { border-top: 0; scroll-margin-top: 5rem; }
-[role="tabpanel"][hidden] { display: none; }
+[data-page="about"] main section[id] { scroll-margin-top: 3.75rem; }
 @media (max-width: 620px) {
-  .portfolio-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .portfolio-tabs button { font-size: .875rem; }
-  [role="tabpanel"] { scroll-margin-top: 8rem; }
+  .portfolio-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-tabs a { font-size: .875rem; }
+  [data-page="about"] main section[id] { scroll-margin-top: 6rem; }
 }
 
-/* Keep standalone headings when the tab controls are unavailable. */
-[role="tabpanel"] > h2:first-child { display: none; }
-[role="tabpanel"] > .work { margin-top: 0; }
+.skills-strip {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+.skills-strip h2 {
+  margin: 0 0 .85rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.75rem;
+  margin: 0;
+}
+.skills-grid dt {
+  color: var(--research);
+  font-size: .85rem;
+  margin-bottom: .25rem;
+}
+.skills-grid dd {
+  margin: 0;
+  font: .95rem/1.55 system-ui, sans-serif;
+  color: #d7d5cf;
+}
+@media (max-width: 760px) {
+  .skills-grid { grid-template-columns: 1fr; gap: .75rem; }
+}
 
 /* One continuous year scale shared by all appointments. */
 .career-plot {
@@ -305,16 +340,96 @@ footer { margin-top: 1rem; padding-bottom: 2rem; }
 }
 .appointment[aria-pressed="true"] .year-track i { background: #777771; }
 .role-preview {
-  background: #ffffff04;
-  border-left: 2px solid #777771;
-  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: .5rem;
   margin-bottom: 1.5rem;
 }
-.role-project h3 { font-size: 1rem; font-weight: 500; margin: 0; }
-.role-project p { max-width: 76ch; margin: .4rem 0; font: 1rem/1.55 system-ui, sans-serif; color: #d7d5cf; }
-.role-project a { font-size: .875rem; }
+.role-project {
+  background: #ffffff04;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--quiet);
+  padding: 1rem 1.15rem;
+  scroll-margin-top: 4.5rem;
+}
+.role-project.is-highlighted {
+  border-left-color: var(--research);
+  background: #9abde00a;
+}
+.role-project-meta {
+  display: block;
+  font-size: .8rem;
+  color: var(--quiet);
+  margin-bottom: .25rem;
+}
+.role-project h3 { font-size: 1rem; font-weight: 500; margin: 0; color: var(--ink); }
+.role-project p { max-width: 76ch; margin: .45rem 0; font: .95rem/1.55 system-ui, sans-serif; color: #d7d5cf; }
+.role-project a { font-size: .875rem; color: var(--research); }
+@media (max-width: 720px) {
+  .role-preview { grid-template-columns: 1fr; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .year-track i { transition: background-color .18s; }
-  .role-project { animation: show-project .18s ease-out; }
-  @keyframes show-project { from { opacity: 0; transform: translateY(3px); } }
+  .role-project { transition: border-color .18s, background-color .18s; }
+}
+
+/* Screen layout for standalone HTML résumé */
+body.resume main {
+  width: min(92%, 52rem);
+  padding-block: clamp(1.75rem, 5vw, 3.25rem) clamp(3rem, 6vw, 5rem);
+}
+body.resume h1 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+body.resume main > p:first-of-type {
+  color: var(--research);
+  margin: 0 0 .35rem;
+}
+body.resume main > p:nth-of-type(2) {
+  color: var(--quiet);
+  font-size: .9rem;
+  margin: 0 0 1.5rem;
+}
+body.resume section {
+  border-top: 1px solid var(--line);
+  padding-top: 1.35rem;
+  margin-top: 1.5rem;
+}
+body.resume h2 {
+  margin: 0 0 .9rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--research);
+}
+body.resume h3 {
+  margin: 1.15rem 0 .4rem;
+  font-size: .975rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+body.resume ul {
+  margin: 0 0 .75rem;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: .45rem;
+}
+body.resume li,
+body.resume section > p {
+  font: 1rem/1.6 system-ui, sans-serif;
+  color: #d7d5cf;
+  max-width: 70ch;
+}
+body.resume a { color: var(--research); }
+body.resume a:hover { color: var(--ink); }
+@media print {
+  body.resume li,
+  body.resume section > p { color: #171717; font: 11pt/1.4 system-ui, sans-serif; }
+  body.resume h2,
+  body.resume h3,
+  body.resume main > p:first-of-type,
+  body.resume a { color: #171717; }
 }

@@ -33,7 +33,11 @@ for (const link of document.querySelectorAll('a[href]:is(:not(:has(img)), :has(>
   lastText.after(tail);
 }
 
-if (!reducedMotion.matches && !document.body.classList.contains('portfolio-article')) {
+const skipScramble =
+  document.currentScript?.dataset.decode === 'none' ||
+  document.body.matches('.portfolio-article, .portfolio-data, [data-page="about"]');
+
+if (!reducedMotion.matches && !skipScramble) {
   const pending = new WeakMap();
   const renderBits = (visual, progress = 0) => {
     const original = Array.from(visual.textContent);

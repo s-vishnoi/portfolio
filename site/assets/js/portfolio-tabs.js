@@ -1,61 +1,69 @@
 (() => {
-  const list = document.querySelector('.portfolio-tabs');
-  const tabs = Array.from(list.querySelectorAll('button'));
-  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const nav = document.querySelector('.portfolio-tabs');
+  if (!nav) return;
 
-  function select(index) {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      panels[i].hidden = i !== index;
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const sections = links
+    .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+    .filter(Boolean);
+
+  function setCurrent(activeId) {
+    links.forEach(link => {
+      const isCurrent = link.getAttribute('href') === `#${activeId}`;
+      link.classList.toggle('target-current', isCurrent);
+      link.setAttribute('aria-current', isCurrent ? 'true' : 'false');
     });
   }
 
-  function fromLocation() {
-    const target = document.getElementById(location.hash.slice(1));
-    const index = panels.findIndex(panel => panel.contains(target));
-    select(Math.max(0, index));
-    if (index >= 0 && target === panels[index]) list.scrollIntoView({block: 'start'});
+  if (CSS.supports('scroll-target-group: auto')) {
+    const syncAriaCurrent = () => {
+      const currentLink = nav.querySelector('a:target-current');
+      if (currentLink) {
+        links.forEach(link => {
+          link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+        });
+      }
+    };
+    syncAriaCurrent();
+    document.addEventListener('scrollend', syncAriaCurrent);
+  } else if (sections.length) {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) {
+        setCurrent(visible[0].target.id);
+      }
+    }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+    sections.forEach(section => observer.observe(section));
+    setCurrent(sections[0].id);
   }
 
-  function activate(index) {
-    const sticky = list.getBoundingClientRect().top <= 0;
-    select(index);
-    tabs[index].focus({ preventScroll: true });
-    const hash = '#' + panels[index].id;
-    if (location.hash !== hash) history.pushState(null, '', hash);
-    if (sticky) list.scrollIntoView({block: 'start'});
-  }
-
-  tabs.forEach((tab, i) => {
-    panels[i].setAttribute('role', 'tabpanel');
-    panels[i].setAttribute('aria-labelledby', tab.id);
-    panels[i].tabIndex = 0;
-    tab.addEventListener('click', () => activate(i));
-    tab.addEventListener('keydown', event => {
-      const next = {
-        ArrowRight: (i + 1) % tabs.length,
-        ArrowLeft: (i + tabs.length - 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1
-      }[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      activate(next);
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      setCurrent(link.getAttribute('href').slice(1));
     });
   });
+
   const roles = document.querySelectorAll('.career-plot .appointment');
-  function showWork(selected) {
+  const cards = document.querySelectorAll('.role-preview .role-project');
+
+  function highlightWork(selected) {
+    const targetId = selected?.getAttribute('aria-controls');
     roles.forEach(role => {
-      const active = role === selected;
-      role.setAttribute('aria-pressed', String(active));
-      document.getElementById(role.getAttribute('aria-controls')).hidden = !active;
+      role.setAttribute('aria-pressed', String(role === selected));
+    });
+    cards.forEach(card => {
+      card.classList.toggle('is-highlighted', card.id === targetId);
     });
   }
-  roles.forEach(role => role.addEventListener('click', () => showWork(role)));
-  showWork(roles[0]);
 
-  list.hidden = false;
-  fromLocation();
-  window.addEventListener('hashchange', fromLocation);
+  roles.forEach(role => {
+    role.addEventListener('click', () => {
+      highlightWork(role);
+      const target = document.getElementById(role.getAttribute('aria-controls'));
+      target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
 })();

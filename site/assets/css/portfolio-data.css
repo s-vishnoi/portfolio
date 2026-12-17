@@ -253,4 +253,27 @@
   padding-top: 1.25rem;
   justify-content: space-between;
 }
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.metric-card {
+  border: 1px solid var(--line);
+  background: #ffffff04;
+  padding: .9rem 1rem;
+}
+.metric-card .result-stat {
+  font-size: clamp(1.45rem, 3.5vw, 2.15rem);
+  color: var(--accent);
+  line-height: 1.2;
+}
+.metric-card .metric-label {
+  display: block;
+  margin-top: .35rem;
+  color: var(--quiet);
+  font-size: .85rem;
+  line-height: 1.45;
+}
 .portfolio-data .site-header nav:has(a[href="index.html#selected-work"]) { justify-content: space-between; }

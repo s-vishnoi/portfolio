@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A PyMC workshop on predicting revenue, testing channel estimates and allocating a simulated weekly advertising budget.">
+  <meta name="description" content="Bayesian Marketing Mix Modeling in PyMC: adstock, diminishing returns, 26-week holdout validation, and budget optimization caveats.">
   <link rel="canonical" href="https://vishnoi.site/marketing-mix.html">
   <meta property="og:title" content="Bayesian marketing mix modeling | Samvardhan Vishnoi">
-  <meta property="og:description" content="A PyMC workshop on predicting revenue, testing channel estimates and allocating a simulated weekly advertising budget.">
+  <meta property="og:description" content="Bayesian Marketing Mix Modeling in PyMC: adstock, diminishing returns, 26-week holdout validation, and budget optimization caveats.">
   <meta property="og:url" content="https://vishnoi.site/marketing-mix.html">
   <meta name="color-scheme" content="dark">
-  <meta property="og:image" content="https://vishnoi.site/assets/images/megrid.png">
-  <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
+  <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
+  <meta property="og:image:alt" content="Samvardhan Vishnoi — Applied Data Scientist, Ph.D. Physics">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
+  <meta name="twitter:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
   <meta name="view-transition" content="same-origin">
   <title>Bayesian marketing mix modeling | Samvardhan Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
   <link rel="stylesheet" href="assets/css/portfolio-data.css">
-  <script src="art/assets/js/art-type.js" data-decode="load" defer></script>
+  <script src="art/assets/js/art-type.js" data-decode="none" defer></script>
 </head>
 <body class="portfolio-data" data-accent="consulting">
   <header class="site-header">
@@ -31,31 +31,49 @@
   <main class="research-detail">
     <header class="data-heading">
       <h1>Bayesian marketing mix modeling</h1>
-      <p class="data-meta">Independent workshop · Python &amp; PyMC · Simulated data</p>
+      <p class="data-meta">Decision Science Case Study · Python &amp; PyMC · Adstock, saturation &amp; budget allocation</p>
     </header>
-    <p class="case-gap">How should a team split a $6,000 weekly ad budget when ads keep working after the week they run?</p>
-    <p>I simulated three years of weekly spending on Google, Facebook and YouTube. Because I knew how much revenue each channel generated, I could test whether a model that predicts sales well also gives good budget advice.</p>
+    <p class="case-gap">How should a marketing team allocate a $6,000 weekly ad budget when channel effects carry over into future weeks and taper off at higher spend?</p>
+    <p>Using three years of weekly spend across Google, Facebook, and YouTube in a known data-generating simulation, I tested a recurring industry trap: whether a Bayesian Marketing Mix Model (MMM) with strong out-of-sample revenue accuracy also produces reliable channel-level budget recommendations.</p>
+
+    <div class="metric-grid" aria-label="Validation and decision metrics">
+      <div class="metric-card">
+        <div class="result-stat">−$540/wk</div>
+        <span class="metric-label">Holdout revenue MAE drop (from $1,300 baseline to $760) across 26 test weeks.</span>
+      </div>
+      <div class="metric-card">
+        <div class="result-stat">88%</div>
+        <span class="metric-label">Empirical coverage of 90% posterior prediction intervals on held-out weeks.</span>
+      </div>
+      <div class="metric-card">
+        <div class="result-stat">$160/wk</div>
+        <span class="metric-label">Median projected lift from reallocation (90% CI: ~$0 to $330/wk).</span>
+      </div>
+    </div>
+
     <section>
-      <h2>Predicting weekly revenue</h2>
-      <p>I built a Bayesian model that lets each channel’s effect carry over into later weeks and taper off as spending increases. I trained it on 130 weeks and held the final 26 weeks back for testing.</p>
+      <h2>Model specification &amp; holdout validation</h2>
+      <p>I built a PyMC model incorporating trend, seasonality, channel-level carryover (adstock), and diminishing returns (saturation). I trained on 130 weeks and evaluated strictly out-of-sample on the final 26 weeks.</p>
       <figure class="case-result forecast">
-        <figcaption>Mean absolute error in weekly revenue · lower is better</figcaption>
-        <div>Trend and seasonality <strong>$1,300</strong></div>
+        <figcaption>Mean absolute error in weekly revenue (26-week holdout) · lower is better</figcaption>
+        <div>Trend and seasonality baseline <strong>$1,300</strong></div>
         <meter min="0" max="1300" value="1300" aria-label="Baseline error in dollars"></meter>
-        <div>With advertising spend <strong>$760</strong></div>
+        <div>Bayesian MMM with ad spend <strong>$760</strong></div>
         <meter min="0" max="1300" value="760" aria-label="Marketing model error in dollars"></meter>
       </figure>
-      <p>Including ad spend reduced average weekly error by $540. The model’s 90% prediction intervals contained actual simulated revenue in 88% of test weeks.</p>
+      <p>Including advertising spend cut average weekly forecast error by $540 (41.5%), and 90% posterior prediction intervals captured actual revenue in 88% of held-out weeks.</p>
     </section>
+
     <section>
-      <h2>Would I change the budget?</h2>
-      <p>Compared with splitting the money equally, the model’s proposed allocation had a median projected gain of $160 per week. The middle 90% of estimates ranged from roughly zero to $330 per week once the new spending pattern settled in.</p>
-      <p>But the model overestimated YouTube’s contribution by an average of $4,600 per week. Errors across channels can cancel out in the total. I’d test the proposed change with an experiment before moving real money.</p>
+      <h2>Decision audit: why prediction isn’t attribution</h2>
+      <p>Translating posterior parameters into an optimized $6,000/week budget yielded a median projected gain of $160/week over an equal split (90% CI: ~$0 to $330/week once spend stabilizes).</p>
+      <p>However, checking recovered parameters against ground truth exposed a critical failure mode: the model overestimated YouTube’s contribution by an average of $4,600/week while under-crediting other channels. Errors across correlated channels can cancel in aggregate revenue predictions while distorting marginal ROI. In production, I would validate any proposed reallocation with a geo-lift or holdout experiment before shifting real spend.</p>
     </section>
+
     <section>
-      <h2>Reproduce the simulation</h2>
-      <p>I randomized advertising spend in the simulation. In practice, a team might spend more when it already expects stronger demand. That can make an ad look more effective than it is.</p>
-      <nav aria-label="Workshop resources">
+      <h2>Endogeneity &amp; reproducibility</h2>
+      <p>Spend was randomized in this simulation. In real marketing datasets, teams increase spend when expecting higher demand—creating confounding that inflates estimated ad ROI unless controlled via priors, causal instruments, or incrementality tests.</p>
+      <nav aria-label="Case study resources">
         <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Notebook and results</a>
         <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling">Source code</a>
       </nav>

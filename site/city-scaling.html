@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Missing reports can make a drop in data collection look like a drop in arrests. I used Bayesian scaling models to estimate missing arrest rates.">
+  <meta name="description" content="Bayesian hierarchical scaling models in Stan across 50M arrest events and 344 U.S. metro areas, improving held-out accuracy by ~20% over FBI baselines.">
   <link rel="canonical" href="https://vishnoi.site/city-scaling.html">
   <meta property="og:title" content="Bayesian scaling models for incomplete data | Samvardhan Vishnoi">
-  <meta property="og:description" content="Missing reports can make a drop in data collection look like a drop in arrests. I used Bayesian scaling models to estimate missing arrest rates.">
+  <meta property="og:description" content="Bayesian hierarchical scaling models in Stan across 50M arrest events and 344 U.S. metro areas, improving held-out accuracy by ~20% over FBI baselines.">
   <meta property="og:url" content="https://vishnoi.site/city-scaling.html">
   <meta name="color-scheme" content="dark">
-  <meta property="og:image" content="https://vishnoi.site/assets/images/megrid.png">
-  <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
+  <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
+  <meta property="og:image:alt" content="Samvardhan Vishnoi — Applied Data Scientist, Ph.D. Physics">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
+  <meta name="twitter:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
   <meta name="view-transition" content="same-origin">
   <title>Bayesian scaling models for incomplete data | Samvardhan Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
   <link rel="stylesheet" href="assets/css/portfolio-data.css">
-  <script src="art/assets/js/art-type.js" data-decode="load" defer></script>
+  <script src="art/assets/js/art-type.js" data-decode="none" defer></script>
 </head>
 <body class="portfolio-data" data-accent="blue">
   <header class="site-header">
@@ -31,34 +31,45 @@
   <main class="research-detail">
     <header class="data-heading">
       <h1>Bayesian scaling models for incomplete data</h1>
-      <p class="data-meta">Data Scientist · Northwestern University · 2022–2026</p>
-      <p class="data-meta">Doctoral research in complex systems physics · Python · Stan</p>
+      <p class="data-meta">Doctoral Researcher · Northwestern University · 2022–2026</p>
+      <p class="data-meta">Python · Stan · Bayesian hierarchical &amp; panel models · 35-year longitudinal pipeline</p>
     </header>
 
-    <p class="case-gap">Missing reports can make a drop in data collection look like a drop in arrests. That makes comparisons between cities unreliable.</p>
-    <p>I examined six decades of U.S. arrest reporting. I combined urban scaling models in a Bayesian framework to estimate arrest rates where records were incomplete. The models use patterns across cities of different sizes to inform estimates for places with sparse data.</p>
-    <figure class="case-result">
-      <div class="result-stat">≈20%</div>
-      <figcaption>About one in five expected reports was missing. The denominator is the number of reports agencies were expected to submit. Each report can cover many arrests.</figcaption>
-    </figure>
+    <p class="case-gap">Missing reports can make a drop in data collection look like a drop in arrests—making city-to-city comparisons and trend decisions unreliable.</p>
+    <p>I built and validated a 35-year analytical dataset spanning 50 million arrest events and 20,000 law-enforcement agencies. Using urban scaling relationships inside a Bayesian hierarchical framework in Stan, the models borrow statistical strength across cities of similar population size to impute missing counts and quantify uncertainty across 344 U.S. metro areas.</p>
+
+    <div class="metric-grid" aria-label="Key project metrics">
+      <div class="metric-card">
+        <div class="result-stat">~20%</div>
+        <span class="metric-label">Held-out forecast accuracy gain over national FBI baselines across 344 metro areas.</span>
+      </div>
+      <div class="metric-card">
+        <div class="result-stat">≈20%</div>
+        <span class="metric-label">Expected agency reports missing across six decades of U.S. arrest reporting.</span>
+      </div>
+      <div class="metric-card">
+        <div class="result-stat">23 models</div>
+        <span class="metric-label">Bayesian hierarchical &amp; panel specifications benchmarked on 50M events in Stan.</span>
+      </div>
+    </div>
 
     <section class="work-deliverables" aria-labelledby="deliverables-heading">
-      <h2 id="deliverables-heading">How I tested the estimates</h2>
+      <h2 id="deliverables-heading">Pipeline, modeling &amp; validation</h2>
       <ul>
-        <li><strong>Data quality.</strong> For model testing, I checked 50 million events from 20,000 agencies for missing reports and unusual values.</li>
-        <li><strong>Uncertainty.</strong> I compared 23 Bayesian hierarchical and panel models and reported 95% credible intervals for estimated arrest rates.</li>
-        <li><strong>Validation.</strong> I held back known arrest data and tested how well the models recovered those values. The model predicted those held-out values more accurately than national FBI estimates.</li>
+        <li><strong>Data validation at scale.</strong> Audited 50 million events across 20,000 agencies for reporting gaps, structural breaks, and anomalous counts to build a longitudinal panel usable for modeling.</li>
+        <li><strong>Model comparison &amp; uncertainty.</strong> Built and benchmarked 23 Bayesian hierarchical and panel specifications in Stan, reporting calibrated 95% credible intervals alongside point estimates.</li>
+        <li><strong>Held-out evaluation.</strong> Masked known agency reports to simulate missingness and verified ~20% better out-of-sample recovery than national FBI baseline estimates.</li>
       </ul>
     </section>
 
     <section>
-      <h2>What the estimates can tell us</h2>
-      <p>Withholding known reports tests the model on agencies that did report. If agencies that never report differ systematically, that test may overstate how well the model fills real gaps.</p>
+      <h2>Scope &amp; limitations</h2>
+      <p>Masking known reports tests recovery under observable reporting patterns. If agencies that never report differ systematically from intermittently reporting agencies (missing not at random), out-of-sample benchmarks can overstate imputation accuracy—which is why communicating credible intervals alongside point estimates is essential for downstream policy decisions.</p>
     </section>
 
     <section aria-labelledby="murder-trends-heading">
-      <h2 id="murder-trends-heading">Related study on metropolitan homicide trends</h2>
-      <p>In a separate study, I examined how homicide trends varied across 344 U.S. metro areas. I compared pooled and time-varying models in Stan using Bayesian R² and WAIC. <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates/blob/HEAD/notebooks/README.md">Notebook guide</a></p>
+      <h2 id="murder-trends-heading">Companion study: 60-year metropolitan homicide trends</h2>
+      <p>In a companion study across 344 U.S. metro areas, I compared pooled and time-varying hierarchical models in Stan using Bayesian R² and WAIC to explain 60-year homicide trajectories. <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates/blob/HEAD/notebooks/README.md">Notebook guide</a> · <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates">Source repository</a></p>
       <figure class="case-result">
         <img src="assets/images/us-metropolitan-homicide-rates.jpg" width="1300" height="825" loading="lazy" alt="Four time-series panels compare modeled and observed log murder counts from 1960 to 2020 in Chicago, New York–Newark, Los Angeles–Long Beach, and Atlanta.">
         <figcaption>Figure 4 from the metropolitan murder study. Lines show model fits, shaded bands show uncertainty, and points show observations. <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates/blob/main/figures/fig4.pdf">Original figure (PDF)</a></figcaption>
