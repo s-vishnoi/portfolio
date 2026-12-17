@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A PyMC workshop on predicting revenue, testing channel estimates and allocating a simulated weekly advertising budget.">
+  <link rel="canonical" href="https://vishnoi.site/marketing-mix.html">
+  <meta property="og:title" content="Bayesian marketing mix modeling | Samvardhan Vishnoi">
+  <meta property="og:description" content="A PyMC workshop on predicting revenue, testing channel estimates and allocating a simulated weekly advertising budget.">
+  <meta property="og:url" content="https://vishnoi.site/marketing-mix.html">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:image" content="https://vishnoi.site/assets/images/megrid.png">
+  <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
+  <meta name="view-transition" content="same-origin">
+  <title>Bayesian marketing mix modeling | Samvardhan Vishnoi</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="art/assets/css/art-links.css">
+  <link rel="stylesheet" href="assets/css/portfolio-home.css">
+  <link rel="stylesheet" href="assets/css/portfolio-data.css">
+  <script src="art/assets/js/art-type.js" data-decode="load" defer></script>
+</head>
+<body class="portfolio-data" data-accent="consulting">
+  <header class="site-header">
+    <nav aria-label="Portfolio">
+      <a class="home-back" href="index.html"><span aria-hidden="true">←</span> Home</a>
+      <a href="index.html#selected-work">Selected work</a>
+    </nav>
+  </header>
+  <main class="research-detail">
+    <header class="data-heading">
+      <h1>Bayesian marketing mix modeling</h1>
+      <p class="data-meta">Independent workshop · Python &amp; PyMC · Simulated data</p>
+    </header>
+    <p class="case-gap">How should a team split a $6,000 weekly ad budget when ads keep working after the week they run?</p>
+    <p>I simulated three years of weekly spending on Google, Facebook and YouTube. Because I knew how much revenue each channel generated, I could test whether a model that predicts sales well also gives good budget advice.</p>
+    <section>
+      <h2>Predicting weekly revenue</h2>
+      <p>I built a Bayesian model that lets each channel’s effect carry over into later weeks and taper off as spending increases. I trained it on 130 weeks and held the final 26 weeks back for testing.</p>
+      <figure class="case-result forecast">
+        <figcaption>Mean absolute error in weekly revenue · lower is better</figcaption>
+        <div>Trend and seasonality <strong>$1,300</strong></div>
+        <meter min="0" max="1300" value="1300" aria-label="Baseline error in dollars"></meter>
+        <div>With advertising spend <strong>$760</strong></div>
+        <meter min="0" max="1300" value="760" aria-label="Marketing model error in dollars"></meter>
+      </figure>
+      <p>Including ad spend reduced average weekly error by $540. The model’s 90% prediction intervals contained actual simulated revenue in 88% of test weeks.</p>
+    </section>
+    <section>
+      <h2>Would I change the budget?</h2>
+      <p>Compared with splitting the money equally, the model’s proposed allocation had a median projected gain of $160 per week. The middle 90% of estimates ranged from roughly zero to $330 per week once the new spending pattern settled in.</p>
+      <p>But the model overestimated YouTube’s contribution by an average of $4,600 per week. Errors across channels can cancel out in the total. I’d test the proposed change with an experiment before moving real money.</p>
+    </section>
+    <section>
+      <h2>Reproduce the simulation</h2>
+      <p>I randomized advertising spend in the simulation. In practice, a team might spend more when it already expects stronger demand. That can make an ad look more effective than it is.</p>
+      <nav aria-label="Workshop resources">
+        <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Notebook and results</a>
+        <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling">Source code</a>
+      </nav>
+    </section>
+    <nav class="case-nav" aria-label="More projects">
+      <a href="projects.html">All work</a>
+      <a href="index.html#contact-section">Get in touch</a>
+    </nav>
+  </main>
+</body>
+</html>

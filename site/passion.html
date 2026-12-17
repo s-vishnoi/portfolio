@@ -19,38 +19,47 @@
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
   <link rel="stylesheet" href="assets/css/portfolio-data.css">
-  <script src="art/assets/js/art-type.js" defer></script>
+  <script src="art/assets/js/art-type.js" data-decode="load" defer></script>
 </head>
 <body class="portfolio-data" data-accent="civic">
   <header class="site-header">
     <nav aria-label="Portfolio">
       <a class="home-back" href="index.html"><span aria-hidden="true">←</span> Home</a>
+      <a href="index.html#selected-work">Selected work</a>
     </nav>
   </header>
-  <main>
+  <main class="research-detail">
     <header class="data-heading">
       <h1>Chicago Bike Safety Map</h1>
       <p class="data-meta">Python · JavaScript · HTML · CSS · GitHub Actions · GitHub Pages</p>
     </header>
-    <div class="data-split">
-      <section class="data-prose" aria-label="Project summary">
-        <p>I wanted to see how Chicago neighborhoods compare on reported bike crashes, injuries and bike lanes. I built a map that brings those records together and updates every week. The counts show where crashes were reported. Estimating risk per ride would also require knowing how many people ride there.</p>
-        <section class="work-deliverables" aria-labelledby="bike-deliverables">
-          <h2 id="bike-deliverables">What I built</h2>
-          <ul>
-            <li><strong>Data pipeline</strong> · Chicago crash, community, and OpenStreetMap data in Python · Weekly rebuilds and deploys via GitHub Actions</li>
-            <li><strong>Interactive map</strong> · Single-file neighborhood cartogram · Reported crashes since 2018, injuries, and bike lanes by type</li>
-          </ul>
-        </section>
-      </section>
-      <aside class="data-aside" aria-label="Interactive map">
-        <nav class="bike-map-links" aria-label="Map links">
-          <a href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open map</a>
-          <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Code</a>
-          <a href="https://medium.com/@s-vishnoi/riding-upstream-the-windy-city-113a6a8415a9">Project write-up</a>
-        </nav>
-      </aside>
-    </div>
+    <p class="case-gap">Where do cyclists get injured in Chicago, and what bike infrastructure exists in those neighborhoods? To compare neighborhoods, I matched crash records and bike lanes to the same community boundaries.</p>
+    <p>I bike around Chicago, and my friends and I wanted a closer look at the streets we ride. I built an interactive map that shows reported crashes since 2018, injuries and bike lanes by type for each Chicago community area.</p>
+    <section>
+      <h2>Explore the map</h2>
+      <p>Compare two community areas with similar crash counts. How do injury counts and the types of bike lanes differ?</p>
+      <nav class="bike-map-links" aria-label="Map links">
+        <a href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open map</a>
+        <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Code</a>
+        <a href="https://medium.com/@s-vishnoi/riding-upstream-the-windy-city-113a6a8415a9">Project write-up</a>
+      </nav>
+    </section>
+    <section class="work-deliverables" aria-labelledby="bike-deliverables">
+      <h2 id="bike-deliverables">How the map works</h2>
+      <ul>
+        <li><strong>Matching locations.</strong> I used Python to combine Chicago crash records and community boundaries with bike infrastructure from OpenStreetMap.</li>
+        <li><strong>Comparing neighborhoods.</strong> The cartogram gives each community area a tile so smaller neighborhoods are easy to find and compare.</li>
+        <li><strong>Weekly updates.</strong> GitHub Actions rebuilds the map and publishes it to GitHub Pages each week.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How to read the counts</h2>
+      <p>A neighborhood with more crashes may also have more cyclists. Estimating risk per ride would require knowing how many trips people took in each area.</p>
+    </section>
+    <nav class="case-nav" aria-label="More projects">
+      <a href="projects.html">All work</a>
+      <a href="index.html#contact-section">Get in touch</a>
+    </nav>
   </main>
 </body>
 </html>

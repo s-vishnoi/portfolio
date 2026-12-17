@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
   <link rel="stylesheet" href="assets/css/portfolio-data.css">
-  <script src="art/assets/js/art-type.js" defer></script>
+  <script src="art/assets/js/art-type.js" data-decode="load" defer></script>
 </head>
 <body class="portfolio-data" data-accent="blue">
   <header class="site-header">
@@ -35,8 +35,9 @@
         <div class="projects-list">
             <!-- Project 1 -->
             <a href="city-scaling.html" class="about-work-card cities-project" data-portal-link>
-                <span class="about-work-title">The Scale-Free Dynamics of U.S. Cities</span>
-                <span class="about-work-meta">Bayesian hierarchical scaling · 344 U.S. metropolitan areas · Python · Stan</span>
+                <span class="about-work-title">Bayesian scaling models for incomplete data</span>
+                <span class="project-gap">Missing reports can make a drop in data collection look like a drop in arrests.</span>
+                <span class="about-work-meta">Bayesian hierarchical scaling · Six decades of arrest data · Python · Stan</span>
                 <span class="about-work-collab-label">Data Scientist · Doctoral Research</span>
                 <span class="about-work-collab">Northwestern University</span>
                 <span class="about-work-date">2022–2026</span>
@@ -44,16 +45,24 @@
 
             <!-- Project 2 -->
             <a href="scientific-equality.html" class="about-work-card equality-project" data-portal-link>
-                <span class="about-work-title">A Global Measure of Scientific Equality</span>
+                <span class="about-work-title">Modeling and forecasting scientific careers</span>
+                <span class="project-gap">Publication totals alone can’t show how many women enter research or how long they stay.</span>
                 <span class="about-work-meta">ARIMA forecasting · 47 million publications · 183 countries · Python · SQL</span>
                 <span class="about-work-collab-label">Visiting Data Scientist</span>
                 <span class="about-work-collab">Max Planck Institute for Demographic Research, Germany</span>
                 <span class="about-work-date">Jun 2023–Present</span>
             </a>
 
+            <a href="marketing-mix.html" class="about-work-card">
+                <span class="about-work-title">Bayesian marketing mix modeling</span>
+                <span class="project-gap">How should a team split a $6,000 weekly ad budget when ads keep working after the week they run?</span>
+                <span class="about-work-meta">Simulated revenue · Python · PyMC</span>
+            </a>
+
             <!-- Project 3 -->
             <a href="passion.html" class="about-work-card bike-project" data-portal-link>
                 <span class="about-work-title">Chicago Bike Safety Map</span>
+                <span class="project-gap">Where do cyclists get injured in Chicago, and what bike infrastructure exists in those neighborhoods?</span>
                 <span class="about-work-meta">Traffic crashes · Bike infrastructure · Interactive cartogram</span>
                 <span class="about-work-collab">Python · JavaScript · HTML · CSS · GitHub Actions · GitHub Pages</span>
             </a>
@@ -63,7 +72,6 @@
           <ul>
             <li><a href="consulting.html">Northwestern data science consulting</a></li>
             <li><a href="art/index.html">Vision &amp; Sound</a></li>
-            <li><a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Bayesian marketing mix modeling</a></li>
             <li><a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian regression workshop</a></li>
             <li><a href="writings.html">Writing</a></li>
             <li><a href="teaching.html">Teaching</a></li>

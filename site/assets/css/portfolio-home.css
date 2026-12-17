@@ -67,7 +67,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 }
 .identity { grid-area: identity; align-self: end; }
 .bio { grid-area: bio; align-self: start; }
-.bio > p:not(.intro-availability), .work h3 + p, .workshop-summary, .past-roles li > span {
+.bio > p:not(.intro-availability), .work .project-gap, .work .project-action, .workshop-summary, .past-roles li > span {
   font: 1.0625rem/1.6 system-ui, sans-serif;
   max-width: 65ch;
   color: #d7d5cf;
@@ -124,7 +124,21 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
   height: auto;
 }
 
-.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1rem, 3vw, 2.25rem); }
+.past-roles li > .institution { font: .9rem/1.55 "Geist Mono", monospace; color: var(--quiet); }
+.work article:nth-child(4) { --project-accent: var(--civic); }
+.features h3 { margin: 0; font-size: 1.2rem; font-weight: 500; line-height: 1.4; }
+.features article:first-child a { color: var(--writing); }
+.features article:last-child a { color: var(--art); }
+.features blockquote {
+  margin: 1.4rem 0;
+  padding-inline-start: 1rem;
+  border-left: 2px solid var(--writing);
+  font: italic clamp(1.2rem, 2vw, 1.55rem)/1.45 Georgia, serif;
+}
+.features .art-preview { display: flex; gap: .75rem; margin-top: 1rem; }
+.features .art-preview img { width: calc(50% - .375rem); height: auto; max-height: 19rem; object-fit: contain; background: #10110f; }
+.features { row-gap: 2rem; margin-bottom: 1.5rem; }
+.work, .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 3vw, 2.25rem); }
 .work article { min-width: 0; border-top: 1px solid var(--line); padding-block: 1rem 1.25rem; scroll-margin-top: 1rem; }
 .work article:nth-child(-n + 2) { --project-accent: var(--research); }
 .work article:nth-child(3) { --project-accent: var(--consulting); }
@@ -133,6 +147,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .work h3 a:is(:hover, :focus-visible) { color: var(--ink); }
 .work p { margin: 0; font-size: .875rem; }
 
+.work .project-gap { color: var(--ink); font-weight: 550; margin-bottom: .55rem; }
 .work .project-field { color: var(--quiet); font-size: .875rem; }
 .work .project-proof { margin-top: .85rem; color: var(--quiet); font-size: .875rem; }
 .work .project-proof a { color: var(--research); }
@@ -179,14 +194,22 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 footer { margin-top: 1rem; padding-bottom: 2rem; }
 #contact-section nav { margin-top: .65rem; }
 
-@media (max-width: 900px) {
-  .work { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 761px) {
+  .work article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    align-content: start;
+  }
+}
+@media (max-width: 760px) {
+  .work, .features { grid-template-columns: minmax(0, 1fr); }
   nav { gap: .3rem .85rem; }
 }
 
 @media (max-width: 720px) {
   .background-grid, .intro { grid-template-columns: minmax(0, 1fr); }
-  .intro { grid-template-areas: "identity" "portrait" "bio"; gap: 1.35rem; }
+  .intro { grid-template-areas: "identity" "bio" "portrait"; gap: 1.35rem; }
   .intro-portrait { max-width: 28rem; justify-self: center; }
   .intro .intro-role { font-size: .9rem; }
   .intro h1 { font-size: clamp(1.35rem, 7.6vw, 2.5rem); }

@@ -19,27 +19,29 @@
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
   <link rel="stylesheet" href="assets/css/portfolio-data.css">
-  <script src="art/assets/js/art-type.js" defer></script>
+  <script src="art/assets/js/art-type.js" data-decode="load" defer></script>
 </head>
 <body class="portfolio-data" data-accent="consulting">
   <header class="site-header">
     <nav aria-label="Portfolio">
       <a class="home-back" href="index.html"><span aria-hidden="true">←</span> Home</a>
+      <a href="index.html#selected-work">Selected work</a>
     </nav>
   </header>
-  <main>
+  <main class="research-detail">
     <header class="role-hero consulting-intro">
       <h1>Data Science Consulting</h1>
       <p class="data-meta">Northwestern Research Computing and Data Services · <span class="consulting-years">2023–2026</span></p>
       <p class="data-meta">Promoted to Core Consultant / Interdisciplinary Fellow in Aug 2025</p>
-      <p class="consulting-summary">I led 15 data science engagements from problem definition through delivery, cutting the average consultation cycle in half and helping researchers act on complex analyses.</p>
     </header>
+    <p class="case-gap">Researchers often knew what they wanted to learn but needed help deciding what their data could tell them. A typical consultation took about four weeks.</p>
+    <p>I led 15 projects and changed how we agreed on scope at the first meeting. Average turnaround fell to two weeks.</p>
 
         <section class="work-deliverables" aria-labelledby="consult-deliverables">
-            <h2 id="consult-deliverables">What I delivered</h2>
+            <h2 id="consult-deliverables">How I worked with researchers</h2>
             <ul>
-                <li><strong>Scoping.</strong> Translated ambiguous research questions into scoped analyses and standardized intake, cutting the average consultation cycle from roughly four weeks to two.</li>
-                <li><strong>Analysis.</strong> Guided study design, model selection, validation, and sensitivity checks, then translated findings into actionable stakeholder recommendations.</li>
+                <li><strong>Scope.</strong> We defined the research question, the available data and what the team needed to take away.</li>
+                <li><strong>Analysis.</strong> I helped teams choose a model, test assumptions and check whether their conclusions changed under different choices.</li>
                 <li><strong>Training.</strong> Designed and delivered Northwestern IT’s first Bayesian regression workshop to 30+ research faculty and published an accessible, reusable <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Stan workflow</a>.</li>
             </ul>
         </section>
@@ -49,13 +51,17 @@
                 <h2 class="section-label" id="consult-section-selected">Selected projects</h2>
             </div>
             <div class="consult-grid">
-                <article class="consult-card"><h3>Court Records API</h3><p>Automated court record retrieval so the team could rerun its analysis.</p></article>
-                <article class="consult-card"><h3>Chicago Ward Mental Health Map</h3><p>Mapped Chicago 911 data by ward so the team could compare where mental-health calls were reported.</p></article>
-                <article class="consult-card"><h3>Clinical Image Registration</h3><p>Helped build a workflow to align medical images for comparison.</p></article>
+                <article class="consult-card"><h3>Court Records API</h3><p>Each new analysis required another round of court record retrieval. I automated that step so the team could rerun the analysis.</p></article>
+                <article class="consult-card"><h3>Chicago Ward Mental Health Map</h3><p>The team needed to compare mental health calls across wards. I mapped Chicago 911 records by ward.</p></article>
+                <article class="consult-card"><h3>Clinical Image Registration</h3><p>The team needed to compare images taken in different positions. I helped build a workflow to align them.</p></article>
             </div>
             <p class="data-meta">Other projects included experimental log matching, PDF extraction, web scraping, article sentiment analysis, and a BMI percentile pipeline.</p>
         </section>
 
+    <nav class="case-nav" aria-label="More projects">
+      <a href="projects.html">All work</a>
+      <a href="index.html#contact-section">Get in touch</a>
+    </nav>
   </main>
 </body>
 </html>

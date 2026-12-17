@@ -29,7 +29,7 @@
         <p class="intro-role">Physicist &amp; applied data scientist</p>
       </div>
       <div class="bio">
-        <p>I’m finishing my PhD in complex systems physics at Northwestern University. I use statistical physics and large-scale data analysis to study how human systems change over time.</p>
+        <p>I’m finishing my PhD in complex systems physics at Northwestern University. I combine statistical physics, machine learning, and large-scale data analysis to study how human systems change over time.</p>
         <p>I build probabilistic models that people can understand, question, and use to make decisions under uncertainty.</p>
         <p class="intro-availability">Available for applied data science and decision science roles from January 2027.</p>
         <nav aria-label="Résumé and contact">
@@ -46,10 +46,26 @@
       <h2>Experience &amp; education</h2>
       <div class="background-grid">
         <ul>
-          <li><strong>Visiting Data Scientist · 2023–present</strong><span>Max Planck Institute for Demographic Research, Germany</span></li>
-          <li><strong>Machine Learning Intern · 2024</strong><span>University of Amsterdam. I fine-tuned Llama models on 500,000 tweets to classify political narratives.</span></li>
-          <li><strong>Data Science Consultant · 2023–2026</strong><span>Northwestern Research Computing and Data Services. Promoted to Core Consultant / Interdisciplinary Fellow in August 2025.</span></li>
-          <li><strong>Doctoral Researcher · 2022–2026</strong><span>Complex systems physics at Northwestern University</span></li>
+          <li>
+            <strong>Visiting Data Scientist · 2023–present</strong>
+            <span class="institution">Max Planck Institute for Demographic Research, Germany</span>
+            <span>I co-led an international study of scientific careers across 183 countries.</span>
+          </li>
+          <li>
+            <strong>Data Science Consultant · 2023–2026</strong>
+            <span class="institution">Northwestern Research Computing and Data Services</span>
+            <span>I led 15 projects and earned a promotion to Core Consultant / Interdisciplinary Fellow in August 2025.</span>
+          </li>
+          <li>
+            <strong>Machine Learning Intern · 2024</strong>
+            <span class="institution">University of Amsterdam, Netherlands</span>
+            <span>I helped design the labeling guide and fine-tuned Llama models on 500,000 tweets to classify political narratives.</span>
+          </li>
+          <li>
+            <strong>Doctoral Researcher · 2022–2026</strong>
+            <span class="institution">Northwestern University</span>
+            <span>I developed Bayesian scaling models to estimate missing observations in large datasets.</span>
+          </li>
         </ul>
         <dl class="intro-education" aria-label="Education">
           <div>
@@ -70,20 +86,30 @@
       <div class="work">
         <article id="current-work-section">
           <p class="project-field">Northwestern · Python &amp; Stan</p>
-          <h3><a href="city-scaling.html">How does homicide vary with city size?</a></h3>
-          <p>I studied homicide trends across 344 U.S. metro areas. In a separate test on missing arrest reports, my models improved accuracy by about 20% over national FBI estimates.</p>
-          <p class="project-proof">2 manuscripts · <em>Nature Cities</em> submission · <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates">Code</a></p>
+          <h3><a href="city-scaling.html">Bayesian scaling models for incomplete data</a></h3>
+          <p class="project-gap">Missing reports can make a drop in data collection look like a drop in arrests.</p>
+          <p class="project-action">Across six decades of U.S. arrest data, I found that about one in five expected reports was missing. I combined urban scaling models in a Bayesian framework to estimate arrest rates and quantify uncertainty.</p>
+          <p class="project-proof">Related study · <em>Nature Cities</em> submission · <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates">Homicide study code</a></p>
         </article>
         <article>
           <p class="project-field">Max Planck Institute · Python &amp; SQL</p>
-          <h3><a href="scientific-equality.html">Is science moving toward gender parity?</a></h3>
-          <p>Our team found that gains in women’s representation in science are slowing. I co-led the study, using 47 million publication records to track research careers across 183 countries and forecast trends through 2040.</p>
+          <h3><a href="scientific-equality.html">Modeling and forecasting scientific careers</a></h3>
+          <p class="project-gap">Publication totals alone can’t show how many women enter research or how long they stay.</p>
+          <p class="project-action">I co-led a study using 47 million publication records to track careers in 183 countries and forecast trends through 2040. We found that progress toward parity is slowing.</p>
           <p class="project-proof"><em>Nature Human Behaviour</em> submission · <a href="wp-2026-019.pdf">Working paper</a></p>
+        </article>
+        <article>
+          <p class="project-field">Simulation · Python &amp; PyMC</p>
+          <h3><a href="marketing-mix.html">Bayesian marketing mix modeling</a></h3>
+          <p class="project-gap">How should a team split a $6,000 weekly ad budget when ads keep working after the week they run?</p>
+          <p class="project-action">I modeled delayed effects and diminishing returns across three channels. My model predicted total revenue more accurately than the baseline but overstated YouTube’s contribution in the simulation.</p>
+          <p class="project-proof"><a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Workshop notebook</a> · <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling">Code</a></p>
         </article>
         <article>
           <p class="project-field">Independent project · Python &amp; JavaScript</p>
           <h3><a href="passion.html">Chicago Bike Safety Map</a></h3>
-          <p>I built a map that lets Chicagoans compare bike crashes, injuries and bike lanes across neighborhoods. A weekly GitHub Actions workflow keeps the map up to date.</p>
+          <p class="project-gap">Where do cyclists get injured in Chicago, and what bike infrastructure exists in those neighborhoods?</p>
+          <p class="project-action">I combined crash records, neighborhood boundaries and bike lane data in an interactive map that updates weekly.</p>
           <p class="project-proof"><a href="https://s-vishnoi.github.io/chicago-bikeability-map/">Open map</a> · <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Code</a></p>
         </article>
       </div>
@@ -94,26 +120,36 @@
       <ul>
         <li>
           <a href="consulting.html">Research consulting at Northwestern</a>
-          <p class="workshop-summary">I led 15 projects, from mapping mental health calls in Chicago to automating court record retrieval. I changed how we defined each project at intake, cutting the average consultation from four weeks to two.</p>
+          <p class="workshop-summary">Research teams often came in with a question but no clear plan for testing it. Across 15 projects, I standardized how we defined the scope and cut the average consultation from four weeks to two.</p>
         </li>
         <li>
           <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian regression workshop</a>
-          <p class="workshop-summary">I designed and taught Northwestern IT’s first Bayesian regression workshop for more than 30 research faculty. The <a href="https://github.com/nuitrcs/bayesian_inference_stan">Stan examples</a> are available for anyone to reuse.</p>
-        </li>
-        <li>
-          <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Bayesian Marketing Mix Modeling</a>
-          <p class="workshop-summary">How would you split a marketing budget across channels? I built a PyMC model to estimate how long ads keep working and when extra spending yields smaller returns. I tested it on 26 weeks of held-out data.</p>
-          <span><a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling" aria-label="GitHub repository for Bayesian Marketing Mix Modeling">GitHub repository</a></span>
+          <p class="workshop-summary">Northwestern IT had no hands-on workshop on Bayesian regression. I designed and taught its first one for more than 30 research faculty. The <a href="https://github.com/nuitrcs/bayesian_inference_stan">Stan examples</a> are available for anyone to reuse.</p>
         </li>
       </ul>
     </section>
 
     <section class="publications">
       <h2>Beyond research</h2>
-      <p class="workshop-summary">I write about questions that catch my attention, from what makes a simple equation chaotic to how Chicago compares with other cities for biking.</p>
+      <div class="features">
+        <article>
+          <h3><a href="articles/chaos-power-law-article.html">How much nonlinearity does it take to create chaos?</a></h3>
+          <p class="workshop-summary">I changed one exponent in the logistic map and watched a simple rule turn unpredictable.</p>
+          <blockquote>“Growth is restrained later and more abruptly. My question was whether that change would move the value of r at which chaos begins.”</blockquote>
+          <a href="articles/chaos-power-law-article.html">Read the essay · 8 min</a>
+        </article>
+        <article>
+          <h3><a href="art/cellular-automata.html">Living light</a></h3>
+          <p class="workshop-summary">I’m exploring how a touch can set off patterns of light using cellular automata.</p>
+          <a class="art-preview" href="art/cellular-automata.html" aria-label="Explore the living light installation">
+            <img loading="lazy" src="art/media/posters/cellular-automata-progress-01.jpg" width="1080" height="1920" alt="First view of the living light experiment">
+            <img loading="lazy" src="art/media/posters/cellular-automata-progress-02.jpg" width="1080" height="1920" alt="Second view of the experiment">
+          </a>
+        </article>
+      </div>
       <nav class="more-work-links" aria-label="Beyond research">
-        <a href="writings.html">Writing</a>
-        <a class="art-link" href="art/index.html"><span aria-hidden="true">✦</span> Art <span aria-hidden="true">✧</span></a>
+        <a href="writings.html">All writing</a>
+        <a class="art-link" href="art/index.html"><span aria-hidden="true">✦</span> All art <span aria-hidden="true">✧</span></a>
       </nav>
     </section>
 

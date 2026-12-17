@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Publication data pipelines and forecasts of scientific careers across 183 countries.">
   <link rel="canonical" href="https://vishnoi.site/scientific-equality.html">
-  <meta property="og:title" content="Scientific Equality | Samvardhan Vishnoi">
+  <meta property="og:title" content="Modeling and forecasting scientific careers | Samvardhan Vishnoi">
   <meta property="og:description" content="Publication data pipelines and forecasts of scientific careers across 183 countries.">
   <meta property="og:url" content="https://vishnoi.site/scientific-equality.html">
   <meta name="color-scheme" content="dark">
@@ -14,39 +14,46 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
   <meta name="view-transition" content="same-origin">
-  <title>A Global Measure of Scientific Equality | Samvardhan Vishnoi</title>
+  <title>Modeling and forecasting scientific careers | Samvardhan Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
   <link rel="stylesheet" href="assets/css/portfolio-data.css">
-  <script src="art/assets/js/art-type.js" defer></script>
+  <script src="art/assets/js/art-type.js" data-decode="load" defer></script>
 </head>
 <body class="portfolio-data" data-accent="blue">
   <header class="site-header">
     <nav aria-label="Portfolio">
       <a class="home-back" href="index.html"><span aria-hidden="true">←</span> Home</a>
+      <a href="index.html#selected-work">Selected work</a>
     </nav>
   </header>
   <main class="research-detail">
     <header class="data-heading">
-      <h1>A Global Measure of Scientific Equality</h1>
+      <h1>Modeling and forecasting scientific careers</h1>
       <p class="data-meta">Visiting Data Scientist · Max Planck Institute for Demographic Research · Jun 2023–Present</p>
       <p class="data-meta">Python · SQL</p>
     </header>
 
-    <p>Women’s representation in science has improved, but progress is slowing. I co-led a study that followed researchers across 183 countries using 47 million publication records. We examined who stays in research and who moves between countries, then projected trends in representation through 2040.</p>
+    <p class="case-gap">Publication totals alone can’t show how many women enter research or how long they stay. A rise in output could come from more researchers or from the same researchers publishing more often.</p>
+    <p>I co-led a study that linked 47 million publication records into individual career histories across 183 countries. Progress toward parity stalled in more than half of the countries we studied. We projected how those trends might evolve through 2040.</p>
     <figure class="case-result">
-      <img src="assets/images/scientific-equality-gender-parity.jpg" width="1600" height="800" loading="lazy" alt="The gender parity index rose from 2001 to 2015 in the highlighted countries, with several trends flattening in the later years.">
-      <figcaption>Preliminary results from our research poster, 2001–2015. The index measures women researchers per man. The manuscript analyzes 47 million publication records through 2023 and projects trends to 2040.</figcaption>
+      <a href="assets/images/scholar-growth.png" aria-label="Open the full-size growth rate figure"><img src="assets/images/scholar-growth.png" width="1470" height="825" alt="Growth rate differences for women and men in eight countries. The projected difference falls below zero in South Africa and Australia by 2040."></a>
+      <figcaption>Above zero, the number of women publishing grows faster than the number of men. Black lines show observations from 2001 to 2018. Blue lines show median projections through 2040. <a href="wp-2026-019.pdf#page=8">Figure 2 in the working paper</a></figcaption>
     </figure>
 
     <section class="work-deliverables" aria-labelledby="deliverables-heading">
-      <h2 id="deliverables-heading">What I built</h2>
+      <h2 id="deliverables-heading">From publications to careers</h2>
       <ul>
-        <li><strong>Data pipeline.</strong> Built Python and SQL workflows that converted publication histories into longitudinal career records across 183 countries.</li>
-        <li><strong>Career and mobility indicators.</strong> Designed representation, retention, and migration metrics and used survival analysis to identify where progress was stalling.</li>
-        <li><strong>Forecasts and validation.</strong> Built and validated multi-horizon ARIMA forecasts with shared standards for uncertainty intervals, projecting trends through 2040.</li>
+        <li><strong>Career histories.</strong> I built Python and SQL workflows to follow researchers across publications, institutions and countries.</li>
+        <li><strong>Retention.</strong> I measured representation and migration and used survival analysis to study how long researchers remained active.</li>
+        <li><strong>Forecasting.</strong> I tested ARIMA forecasts over several time horizons and calculated uncertainty intervals for projections through 2040.</li>
       </ul>
+    </section>
+
+    <section>
+      <h2>Where observation ends</h2>
+      <p>We used Scopus records from 1996 to 2023 to reconstruct careers. The growth rates in this figure are estimates through 2018 and projections from 2019 onward. A gap in publishing can also reflect a career break or a journal outside Scopus coverage.</p>
     </section>
 
     <section class="research-publications" aria-labelledby="publications-heading">
@@ -58,6 +65,10 @@
         </li>
       </ul>
     </section>
+    <nav class="case-nav" aria-label="More projects">
+      <a href="projects.html">All work</a>
+      <a href="index.html#contact-section">Get in touch</a>
+    </nav>
   </main>
 </body>
 </html>
