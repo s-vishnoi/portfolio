@@ -85,8 +85,9 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .background-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1rem 3rem; align-items: start; }
 .background-grid dl { gap: 1.25rem; font-size: 1rem; }
 #consulting-section ul, .publications > p { max-width: 78ch; }
-.publications .more-work-links { margin-top: .75rem; }
-.publications .art-link { color: var(--art); }
+[data-page="about"] .more-work h2 { margin: 0; }
+.more-work h2 a { color: var(--writing); }
+.more-work-links { font-size: clamp(1.3rem, 2.5vw, 1.65rem); }
 .intro .intro-availability {
   position: relative;
   margin-top: .75rem;
@@ -126,19 +127,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 
 .past-roles li > .institution { font: .9rem/1.55 "Geist Mono", monospace; color: var(--quiet); }
 .work article:nth-child(4) { --project-accent: var(--civic); }
-.features h3 { margin: 0; font-size: 1.2rem; font-weight: 500; line-height: 1.4; }
-.features article:first-child a { color: var(--writing); }
-.features article:last-child a { color: var(--art); }
-.features blockquote {
-  margin: 1.4rem 0;
-  padding-inline-start: 1rem;
-  border-left: 2px solid var(--writing);
-  font: italic clamp(1.2rem, 2vw, 1.55rem)/1.45 Georgia, serif;
-}
-.features .art-preview { display: flex; gap: .75rem; margin-top: 1rem; }
-.features .art-preview img { width: calc(50% - .375rem); height: auto; max-height: 19rem; object-fit: contain; background: #10110f; }
-.features { row-gap: 2rem; margin-bottom: 1.5rem; }
-.work, .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 3vw, 2.25rem); }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 3vw, 2.25rem); }
 .work article { min-width: 0; border-top: 1px solid var(--line); padding-block: 1rem 1.25rem; scroll-margin-top: 1rem; }
 .work article:nth-child(-n + 2) { --project-accent: var(--research); }
 .work article:nth-child(3) { --project-accent: var(--consulting); }
@@ -203,7 +192,7 @@ footer { margin-top: 1rem; padding-bottom: 2rem; }
   }
 }
 @media (max-width: 760px) {
-  .work, .features { grid-template-columns: minmax(0, 1fr); }
+  .work { grid-template-columns: minmax(0, 1fr); }
   nav { gap: .3rem .85rem; }
 }
 
