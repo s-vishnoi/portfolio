@@ -67,14 +67,14 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 }
 .identity { grid-area: identity; align-self: end; }
 .bio { grid-area: bio; align-self: start; }
-.bio > p:not(.intro-availability), .work .project-gap, .work .project-action, .workshop-summary, .past-roles li > span {
+.bio > p:not(.intro-availability), .work .project-action, .workshop-summary, .past-roles li > span {
   font: 1.0625rem/1.6 system-ui, sans-serif;
   max-width: 65ch;
   color: #d7d5cf;
 }
 .bio > p:not(.intro-availability) { font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); }
-[data-page="about"] main > :is(section, footer) { padding-block: clamp(1.6rem, 4vw, 2.8rem); }
-[data-page="about"] h2 { font-size: clamp(1.3rem, 2.5vw, 1.65rem); margin-bottom: 1rem; line-height: 1.3; }
+[data-page="about"] main > :is(section, footer) { padding-block: clamp(1.25rem, 3vw, 2rem); }
+[data-page="about"] h2 { font-size: 1.15rem; margin-bottom: 1rem; line-height: 1.3; }
 [data-page="about"] .publications ul { gap: 1.25rem; margin-top: 0; }
 .past-roles li > span { margin-top: .2rem; }
 .intro h1 { margin: 0 0 .55rem; font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.15; }
@@ -87,7 +87,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 #consulting-section ul, .publications > p { max-width: 78ch; }
 [data-page="about"] .more-work h2 { margin: 0; }
 .more-work h2 a { color: var(--writing); }
-.more-work-links { font-size: clamp(1.3rem, 2.5vw, 1.65rem); }
+.more-work-links { font-size: 1.15rem; }
 .intro .intro-availability {
   position: relative;
   margin-top: .75rem;
@@ -127,23 +127,19 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 
 .past-roles li > .institution { font: .9rem/1.55 "Geist Mono", monospace; color: var(--quiet); }
 .work article:nth-child(4) { --project-accent: var(--civic); }
-.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 3vw, 2.25rem); }
-.work article { min-width: 0; border-top: 1px solid var(--line); padding-block: 1rem 1.25rem; scroll-margin-top: 1rem; }
+.work article { padding-block: 1.25rem; scroll-margin-top: 1rem; }
+.work article + article { border-top: 1px solid var(--line); }
+.work article:first-child { padding-top: 0; }
+.work article:last-child { padding-bottom: 0; }
 .work article:nth-child(-n + 2) { --project-accent: var(--research); }
 .work article:nth-child(3) { --project-accent: var(--consulting); }
-.work h3 { margin: .55rem 0 .75rem; text-wrap: balance; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 500; line-height: 1.35; }
+.work h3 { margin: .2rem 0; text-wrap: balance; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 500; line-height: 1.35; }
 .work h3 a { color: var(--project-accent, var(--ink)); }
 .work h3 a:is(:hover, :focus-visible) { color: var(--ink); }
 .work p { margin: 0; font-size: .875rem; }
 
-.work .project-gap { color: var(--ink); font-weight: 550; margin-bottom: .55rem; }
-.work .project-field { color: var(--quiet); font-size: .875rem; }
-.work .project-proof { margin-top: .85rem; color: var(--quiet); font-size: .875rem; }
-.work .project-proof a { color: var(--research); }
-.work .project-proof a:is(:hover, :focus-visible) { color: var(--ink); }
-.work .project-tools { margin-top: .55rem; color: var(--quiet); font-size: .875rem; }
-.work .project-tools a { color: var(--research); }
-.work .project-tools a:is(:hover, :focus-visible) { color: var(--ink); }
+.work .project-field { margin-bottom: .45rem; color: var(--quiet); font-size: .875rem; }
+.work .project-action { max-width: 75ch; font-size: 1rem; }
 
 .project-list .work { margin-top: 1rem; }
 .project-list, .publications, .more, footer { border-top: 1px solid var(--line); padding-block: 1rem; }
@@ -183,16 +179,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 footer { margin-top: 1rem; padding-bottom: 2rem; }
 #contact-section nav { margin-top: .65rem; }
 
-@media (min-width: 761px) {
-  .work article {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 5;
-    align-content: start;
-  }
-}
 @media (max-width: 760px) {
-  .work { grid-template-columns: minmax(0, 1fr); }
   nav { gap: .3rem .85rem; }
 }
 
