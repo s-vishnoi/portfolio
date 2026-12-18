@@ -15,10 +15,7 @@ portrait?.addEventListener('pointermove', (event) => {
 portrait?.addEventListener('pointerleave', () => portrait.classList.remove('is-revealing'));
 
 for (const link of document.querySelectorAll('a[href]:is(:not(:has(img)), :has(> img + span)):not([aria-current="page"])')) {
-  if (
-    link.matches('.cta-pill, .work-card, .about-work-card, .portfolio-tabs a, .site-header a, .case-nav a') ||
-    link.querySelector('.link-tail')
-  ) continue;
+  if (link.querySelector('.link-tail')) continue;
   const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
   let lastText;
   while (walker.nextNode()) {
@@ -36,11 +33,7 @@ for (const link of document.querySelectorAll('a[href]:is(:not(:has(img)), :has(>
   lastText.after(tail);
 }
 
-const skipScramble =
-  document.currentScript?.dataset.decode === 'none' ||
-  document.body.matches('.portfolio-article, .portfolio-data, [data-page="about"]');
-
-if (!reducedMotion.matches && !skipScramble) {
+if (!reducedMotion.matches && !document.body.classList.contains('portfolio-article')) {
   const pending = new WeakMap();
   const renderBits = (visual, progress = 0) => {
     const original = Array.from(visual.textContent);
@@ -73,8 +66,7 @@ if (!reducedMotion.matches && !skipScramble) {
     pending.set(visual, requestAnimationFrame(decode));
   };
 
-  const loadOnly = document.currentScript?.dataset.decode === 'load';
-  const observer = !loadOnly && 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       cancelAnimationFrame(pending.get(target));
       pending.delete(target);
