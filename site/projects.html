@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research, consulting, civic data, teaching, and technical art.">
+  <meta name="description" content="Applied data science case studies, ML/NLP, research consulting, civic data products, and technical writing by Samvardhan Vishnoi.">
   <link rel="canonical" href="https://vishnoi.site/projects.html">
   <meta property="og:title" content="All Work | Samvardhan Vishnoi">
-  <meta property="og:description" content="Research, consulting, civic data, teaching, and technical art.">
+  <meta property="og:description" content="Applied data science case studies, ML/NLP, research consulting, civic data products, and technical writing by Samvardhan Vishnoi.">
   <meta property="og:url" content="https://vishnoi.site/projects.html">
   <meta name="color-scheme" content="dark">
-  <meta property="og:image" content="https://vishnoi.site/assets/images/megrid.png">
-  <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
+  <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
+  <meta property="og:image:alt" content="Samvardhan Vishnoi — Applied Data Scientist, Ph.D. Physics">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
+  <meta name="twitter:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
   <meta name="view-transition" content="same-origin">
   <title>All Work | Samvardhan Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
   <link rel="stylesheet" href="assets/css/portfolio-data.css">
-  <script src="art/assets/js/art-type.js" defer></script>
+  <script src="art/assets/js/art-type.js" data-decode="none" defer></script>
 </head>
 <body class="portfolio-data" data-accent="blue">
   <header class="site-header">
@@ -29,46 +29,68 @@
   </header>
   <main>
     <header class="projects-header">
-            <h1 class="projects-heading">All work</h1>
-        </header>
+      <h1 class="projects-heading">All work</h1>
+    </header>
 
-        <div class="projects-list">
-            <!-- Project 1 -->
-            <a href="city-scaling.html" class="about-work-card cities-project" data-portal-link>
-                <span class="about-work-title">The Scale-Free Dynamics of U.S. Cities</span>
-                <span class="about-work-meta">Bayesian hierarchical scaling · 344 U.S. metropolitan areas · Python · Stan</span>
-                <span class="about-work-collab-label">Data Scientist · Doctoral Research</span>
-                <span class="about-work-collab">Northwestern University</span>
-                <span class="about-work-date">2022–2026</span>
-            </a>
+    <div class="projects-list">
+      <a href="city-scaling.html" class="about-work-card cities-project" data-portal-link>
+        <span class="about-work-title">Bayesian scaling models for incomplete data</span>
+        <span class="project-gap">23 Stan models across 50M events &amp; 344 metro areas—improving held-out accuracy by ~20% over FBI baselines.</span>
+        <span class="about-work-meta">Bayesian hierarchical modeling · Python · Stan</span>
+        <span class="about-work-collab-label">Doctoral Researcher</span>
+        <span class="about-work-collab">Northwestern University</span>
+        <span class="about-work-date">2022–2026</span>
+      </a>
 
-            <!-- Project 2 -->
-            <a href="scientific-equality.html" class="about-work-card equality-project" data-portal-link>
-                <span class="about-work-title">A Global Measure of Scientific Equality</span>
-                <span class="about-work-meta">ARIMA forecasting · 47 million publications · 183 countries · Python · SQL</span>
-                <span class="about-work-collab-label">Visiting Data Scientist</span>
-                <span class="about-work-collab">Max Planck Institute for Demographic Research, Germany</span>
-                <span class="about-work-date">Jun 2023–Present</span>
-            </a>
+      <a href="scientific-equality.html" class="about-work-card equality-project" data-portal-link>
+        <span class="about-work-title">Modeling and forecasting scientific careers</span>
+        <span class="project-gap">Python/SQL pipelines over 47M publications across 183 countries with survival analysis &amp; ARIMA projections through 2040.</span>
+        <span class="about-work-meta">Longitudinal pipelines · Survival analysis · ARIMA · Python · SQL</span>
+        <span class="about-work-collab-label">Visiting Data Scientist</span>
+        <span class="about-work-collab">Max Planck Institute for Demographic Research</span>
+        <span class="about-work-date">2023–present</span>
+      </a>
 
-            <!-- Project 3 -->
-            <a href="passion.html" class="about-work-card bike-project" data-portal-link>
-                <span class="about-work-title">Chicago Bike Safety Map</span>
-                <span class="about-work-meta">Traffic crashes · Bike infrastructure · Interactive cartogram</span>
-                <span class="about-work-collab">Python · JavaScript · HTML · CSS · GitHub Actions · GitHub Pages</span>
-            </a>
-        </div>
-        <section class="publications" aria-labelledby="more-projects">
-          <h2 id="more-projects">More work</h2>
-          <ul>
-            <li><a href="consulting.html">Northwestern data science consulting</a></li>
-            <li><a href="art/index.html">Vision &amp; Sound</a></li>
-            <li><a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Bayesian marketing mix modeling</a></li>
-            <li><a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian regression workshop</a></li>
-            <li><a href="writings.html">Writing</a></li>
-            <li><a href="teaching.html">Teaching</a></li>
-          </ul>
-        </section>
+      <a href="marketing-mix.html" class="about-work-card">
+        <span class="about-work-title">Bayesian marketing mix modeling</span>
+        <span class="project-gap">PyMC model with adstock &amp; saturation cutting 26-week holdout MAE by $540/wk—plus an attribution audit before reallocating spend.</span>
+        <span class="about-work-meta">Decision science · Holdout validation · Python · PyMC</span>
+      </a>
+
+      <a href="passion.html" class="about-work-card bike-project" data-portal-link>
+        <span class="about-work-title">Chicago Bike Safety Map</span>
+        <span class="project-gap">Automated weekly civic data product joining Chicago crash records and OpenStreetMap bike infrastructure.</span>
+        <span class="about-work-meta">Geospatial pipeline · Interactive cartogram</span>
+        <span class="about-work-collab">Python · JavaScript · GitHub Actions · GitHub Pages</span>
+      </a>
+
+      <a href="consulting.html" class="about-work-card">
+        <span class="about-work-title">Northwestern data science consulting</span>
+        <span class="project-gap">15 end-to-end projects (APIs, geospatial 911 mapping, clinical imaging); cut average cycle from 4 weeks to 2.</span>
+        <span class="about-work-meta">Promoted to Core Consultant / Fellow (Aug 2025) · Stakeholder scoping</span>
+        <span class="about-work-collab">Northwestern Research Computing and Data Services</span>
+        <span class="about-work-date">2023–2026</span>
+      </a>
+
+      <article class="about-work-card" id="amsterdam-ml">
+        <span class="about-work-title">Political narrative classification with LLMs</span>
+        <span class="project-gap">Co-designed the annotation framework for training labels and fine-tuned and evaluated Llama models on 500,000 tweets to track political violence narratives.</span>
+        <span class="about-work-meta">LLM fine-tuning · Annotation design · NLP evaluation</span>
+        <span class="about-work-collab-label">Machine Learning Intern</span>
+        <span class="about-work-collab">University of Amsterdam</span>
+        <span class="about-work-date">2024</span>
+      </article>
+    </div>
+
+    <section class="publications" aria-labelledby="more-projects">
+      <h2 id="more-projects">More work</h2>
+      <ul>
+        <li><a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian regression workshop (Stan, 30+ faculty)</a></li>
+        <li><a href="writings.html">Technical writing</a></li>
+        <li><a href="resume.html">HTML Résumé</a> · <a href="Samvardhan-Vishnoi-Resume.pdf">PDF</a></li>
+        <li><a href="art/index.html">Vision &amp; Sound (Technical art)</a></li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>

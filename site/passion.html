@@ -3,54 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A civic data project combining Chicago crash data and cycling infrastructure.">
+  <meta name="description" content="Automated civic data pipeline and interactive neighborhood cartogram combining Chicago crash records and cycling infrastructure.">
   <link rel="canonical" href="https://vishnoi.site/passion.html">
   <meta property="og:title" content="Chicago Bike Safety Map | Samvardhan Vishnoi">
-  <meta property="og:description" content="A civic data project combining Chicago crash data and cycling infrastructure.">
+  <meta property="og:description" content="Automated civic data pipeline and interactive neighborhood cartogram combining Chicago crash records and cycling infrastructure.">
   <meta property="og:url" content="https://vishnoi.site/passion.html">
   <meta name="color-scheme" content="dark">
-  <meta property="og:image" content="https://vishnoi.site/assets/images/megrid.png">
-  <meta property="og:image:alt" content="A tiled portrait of Samvardhan Vishnoi">
+  <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
+  <meta property="og:image:alt" content="Samvardhan Vishnoi — Applied Data Scientist, Ph.D. Physics">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://vishnoi.site/assets/images/megrid.png">
+  <meta name="twitter:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
   <meta name="view-transition" content="same-origin">
   <title>Chicago Bike Safety Map | Samvardhan Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
   <link rel="stylesheet" href="assets/css/portfolio-data.css">
-  <script src="art/assets/js/art-type.js" defer></script>
+  <script src="art/assets/js/art-type.js" data-decode="none" defer></script>
 </head>
 <body class="portfolio-data" data-accent="civic">
   <header class="site-header">
     <nav aria-label="Portfolio">
       <a class="home-back" href="index.html"><span aria-hidden="true">←</span> Home</a>
+      <a href="index.html#selected-work">Selected work</a>
     </nav>
   </header>
-  <main>
+  <main class="research-detail">
     <header class="data-heading">
       <h1>Chicago Bike Safety Map</h1>
-      <p class="data-meta">Python · JavaScript · HTML · CSS · GitHub Actions · GitHub Pages</p>
+      <p class="data-meta">Civic Data Product · Python · JavaScript · GitHub Actions · GitHub Pages</p>
     </header>
-    <div class="data-split">
-      <section class="data-prose" aria-label="Project summary">
-        <p>I built and deployed an interactive Chicago safety map with an automated weekly pipeline, turning fragmented public records into a decision-ready product.</p>
-        <section class="work-deliverables" aria-labelledby="bike-deliverables">
-          <h2 id="bike-deliverables">What I built</h2>
-          <ul>
-            <li><strong>Data pipeline</strong> · Chicago crash, community, and OpenStreetMap data in Python · Weekly rebuilds and deploys via GitHub Actions</li>
-            <li><strong>Interactive map</strong> · Single-file neighborhood cartogram · Reported crashes since 2018, injuries, and bike lanes by type</li>
-          </ul>
-        </section>
-      </section>
-      <aside class="data-aside" aria-label="Interactive map">
-        <nav class="bike-map-links" aria-label="Map links">
-          <a href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open map</a>
-          <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Code</a>
-          <a href="https://medium.com/@s-vishnoi/riding-upstream-the-windy-city-113a6a8415a9">Project write-up</a>
-        </nav>
-      </aside>
-    </div>
+    <p class="case-gap">Where do cyclists get injured in Chicago, and what bike infrastructure exists in those neighborhoods? I built an automated geospatial pipeline and interactive map joining fragmented public datasets to community area boundaries.</p>
+    <p>As a regular Chicago cyclist, I wanted neighborhood-level visibility into crashes since 2018, injury severity, and lane types (protected, buffered, shared) across the city.</p>
+    <section>
+      <h2>Explore the live map</h2>
+      <p>Compare any two community areas with similar crash totals to see how injury counts and bike-lane coverage differ.</p>
+      <nav class="bike-map-links" aria-label="Map links">
+        <a href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open live map</a>
+        <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Source code</a>
+        <a href="https://medium.com/data-science-collective/riding-upstream-the-windy-city-113a6a8415a9">Project write-up</a>
+      </nav>
+    </section>
+    <section class="work-deliverables" aria-labelledby="bike-deliverables">
+      <h2 id="bike-deliverables">Data pipeline &amp; architecture</h2>
+      <ul>
+        <li><strong>Spatial joins.</strong> Used Python to match Chicago municipal crash records and community boundaries with street-level bike infrastructure from OpenStreetMap.</li>
+        <li><strong>Equal-area comparison.</strong> Built a neighborhood tile cartogram so geographically small, high-density areas remain easy to inspect and compare.</li>
+        <li><strong>Automated weekly refresh.</strong> Configured GitHub Actions to fetch updated crash records, rebuild geospatial aggregations, and deploy to GitHub Pages weekly.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Denominator &amp; interpretation caveat</h2>
+      <p>Higher raw crash counts can reflect higher cycling volume rather than higher per-trip risk. Estimating true injury rates per mile or per ride requires exposure denominators (trip counts) across neighborhoods.</p>
+    </section>
+    <nav class="case-nav" aria-label="More projects">
+      <a href="projects.html">All work</a>
+      <a href="index.html#contact-section">Get in touch</a>
+    </nav>
   </main>
 </body>
 </html>
