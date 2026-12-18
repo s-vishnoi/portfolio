@@ -1,160 +1,110 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
-1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R /F3 9 0 R
->>
-endobj
-2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
-endobj
-3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
-endobj
-4 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (mailto:svishnoi@u.northwestern.edu)
->> /Border [ 0 0 0 ] /Rect [ 42 693.06 163.3204 704.1 ] /Subtype /Link /Type /Annot
->>
-endobj
-5 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://vishnoi.site)
->> /Border [ 0 0 0 ] /Rect [ 170.9932 693.06 216.4964 704.1 ] /Subtype /Link /Type /Annot
->>
-endobj
-6 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/s-vishnoi)
->> /Border [ 0 0 0 ] /Rect [ 224.1692 693.06 252.7996 704.1 ] /Subtype /Link /Type /Annot
->>
-endobj
-7 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://www.linkedin.com/in/samvardhan-vishnoi/)
->> /Border [ 0 0 0 ] /Rect [ 260.4724 693.06 295.2484 704.1 ] /Subtype /Link /Type /Annot
->>
-endobj
-8 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/s-vishnoi/us-metropolitan-murder-rates)
->> /Border [ 0 0 0 ] /Rect [ 355.7712 595.34 374.8496 605.9 ] /Subtype /Link /Type /Annot
->>
-endobj
-9 0 obj
-<<
-/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
->>
-endobj
-10 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://vishnoi.site/wp-2026-019.pdf)
->> /Border [ 0 0 0 ] /Rect [ 332.3104 509.84 375.3424 520.4 ] /Subtype /Link /Type /Annot
->>
-endobj
-11 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/nuitrcs/bayesian_inference_stan)
->> /Border [ 0 0 0 ] /Rect [ 203.224 424.34 257.9952 434.9 ] /Subtype /Link /Type /Annot
->>
-endobj
-12 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/s-vishnoi/bayesian-marketing-mix-modeling)
->> /Border [ 0 0 0 ] /Rect [ 42 348.39 173.1889 358.95 ] /Subtype /Link /Type /Annot
->>
-endobj
-13 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://vishnoi.site/passion.html)
->> /Border [ 0 0 0 ] /Rect [ 42 324.09 140.7976 334.65 ] /Subtype /Link /Type /Annot
->>
-endobj
-14 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/s-vishnoi/chicago-bikeability-map)
->> /Border [ 0 0 0 ] /Rect [ 122.212 313.44 143.244 324 ] /Subtype /Link /Type /Annot
->>
-endobj
-15 0 obj
-<<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R ] /Contents 19 0 R /MediaBox [ 0 0 612 792 ] /Parent 18 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
+%ÂµÂ¶
 
->> /Type /Page
->>
+1 0 obj
+<</F1 2 0 R/F2 3 0 R/F3 9 0 R>>
 endobj
+
+2 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding/Name/F1>>
+endobj
+
+3 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding/Name/F2>>
+endobj
+
+4 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(mailto:svishnoi@u.northwestern.edu)>>/Border[0 0 0]/Rect[42 693.06 163.3204 704.1]>>
+endobj
+
+5 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://vishnoi.site)>>/Border[0 0 0]/Rect[170.9932 693.06 216.4964 704.1]>>
+endobj
+
+6 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/s-vishnoi)>>/Border[0 0 0]/Rect[224.1692 693.06 252.7996 704.1]>>
+endobj
+
+7 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://www.linkedin.com/in/samvardhan-vishnoi/)>>/Border[0 0 0]/Rect[260.4724 693.06 295.2484 704.1]>>
+endobj
+
+8 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/s-vishnoi/us-metropolitan-murder-rates)>>/Border[0 0 0]/Rect[355.7712 595.34 374.8496 605.9]>>
+endobj
+
+9 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Oblique/Encoding/WinAnsiEncoding/Name/F3>>
+endobj
+
+10 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://vishnoi.site/wp-2026-019.pdf)>>/Border[0 0 0]/Rect[332.3104 509.84 375.3424 520.4]>>
+endobj
+
+11 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/nuitrcs/bayesian_inference_stan)>>/Border[0 0 0]/Rect[203.224 424.34 257.9952 434.9]>>
+endobj
+
+12 0 obj
+<</A<</S/URI/URI(https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb)>>/Rect[42 348.39 173.1889 358.95]/BS<</W 0>>/Subtype/Link/NM(fitz-L0)>>
+endobj
+
+13 0 obj
+<</A<</S/URI/URI(https://s-vishnoi.github.io/chicago-bikeability-map/)>>/Rect[42 324.09 140.7976 334.65]/BS<</W 0>>/Subtype/Link/NM(fitz-L1)>>
+endobj
+
+14 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/s-vishnoi/chicago-bikeability-map)>>/Border[0 0 0]/Rect[122.212 313.44 143.244 324]>>
+endobj
+
+15 0 obj
+<</Type/Page/Annots[4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R]/Contents 19 0 R/MediaBox[0 0 612 792]/Parent 18 0 R/Resources<</Font 1 0 R/ProcSet[/PDF/Text/ImageB/ImageC/ImageI]>>/Rotate 0/Trans<<>>>>
+endobj
+
 16 0 obj
-<<
-/PageMode /UseNone /Pages 18 0 R /Type /Catalog
->>
+<</Type/Catalog/PageMode/UseNone/Pages 18 0 R>>
 endobj
+
 17 0 obj
-<<
-/Author (Samvardhan Vishnoi) /CreationDate (D:20261211180305-06'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261211180305-06'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Samvardhan Vishnoi Resume) /Trapped /False
->>
+<</Author(Samvardhan Vishnoi)/CreationDate(D:20261211180305-06'00')/Creator(\(unspecified\))/Keywords()/ModDate(D:20261211180305-06'00')/Producer(ReportLab PDF Library - \(opensource\))/Subject(\(unspecified\))/Title(Samvardhan Vishnoi Resume)/Trapped/False>>
 endobj
+
 18 0 obj
-<<
-/Count 1 /Kids [ 15 0 R ] /Type /Pages
->>
+<</Type/Pages/Count 1/Kids[15 0 R]>>
 endobj
+
 19 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2697
->>
+<</Filter[/ASCII85Decode/FlateDecode]/Length 2697>>
 stream
-Gau0E9lo&K(;/g3i3HA>?&KjllKbklHSUebGfhi9mO8s.KLCbjJ-1=BP[?ZR5YA=mRu4LC\LK?`(a&]_pZmS[/B1Hurlo5uhVGNImh;"+G/%QZ(1lk3,Q%<9c!PCPIUpIOPY\%\L?!+bcf8P"@E5!`o`e>@]@eoGNL;fe)9pAQ2"/DSW7Sm%V9nRYb*C\ZJ$Sr9g&8[!akuW0\849cP&FM>#E#9r3"i,b/H&Mr<([q-&7.&W/#g4&SpfU^.=3F#dOB"42MJ5s??NI/)_6!g4C/G5F#$O`D)717ZT)IBR#eR6qr=#%)Pa(LR+9hd&uD,4`+-dSn5[><d<qPVm>*4N0V9>DR.2SmbdSfVN]3NX6G!glR75enBA4$Y1ud2)5K<du8MhZbP(]JO\E6XZJ62G_=7!f+]7BjXNO5t)I$DoLX!:cS!M%ad`%F)1%u3;TTjJp_b0061jY+dVg+L+gA07(cOMqGfQj_C<)cN&TI3E#\VYpA&OVUNWbJE;[ft#<!Tr/(Wd57qloG%,g8R0qu[9?4]=DU$?Y"e>D'c$U53[nlOG-?28q'XH8pm_c\1l\d0)*8!?*HsS/cY2'+U@fdJFu7+8qgr+$8u<_MX")GK0%a?,$5<`m"\Zn2%CV/gU=sjWA+RWf-TuO1d$fbSN`iKa8f>n7)OfU$/3LY*j-YZ<!hc@$A@6ZTd7WRk46Ql<1+O:Dp-]n/>AB^2<0AhmAX1XnjkE+1$`oZ2[8tlNa0a!0Y:n9GG4?9/qGGmNj4oo6#VkZp2g$>r*dG8_`DT9#+V,+gNHB]&h0FD2%=lM/EWn]h7jrMq\:ZRmDl#)U0"8h\Q=_#mnCARhLU@<T<cqosRO0Or<K'TZ`:CRK,2]WDL5?+AIo\E.?#:.TJ$?/.p[:;M"l]mrQYmA_nLT#fd9b2d1eFJ,'ZCY(_1l*]nn85Am[fJMoa0nfKQiMB$,_i9Kn.r_Tj8CRfU$VcP9,^3!:0]uOL]C&fb)"L2@RIU,43,NO*:R7pfg\(\Y:W;V.r#f5:M\\+dW,TJ-``/\Q+We.-\C=gnp2-U<r0lg>ei0\Q89`$/b.4mJCu5`l2l5K+dNCH17p8FpHR:E"",#F'Zn<pt^bPm'[NfIpa?T39aZ);>=>GAn=D`lp&o^=;XKfA_5ulmLDA`">M32]Hq6u+$<(PNm]#hmjg2o!kBb(T^3gp^uJ_A]G,LEmin^omDbJ^^V0OC,AU9-E=%JXi'I7U1<RdV\l6kN>u]/SRPY;$/R4X<:SmN*6?I!qZUiWCWoQnmOr9oHXnJ]B-TK=1>g&1l7Aj0)B-fHi&;DtR]1Dn<Y68%2O<!6OUh;.^/\kQGK6^R^lF-7u<#VgO@/O%D*GMH%B[Z!s4TZ<hW3!5'3sP+M39IlPJfrG$)#1#QGOk#lCYDdFm*"Bsn6ur:Hs-RH4H@jC?;AO,!7N@@Gk^ubr^F0n?iR9&?+68C$BQj)-@sjB%&\T:V5YRn0?RWe7@]UU]oJY,LI'DABbC6M`N8Es/B(e\f"S;!4ZY78,ssKY/2#i%dd>Nl#WJmCVGO0sd]QR[)Ko_2-YPNI)5na!Kg&DC;jK(h(XC;eb#nlGM!R[P$u%rsAqZ3mXW;R:oa:DP]G<6-0<*pOog5cae%33orm_(DO?>h>>i+3YfL@6L$L0E:U+.fHoB84q&:'@=Wk>-^2)\9QM)e,I/=T,nO2HjF>(O[tIDNI57Sr;64m9h;%1]#JC6@lpOEpmtU*$*O,VJ!8A8JBI=^WJuf+OLs*i45i1'WYU#ml6W1P-Z?pY6hY`SWE!pY61S:$/"Hp3O8JfMK#L_;-/e@H:S0^I$J68J6$W'fDSAd=./PCSLMc9\lkAd##ij!F@l/nFOO\BZ1uKcb`-;gp`QB'G18.Cp#T(6(Q$qhIl=Uj9X0<RGQZEf8*lF07suZ_<+)YEuYH"XO:q.2&:e]VKJ!4Pk'5=F%Stj'<ie!8M(sC?9EQU]l2N:-QT9kZCbk5\U`3:,'G3Xc=dM!&KP7$JiVO6>W/t:']$\)a0G;#2E(-n2HqF4d=u-*YnFIs2IK(2ESU5d*rP>?6s^0f&2p7;Q0MOZ/M%d(2$mF+bhS/7OH+n_`-&1Va0+G:=^"\Gd!2pXq@TfZU?bD+.M_LVd]1/PPuqEuK)n^pr(PmP],nNMKZah-Q;.bCYIKtc]=T=_U1?0O^Y%A]HQ@p;KZDOrG4IUD#1(u.,P@&#%l2Y0)tfWToKD&4hGj1"*O+ff=1s&H.UTKo6mQ=I^Q4[%'&^Dg4$u$haJ"ClI76+7Bjj>D&dh5Y51t)5>?kZ!j$f((^'EFPVi;ih.C;WF4fK7T8kIS-)/H5RKbC.L>HB)n>ZE-NMJ>\!pTnTo'Y4#jRa.g,g2bGMEPrOI.sqssn$<g9lTVIaL@U5)6WSrT;^eMe@O\!,2ki;cKV95>Q.\:ad)\NR3S-u.Ml$lb#ZVWTGMAC:d@pA$(?JT,nrd^d<oq3Nd[23]C^]ig6\cf_84t&g9O9//.IL8EF#bok8j6%r1cDPoLr+[b/gTMO1"@EDq/gZ6V-1Is?=$OniQKX'1:iM09'j"A\Bk?#cOKLQ;8&:+X;C(Ba=d4p-b;AZ9TFGg/7X^Q54:$)e`NTAnLkc+r6+"-08#MIpStXodJo%O]nBC:6sRHF%uA_fk>8Q+3P)A::[^+nR;:2L5]1luXlpsorb@daH`M@4I.l]@]Q>r<~>endstream
+Gau0E9lo&K(;/g3i3HA>?&KjllKbklHSUebGfhi9mO8s.KLCbjJ-1=BP[?ZR5YA=mRu4LC\LK?`(a&]_pZmS[/B1Hurlo5uhVGNImh;"+G/%QZ(1lk3,Q%<9c!PCPIUpIOPY\%\L?!+bcf8P"@E5!`o`e>@]@eoGNL;fe)9pAQ2"/DSW7Sm%V9nRYb*C\ZJ$Sr9g&8[!akuW0\849cP&FM>#E#9r3"i,b/H&Mr<([q-&7.&W/#g4&SpfU^.=3F#dOB"42MJ5s??NI/)_6!g4C/G5F#$O`D)717ZT)IBR#eR6qr=#%)Pa(LR+9hd&uD,4`+-dSn5[><d<qPVm>*4N0V9>DR.2SmbdSfVN]3NX6G!glR75enBA4$Y1ud2)5K<du8MhZbP(]JO\E6XZJ62G_=7!f+]7BjXNO5t)I$DoLX!:cS!M%ad`%F)1%u3;TTjJp_b0061jY+dVg+L+gA07(cOMqGfQj_C<)cN&TI3E#\VYpA&OVUNWbJE;[ft#<!Tr/(Wd57qloG%,g8R0qu[9?4]=DU$?Y"e>D'c$U53[nlOG-?28q'XH8pm_c\1l\d0)*8!?*HsS/cY2'+U@fdJFu7+8qgr+$8u<_MX")GK0%a?,$5<`m"\Zn2%CV/gU=sjWA+RWf-TuO1d$fbSN`iKa8f>n7)OfU$/3LY*j-YZ<!hc@$A@6ZTd7WRk46Ql<1+O:Dp-]n/>AB^2<0AhmAX1XnjkE+1$`oZ2[8tlNa0a!0Y:n9GG4?9/qGGmNj4oo6#VkZp2g$>r*dG8_`DT9#+V,+gNHB]&h0FD2%=lM/EWn]h7jrMq\:ZRmDl#)U0"8h\Q=_#mnCARhLU@<T<cqosRO0Or<K'TZ`:CRK,2]WDL5?+AIo\E.?#:.TJ$?/.p[:;M"l]mrQYmA_nLT#fd9b2d1eFJ,'ZCY(_1l*]nn85Am[fJMoa0nfKQiMB$,_i9Kn.r_Tj8CRfU$VcP9,^3!:0]uOL]C&fb)"L2@RIU,43,NO*:R7pfg\(\Y:W;V.r#f5:M\\+dW,TJ-``/\Q+We.-\C=gnp2-U<r0lg>ei0\Q89`$/b.4mJCu5`l2l5K+dNCH17p8FpHR:E"",#F'Zn<pt^bPm'[NfIpa?T39aZ);>=>GAn=D`lp&o^=;XKfA_5ulmLDA`">M32]Hq6u+$<(PNm]#hmjg2o!kBb(T^3gp^uJ_A]G,LEmin^omDbJ^^V0OC,AU9-E=%JXi'I7U1<RdV\l6kN>u]/SRPY;$/R4X<:SmN*6?I!qZUiWCWoQnmOr9oHXnJ]B-TK=1>g&1l7Aj0)B-fHi&;DtR]1Dn<Y68%2O<!6OUh;.^/\kQGK6^R^lF-7u<#VgO@/O%D*GMH%B[Z!s4TZ<hW3!5'3sP+M39IlPJfrG$)#1#QGOk#lCYDdFm*"Bsn6ur:Hs-RH4H@jC?;AO,!7N@@Gk^ubr^F0n?iR9&?+68C$BQj)-@sjB%&\T:V5YRn0?RWe7@]UU]oJY,LI'DABbC6M`N8Es/B(e\f"S;!4ZY78,ssKY/2#i%dd>Nl#WJmCVGO0sd]QR[)Ko_2-YPNI)5na!Kg&DC;jK(h(XC;eb#nlGM!R[P$u%rsAqZ3mXW;R:oa:DP]G<6-0<*pOog5cae%33orm_(DO?>h>>i+3YfL@6L$L0E:U+.fHoB84q&:'@=Wk>-^2)\9QM)e,I/=T,nO2HjF>(O[tIDNI57Sr;64m9h;%1]#JC6@lpOEpmtU*$*O,VJ!8A8JBI=^WJuf+OLs*i45i1'WYU#ml6W1P-Z?pY6hY`SWE!pY61S:$/"Hp3O8JfMK#L_;-/e@H:S0^I$J68J6$W'fDSAd=./PCSLMc9\lkAd##ij!F@l/nFOO\BZ1uKcb`-;gp`QB'G18.Cp#T(6(Q$qhIl=Uj9X0<RGQZEf8*lF07suZ_<+)YEuYH"XO:q.2&:e]VKJ!4Pk'5=F%Stj'<ie!8M(sC?9EQU]l2N:-QT9kZCbk5\U`3:,'G3Xc=dM!&KP7$JiVO6>W/t:']$\)a0G;#2E(-n2HqF4d=u-*YnFIs2IK(2ESU5d*rP>?6s^0f&2p7;Q0MOZ/M%d(2$mF+bhS/7OH+n_`-&1Va0+G:=^"\Gd!2pXq@TfZU?bD+.M_LVd]1/PPuqEuK)n^pr(PmP],nNMKZah-Q;.bCYIKtc]=T=_U1?0O^Y%A]HQ@p;KZDOrG4IUD#1(u.,P@&#%l2Y0)tfWToKD&4hGj1"*O+ff=1s&H.UTKo6mQ=I^Q4[%'&^Dg4$u$haJ"ClI76+7Bjj>D&dh5Y51t)5>?kZ!j$f((^'EFPVi;ih.C;WF4fK7T8kIS-)/H5RKbC.L>HB)n>ZE-NMJ>\!pTnTo'Y4#jRa.g,g2bGMEPrOI.sqssn$<g9lTVIaL@U5)6WSrT;^eMe@O\!,2ki;cKV95>Q.\:ad)\NR3S-u.Ml$lb#ZVWTGMAC:d@pA$(?JT,nrd^d<oq3Nd[23]C^]ig6\cf_84t&g9O9//.IL8EF#bok8j6%r1cDPoLr+[b/gTMO1"@EDq/gZ6V-1Is?=$OniQKX'1:iM09'j"A\Bk?#cOKLQ;8&:+X;C(Ba=d4p-b;AZ9TFGg/7X^Q54:$)e`NTAnLkc+r6+"-08#MIpStXodJo%O]nBC:6sRHF%uA_fk>8Q+3P)A::[^+nR;:2L5]1luXlpsorb@daH`M@4I.l]@]Q>r<~>
+endstream
 endobj
+
 xref
 0 20
 0000000000 65535 f 
-0000000061 00000 n 
-0000000112 00000 n 
-0000000219 00000 n 
-0000000331 00000 n 
-0000000506 00000 n 
-0000000673 00000 n 
-0000000848 00000 n 
-0000001042 00000 n 
-0000001246 00000 n 
-0000001361 00000 n 
-0000001545 00000 n 
-0000001742 00000 n 
-0000001945 00000 n 
-0000002121 00000 n 
-0000002317 00000 n 
-0000002590 00000 n 
-0000002660 00000 n 
-0000002958 00000 n 
-0000003019 00000 n 
-trailer
-<<
-/ID 
-[<2240a0293510b856e93c086e9606e2a3><2240a0293510b856e93c086e9606e2a3>]
-% ReportLab generated PDF document -- digest (opensource)
+0000000016 00000 n 
+0000000064 00000 n 
+0000000161 00000 n 
+0000000263 00000 n 
+0000000417 00000 n 
+0000000563 00000 n 
+0000000717 00000 n 
+0000000890 00000 n 
+0000001073 00000 n 
+0000001178 00000 n 
+0000001341 00000 n 
+0000001517 00000 n 
+0000001723 00000 n 
+0000001883 00000 n 
+0000002058 00000 n 
+0000002299 00000 n 
+0000002364 00000 n 
+0000002641 00000 n 
+0000002695 00000 n 
 
-/Info 17 0 R
-/Root 16 0 R
-/Size 20
->>
+trailer
+<</Size 20/Info 17 0 R/Root 16 0 R/ID[<2240A0293510B856E93C086E9606E2A3><862F17E3F1C9BEA96372645EBC824E30>]>>
 startxref
-5808
+5479
 %%EOF
