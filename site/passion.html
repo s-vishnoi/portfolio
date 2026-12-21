@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Automated civic data pipeline and interactive neighborhood cartogram combining Chicago crash records and cycling infrastructure.">
+  <meta name="description" content="I mapped cycling injuries and bike lanes across Chicago so riders can compare neighborhoods of different sizes.">
   <link rel="canonical" href="https://vishnoi.site/passion.html">
   <meta property="og:title" content="Chicago Bike Safety Map | Samvardhan Vishnoi">
-  <meta property="og:description" content="Automated civic data pipeline and interactive neighborhood cartogram combining Chicago crash records and cycling infrastructure.">
+  <meta property="og:description" content="I mapped cycling injuries and bike lanes across Chicago so riders can compare neighborhoods of different sizes.">
   <meta property="og:url" content="https://vishnoi.site/passion.html">
   <meta name="color-scheme" content="dark">
   <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
@@ -31,13 +31,12 @@
   <main class="research-detail">
     <header class="data-heading">
       <h1>Chicago Bike Safety Map</h1>
-      <p class="data-meta">Civic Data Product · Python · JavaScript · GitHub Actions · GitHub Pages</p>
     </header>
-    <p class="case-gap">Where do cyclists get injured in Chicago, and what bike infrastructure exists in those neighborhoods? I built an automated geospatial pipeline and interactive map joining fragmented public datasets to community area boundaries.</p>
-    <p>As a regular Chicago cyclist, I wanted neighborhood-level visibility into crashes since 2018, injury severity, and lane types (protected, buffered, shared) across the city.</p>
+    <p class="case-gap">I bike in Chicago and wanted to see what kinds of bike lanes people have in the neighborhoods where cyclists get hurt.</p>
+    <p>I mapped crashes since 2018 alongside protected, buffered and shared lanes. On a street map, some of the busiest neighborhoods are easy to miss. I gave every community area an equal-sized tile so you can compare them side by side.</p>
     <section>
       <h2>Explore the live map</h2>
-      <p>Compare any two community areas with similar crash totals to see how injury counts and bike-lane coverage differ.</p>
+      <p>Try two areas with similar crash counts. How do the injuries and bike lanes differ?</p>
       <nav class="bike-map-links" aria-label="Map links">
         <a href="https://s-vishnoi.github.io/chicago-bikeability-map/" target="_blank" rel="noopener noreferrer">Open live map</a>
         <a href="https://github.com/s-vishnoi/chicago-bikeability-map">Source code</a>
@@ -45,16 +44,16 @@
       </nav>
     </section>
     <section class="work-deliverables" aria-labelledby="bike-deliverables">
-      <h2 id="bike-deliverables">Data pipeline &amp; architecture</h2>
+      <h2 id="bike-deliverables">How I matched crashes to bike lanes</h2>
       <ul>
-        <li><strong>Spatial joins.</strong> Used Python to match Chicago municipal crash records and community boundaries with street-level bike infrastructure from OpenStreetMap.</li>
-        <li><strong>Equal-area comparison.</strong> Built a neighborhood tile cartogram so geographically small, high-density areas remain easy to inspect and compare.</li>
-        <li><strong>Automated weekly refresh.</strong> Configured GitHub Actions to fetch updated crash records, rebuild geospatial aggregations, and deploy to GitHub Pages weekly.</li>
+        <li>I used the city’s community area boundaries to group crash locations and bike lanes from OpenStreetMap by neighborhood.</li>
+        <li>I kept injury severity separate from crash counts so two areas with similar totals can tell different stories.</li>
+        <li>The map checks for new city records and rebuilds the neighborhood totals every week.</li>
       </ul>
     </section>
     <section>
-      <h2>Denominator &amp; interpretation caveat</h2>
-      <p>Higher raw crash counts can reflect higher cycling volume rather than higher per-trip risk. Estimating true injury rates per mile or per ride requires exposure denominators (trip counts) across neighborhoods.</p>
+      <h2>What crash counts can tell us</h2>
+      <p>A neighborhood with twice as many crashes might have three times as many riders. To estimate the risk of a ride, I’d also need to know how many trips people take or how far they ride in each area.</p>
     </section>
     <nav class="case-nav" aria-label="More projects">
       <a href="projects.html">All work</a>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bayesian Marketing Mix Modeling in PyMC: adstock, diminishing returns, 26-week holdout validation, and budget optimization caveats.">
+  <meta name="description" content="I used simulated ad spending to test whether accurate revenue forecasts could still lead to the wrong budget decisions.">
   <link rel="canonical" href="https://vishnoi.site/marketing-mix.html">
   <meta property="og:title" content="Bayesian marketing mix modeling | Samvardhan Vishnoi">
-  <meta property="og:description" content="Bayesian Marketing Mix Modeling in PyMC: adstock, diminishing returns, 26-week holdout validation, and budget optimization caveats.">
+  <meta property="og:description" content="I used simulated ad spending to test whether accurate revenue forecasts could still lead to the wrong budget decisions.">
   <meta property="og:url" content="https://vishnoi.site/marketing-mix.html">
   <meta name="color-scheme" content="dark">
   <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
@@ -31,29 +31,28 @@
   <main class="research-detail">
     <header class="data-heading">
       <h1>Bayesian marketing mix modeling</h1>
-      <p class="data-meta">Decision Science Case Study · Python &amp; PyMC · Adstock, saturation &amp; budget allocation</p>
     </header>
-    <p class="case-gap">How should a marketing team allocate a $6,000 weekly ad budget when channel effects carry over into future weeks and taper off at higher spend?</p>
-    <p>Using three years of weekly spend across Google, Facebook, and YouTube in a known data-generating simulation, I tested a recurring industry trap: whether a Bayesian Marketing Mix Model (MMM) with strong out-of-sample revenue accuracy also produces reliable channel-level budget recommendations.</p>
+    <p class="case-gap">I wanted to know whether I could trust a model that predicts sales well to tell me where to spend $6,000 a week.</p>
+    <p>I used three years of simulated ad spending on Google, Facebook and YouTube. With simulated data, I knew exactly how much revenue each channel generated. That gave me a way to check the advice the model gave me.</p>
 
     <div class="metric-grid" aria-label="Validation and decision metrics">
       <div class="metric-card">
         <div class="result-stat">−$540/wk</div>
-        <span class="metric-label">Holdout revenue MAE drop (from $1,300 baseline to $760) across 26 test weeks.</span>
+        <span class="metric-label">Change in average forecast error over 26 test weeks</span>
       </div>
       <div class="metric-card">
         <div class="result-stat">88%</div>
-        <span class="metric-label">Empirical coverage of 90% posterior prediction intervals on held-out weeks.</span>
+        <span class="metric-label">Test weeks inside the 90% prediction interval</span>
       </div>
       <div class="metric-card">
         <div class="result-stat">$160/wk</div>
-        <span class="metric-label">Median projected lift from reallocation (90% CI: ~$0 to $330/wk).</span>
+        <span class="metric-label">Predicted gain over splitting the budget evenly</span>
       </div>
     </div>
 
     <section>
-      <h2>Model specification &amp; holdout validation</h2>
-      <p>I built a PyMC model incorporating trend, seasonality, channel-level carryover (adstock), and diminishing returns (saturation). I trained on 130 weeks and evaluated strictly out-of-sample on the final 26 weeks.</p>
+      <h2>How I tested the forecast</h2>
+      <p>An ad can keep driving sales weeks after it runs. And the next dollar spent may buy less than the first. I modeled both effects separately for each channel, along with seasonal patterns and the overall trend. I trained on 130 weeks and saved the last 26 for testing.</p>
       <figure class="case-result forecast">
         <figcaption>Mean absolute error in weekly revenue (26-week holdout) · lower is better</figcaption>
         <div>Trend and seasonality baseline <strong>$1,300</strong></div>
@@ -61,18 +60,18 @@
         <div>Bayesian MMM with ad spend <strong>$760</strong></div>
         <meter min="0" max="1300" value="760" aria-label="Marketing model error in dollars"></meter>
       </figure>
-      <p>Including advertising spend cut average weekly forecast error by $540 (41.5%), and 90% posterior prediction intervals captured actual revenue in 88% of held-out weeks.</p>
+      <p>Including ad spend reduced the average weekly error by $540. Actual revenue fell inside the model’s 90% prediction interval in 88% of the test weeks.</p>
     </section>
 
     <section>
-      <h2>Decision audit: why prediction isn’t attribution</h2>
-      <p>Translating posterior parameters into an optimized $6,000/week budget yielded a median projected gain of $160/week over an equal split (90% CI: ~$0 to $330/week once spend stabilizes).</p>
-      <p>However, checking recovered parameters against ground truth exposed a critical failure mode: the model overestimated YouTube’s contribution by an average of $4,600/week while under-crediting other channels. Errors across correlated channels can cancel in aggregate revenue predictions while distorting marginal ROI. In production, I would validate any proposed reallocation with a geo-lift or holdout experiment before shifting real spend.</p>
+      <h2>Where the model gave the wrong credit</h2>
+      <p>The model suggested I could earn an extra $160 a week by moving money away from an equal split. Once spending settled, the middle 90% of projected gains ranged from roughly $0 to $330 a week.</p>
+      <p>Then I checked the simulated sales. The model gave YouTube about $4,600 too much credit each week. It gave the other channels too little, so the errors largely canceled out in the total. I’d test the proposed budget in a few markets and compare them with markets where spending stayed the same before making a wider change.</p>
     </section>
 
     <section>
-      <h2>Endogeneity &amp; reproducibility</h2>
-      <p>Spend was randomized in this simulation. In real marketing datasets, teams increase spend when expecting higher demand—creating confounding that inflates estimated ad ROI unless controlled via priors, causal instruments, or incrementality tests.</p>
+      <h2>What changes with real budgets</h2>
+      <p>I randomized spending in the simulation. In practice, a team might buy more ads ahead of a busy season. Some of those sales would have happened anyway, which makes it easy to overestimate what the ads earned.</p>
       <nav aria-label="Case study resources">
         <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb">Notebook and results</a>
         <a href="https://github.com/s-vishnoi/bayesian-marketing-mix-modeling">Source code</a>

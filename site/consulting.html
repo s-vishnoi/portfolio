@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="15 end-to-end data science consulting engagements at Northwestern RCDS, process standardization, and Bayesian regression faculty training.">
+  <meta name="description" content="How I helped Northwestern researchers compare clinical images, map emergency calls and keep court records up to date.">
   <link rel="canonical" href="https://vishnoi.site/consulting.html">
   <meta property="og:title" content="Data Science Consulting | Samvardhan Vishnoi">
-  <meta property="og:description" content="15 end-to-end data science consulting engagements at Northwestern RCDS, process standardization, and Bayesian regression faculty training.">
+  <meta property="og:description" content="How I helped Northwestern researchers compare clinical images, map emergency calls and keep court records up to date.">
   <meta property="og:url" content="https://vishnoi.site/consulting.html">
   <meta name="color-scheme" content="dark">
   <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
@@ -34,55 +34,52 @@
       <p class="data-meta">Northwestern Research Computing and Data Services · <span class="consulting-years">2023–2026</span></p>
       <p class="data-meta">Promoted to Core Consultant / Interdisciplinary Fellow (Aug 2025)</p>
     </header>
-    <p class="case-gap">Stakeholders often arrived with an open-ended question but no clear data plan or validation criteria—stretching typical engagements to ~4 weeks.</p>
-    <p>Across 15 end-to-end projects, I standardized intake scoping at the kickoff meeting to align on deliverables, data constraints, and model evaluation early—cutting average turnaround from four weeks to two.</p>
+    <p class="case-gap">A clinician needed to compare two images of the same patient. The patient had shifted between images, so the same spot on the screen could show a different part of the body.</p>
+    <p>That was one of 15 projects I led at Northwestern. I started using our first meeting to agree on the comparison we wanted to make and how we’d check the result. Average turnaround fell from four weeks to two.</p>
 
     <div class="metric-grid" aria-label="Consulting impact">
       <div class="metric-card">
         <div class="result-stat">15</div>
-        <span class="metric-label">End-to-end data science engagements delivered across domains.</span>
+        <span class="metric-label">Research projects I led</span>
       </div>
       <div class="metric-card">
         <div class="result-stat">4 → 2 wks</div>
-        <span class="metric-label">Average consultation cycle after standardizing intake scoping.</span>
+        <span class="metric-label">Average project turnaround</span>
       </div>
       <div class="metric-card">
         <div class="result-stat">30+ faculty</div>
-        <span class="metric-label">Trained in Northwestern IT’s first hands-on Bayesian regression workshop.</span>
+        <span class="metric-label">Participants in my Bayesian workshop</span>
       </div>
     </div>
 
     <section class="work-deliverables" aria-labelledby="consult-deliverables">
-      <h2 id="consult-deliverables">Operating model</h2>
+      <h2 id="consult-deliverables">How I worked with researchers</h2>
       <ul>
-        <li><strong>Scope.</strong> Translated ambiguous stakeholder questions into concrete problem definitions, data audits, and success criteria at intake.</li>
-        <li><strong>Analysis &amp; validation.</strong> Guided teams on model selection, assumption testing, and sensitivity checks to verify whether conclusions held across modeling choices.</li>
-        <li><strong>Enablement &amp; training.</strong> Designed and delivered Northwestern IT’s first hands-on Bayesian regression workshop to 30+ research faculty, publishing a reusable <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Stan workflow notebook</a> (<a href="https://github.com/nuitrcs/bayesian_inference_stan">repository</a>).</li>
+        <li>We started by identifying what the data could tell us and what would count as a useful answer.</li>
+        <li>We tried different assumptions and checked whether they changed the conclusion.</li>
+        <li>I designed Northwestern IT’s first Bayesian regression workshop and taught it to more than 30 faculty members in 2024 and 2025. <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Stan workflow notebook</a> (<a href="https://github.com/nuitrcs/bayesian_inference_stan">repository</a>).</li>
       </ul>
     </section>
 
     <section class="section-block" aria-labelledby="consult-section-selected">
       <div class="section-head">
-        <h2 class="section-label" id="consult-section-selected">Selected engagements</h2>
+        <h2 class="section-label" id="consult-section-selected">Three projects</h2>
       </div>
       <div class="consult-grid">
         <article class="consult-card">
-          <h3>Court Records API Pipeline</h3>
-          <p class="data-meta">Python · API Automation · Reproducible ETL</p>
-          <p><strong>Problem:</strong> Every update required manual court-record pulls. <strong>Solution:</strong> Built an automated API retrieval pipeline so the research team could refresh data and rerun downstream analyses reproducibly.</p>
+          <h3>Keeping court records current</h3>
+          <p>The team had to download court records by hand every time they wanted to update an analysis. I connected the analysis to the court records API so they could repeat the same search as new records came in.</p>
         </article>
         <article class="consult-card">
-          <h3>Chicago Ward Mental Health Map</h3>
-          <p class="data-meta">Python · Geospatial Aggregation · Civic Data</p>
-          <p><strong>Problem:</strong> Stakeholders needed neighborhood-level visibility into emergency mental health demand. <strong>Solution:</strong> Geocoded and aggregated Chicago 911 records by city ward for cross-ward comparison.</p>
+          <h3>Mental health calls by Chicago ward</h3>
+          <p>Researchers wanted to compare mental health calls across Chicago wards. I used the location of each 911 call to place it inside a ward boundary, then counted calls within each ward.</p>
         </article>
         <article class="consult-card">
-          <h3>Clinical Image Registration</h3>
-          <p class="data-meta">Python · Image Alignment · Research Workflow</p>
-          <p><strong>Problem:</strong> Clinical images captured across differing patient poses could not be compared directly. <strong>Solution:</strong> Built a registration workflow to align multi-pose images into a shared reference frame.</p>
+          <h3>Aligning clinical images</h3>
+          <p>I aligned the images in a common coordinate system so researchers could compare the same anatomical region even when a patient changed position.</p>
         </article>
       </div>
-      <p class="data-meta">Additional engagements: experimental log matching, structured PDF extraction, web scraping pipelines, article sentiment analysis, and a clinical BMI percentile pipeline.</p>
+      <p class="data-meta">I also matched experimental logs, extracted records from PDFs and websites, analyzed sentiment in news articles and calculated BMI percentiles for a clinical team.</p>
     </section>
 
     <nav class="case-nav" aria-label="More projects">

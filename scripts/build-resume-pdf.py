@@ -38,17 +38,17 @@ section = ParagraphStyle(
     leading=16, textColor=INK, spaceBefore=6, spaceAfter=4,
 )
 role = ParagraphStyle(
-    "Role", parent=styles["Heading3"], fontName="Helvetica-Bold", fontSize=9.7,
+    "Role", parent=styles["Heading3"], fontName="Helvetica-Bold", fontSize=10.3,
     leading=11.5, textColor=INK, spaceBefore=4.5, spaceAfter=2,
 )
 bullet = ParagraphStyle(
-    "Bullet", parent=styles["Normal"], fontName="Helvetica", fontSize=8.8,
-    leading=10.65, textColor=INK, leftIndent=14, firstLineIndent=-8,
+    "Bullet", parent=styles["Normal"], fontName="Helvetica", fontSize=9.8,
+    leading=12.2, textColor=INK, leftIndent=14, firstLineIndent=-8,
     bulletIndent=2, spaceAfter=1.8,
 )
 body = ParagraphStyle(
-    "Body", parent=styles["Normal"], fontName="Helvetica", fontSize=8.8,
-    leading=10.65, textColor=INK, spaceAfter=3,
+    "Body", parent=styles["Normal"], fontName="Helvetica", fontSize=9.8,
+    leading=12.2, textColor=INK, spaceAfter=3,
 )
 
 
@@ -64,22 +64,22 @@ story = [
     ),
     Paragraph("Experience", section),
     Paragraph("Northwestern University · Doctoral Research · 2022–2026", role),
-    Paragraph("• Built and validated a 35-year analytical dataset spanning 50 million events and 20,000 agencies, making inconsistent reporting usable for longitudinal measurement and forecasting.", bullet),
-    Paragraph("• Developed and compared 23 Bayesian hierarchical models in Stan to recover missing reports and forecast trends across 344 metro areas, improving held-out accuracy by approximately 20% over FBI baselines.", bullet),
-    Paragraph(f'• Translated the modeling work into decision-ready visualizations, reproducible {link("code", "https://github.com/s-vishnoi/us-metropolitan-murder-rates")}, and two manuscripts, including research under review at <i>Nature Cities</i>.', bullet),
+    Paragraph(f'• Used urban scaling laws to estimate how arrest counts vary with population. A hierarchical Bayesian model let cities with sparse records draw on other years and similar cities.', bullet),
+    Paragraph(f'• Compared 23 models in Stan across 344 metro areas. Withheld known reports to test recovery and improved accuracy by about 20% over FBI baselines.', bullet),
+    Paragraph(f'• Built the {link("U.S. Arrest Atlas", "https://s-vishnoi.github.io/agency-missingness/")} to show gaps in agency reporting. Published {link("code", "https://github.com/s-vishnoi/us-metropolitan-murder-rates")} for a companion study of 60 years of homicide trends under review at <i>Nature Cities</i>.', bullet),
     Paragraph("Max Planck Institute for Demographic Research · Visiting Data Scientist · 2023–Present", role),
-    Paragraph("• Co-led an international research team and built Python/SQL pipelines that converted 47 million publication records into longitudinal researcher profiles across 183 countries.", bullet),
-    Paragraph("• Designed representation, retention, and migration metrics, then built and validated multi-horizon forecasts to identify where progress was stalling and project trends through 2040.", bullet),
-    Paragraph(f'• Communicated findings through stakeholder-ready visualizations and a {link("manuscript", "https://vishnoi.site/wp-2026-019.pdf")} under review at <i>Nature Human Behaviour</i>.', bullet),
+    Paragraph(f'• Co-led a study of gender parity across 183 countries. Linked 47 million publications by author to estimate career entry and exit from publication dates and infer migration from affiliation changes.', bullet),
+    Paragraph(f'• Used survival analysis to account for researchers whose careers were still in progress. Tested forecasts at different time horizons to project representation through 2040.', bullet),
+    Paragraph(f'• Co-first author of a {link("working paper", "https://vishnoi.site/wp-2026-019.pdf")} showing that global progress toward gender parity in science is slowing. Under review at <i>Nature Human Behaviour</i>.', bullet),
     Paragraph("Northwestern Research Computing and Data Services · Data Science Consultant · 2023–2026", role),
-    Paragraph("• Led 15 end-to-end data science engagements, translating ambiguous research questions into scoped analyses, reproducible workflows, and actionable recommendations.", bullet),
-    Paragraph("• Standardized intake and project scoping to cut the average consultation cycle from roughly four weeks to two, while mentoring researchers on model selection, validation, and interpretation.", bullet),
-    Paragraph(f'• Designed and delivered Northwestern IT’s first Bayesian regression workshop to 30+ research faculty, turning advanced statistical methods into an accessible, reusable {link("Stan workflow", "https://github.com/nuitrcs/bayesian_inference_stan")}.', bullet),
+    Paragraph(f'• Led 15 projects, including aligning clinical images to account for patient movement and mapping mental health calls by Chicago ward. Promoted to Core Consultant in August 2025.', bullet),
+    Paragraph(f'• Cut average turnaround from four weeks to two by agreeing on the research question and how to test the answer at the first meeting.', bullet),
+    Paragraph(f'• Designed Northwestern IT’s first {link("Bayesian regression workshop", "https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb")} and taught it to 30+ faculty in 2024 and 2025.', bullet),
     Paragraph("University of Amsterdam · Machine Learning Intern · 2024", role),
-    Paragraph("• Fine-tuned and evaluated Llama models on 500,000 tweets to classify political narratives, while co-designing the annotation framework used to create reliable training labels.", bullet),
+    Paragraph(f'• Co-wrote guidelines for identifying the same political narrative across differently worded tweets. Fine-tuned and evaluated Llama on 500,000 tweets about the period leading up to January 6, 2021.', bullet),
     Paragraph("Projects", section),
-    Paragraph(f'{link("Bayesian Marketing Mix Modeling", "https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb")} · Built a PyMC model with channel-level adstock and saturation, validated performance on 26 held-out weeks, and translated posterior estimates into alternative media-budget allocations.', body),
-    Paragraph(f'{link("Chicago Bike Safety Map", "https://s-vishnoi.github.io/chicago-bikeability-map/")} · Built and deployed an interactive safety map with a weekly pipeline integrating crash, neighborhood, and street-network data. {link("Code", "https://github.com/s-vishnoi/chicago-bikeability-map")}.', body),
+    Paragraph(f'{link("Bayesian Marketing Mix Modeling", "https://github.com/s-vishnoi/bayesian-marketing-mix-modeling/blob/main/bayesian_mmm_workshop.ipynb")} · Used simulated sales to check a proposed ad budget. The model cut weekly forecast error by $540 but credited YouTube with $4,600 too much revenue per week.', body),
+    Paragraph(f'{link("Chicago Bike Safety Map", "https://s-vishnoi.github.io/chicago-bikeability-map/")} · Gave every community area equal space on the map so riders can compare injuries and bike lanes even in small neighborhoods. {link("Code", "https://github.com/s-vishnoi/chicago-bikeability-map")}.', body),
     Paragraph("Education and tools", section),
     Paragraph("Northwestern University · Ph.D. in Physics, expected December 2026 · M.S. in Physics, 2023", body),
     Paragraph("Python, SQL, Stan, PyMC, Slurm · Bayesian inference, hierarchical modeling, time-series forecasting, survival analysis, model validation", body),

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Python/SQL career pipelines, survival analysis, and multi-horizon ARIMA forecasts across 47 million publications and 183 countries.">
+  <meta name="description" content="We used publication dates and affiliations to estimate how entry, exit and migration shape gender parity in science across 183 countries.">
   <link rel="canonical" href="https://vishnoi.site/scientific-equality.html">
-  <meta property="og:title" content="Modeling and forecasting scientific careers | Samvardhan Vishnoi">
-  <meta property="og:description" content="Python/SQL career pipelines, survival analysis, and multi-horizon ARIMA forecasts across 47 million publications and 183 countries.">
+  <meta property="og:title" content="Gender parity in science | Samvardhan Vishnoi">
+  <meta property="og:description" content="We used publication dates and affiliations to estimate how entry, exit and migration shape gender parity in science across 183 countries.">
   <meta property="og:url" content="https://vishnoi.site/scientific-equality.html">
   <meta name="color-scheme" content="dark">
   <meta property="og:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://vishnoi.site/assets/images/og-portfolio.jpg">
   <meta name="view-transition" content="same-origin">
-  <title>Modeling and forecasting scientific careers | Samvardhan Vishnoi</title>
+  <title>Gender parity in science | Samvardhan Vishnoi</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="art/assets/css/art-links.css">
   <link rel="stylesheet" href="assets/css/portfolio-home.css">
@@ -30,46 +30,46 @@
   </header>
   <main class="research-detail">
     <header class="data-heading">
-      <h1>Modeling and forecasting scientific careers</h1>
+      <h1>Gender parity in science</h1>
       <p class="data-meta">Visiting Data Scientist · Max Planck Institute for Demographic Research · 2023–present</p>
-      <p class="data-meta">Python · SQL · Survival analysis · Multi-horizon ARIMA forecasting</p>
+      <p class="data-meta">Co-first author · Max Planck working paper, 2026</p>
     </header>
 
-    <p class="case-gap">Aggregate totals hide user/researcher churn: an apparent rise in output can come from more people entering, or from the same cohort publishing more often.</p>
-    <p>I co-led an international research team and built Python/SQL pipelines linking 47 million publication records (Scopus, 1996–2023) into longitudinal individual career histories across 183 countries. By decomposing representation, retention, and cross-country migration, we identified where parity progress is stalling and generated uncertainty-bounded projections through 2040.</p>
+    <p class="case-gap">The share of women in science can rise because more women enter research, because fewer leave, or because researchers move between countries. We wanted to know how much each mattered.</p>
+    <p>We reconstructed careers from 47 million Scopus records across 183 countries. Following the same authors from paper to paper let us distinguish a growing research community from a small group publishing more often. We found that global progress toward gender parity is slowing.</p>
 
     <div class="metric-grid" aria-label="Study scale">
       <div class="metric-card">
         <div class="result-stat">47M</div>
-        <span class="metric-label">Publication records resolved into longitudinal career trajectories.</span>
+        <span class="metric-label">Publication records from 1996 to 2023</span>
       </div>
       <div class="metric-card">
         <div class="result-stat">183</div>
-        <span class="metric-label">Countries modeled with representation, retention, and migration metrics.</span>
+        <span class="metric-label">Countries in the study</span>
       </div>
       <div class="metric-card">
         <div class="result-stat">2040</div>
-        <span class="metric-label">Forecast horizon using validated multi-horizon ARIMA models with uncertainty intervals.</span>
+        <span class="metric-label">Final year of our projections</span>
       </div>
     </div>
 
     <figure class="case-result">
       <a href="assets/images/scholar-growth.png" aria-label="Open the full-size growth rate figure"><img src="assets/images/scholar-growth.png" width="1470" height="825" loading="lazy" alt="Growth rate differences for women and men in eight countries. The projected difference falls below zero in South Africa and Australia by 2040."></a>
-      <figcaption>Above zero, the active pool of women publishing grows faster than men. Black lines show observed estimates (2001–2018); blue lines and bands show median projections and uncertainty through 2040. <a href="wp-2026-019.pdf#page=8">Figure 2 in working paper (PDF, 13 MB)</a></figcaption>
+      <figcaption>Above zero, the number of women publishing grows faster than the number of men. Black lines show estimates for 2001–2018. Blue lines and bands show projections and uncertainty through 2040. <a href="wp-2026-019.pdf#page=8">Figure 2 in working paper (PDF, 13 MB)</a></figcaption>
     </figure>
 
     <section class="work-deliverables" aria-labelledby="deliverables-heading">
-      <h2 id="deliverables-heading">Pipeline, retention &amp; forecasting</h2>
+      <h2 id="deliverables-heading">How we reconstructed careers</h2>
       <ul>
-        <li><strong>Entity-linked career panels.</strong> Engineered Python and SQL workflows to transform 47M raw publication records into individual-level career, affiliation, and country-transition histories.</li>
-        <li><strong>Retention &amp; survival analysis.</strong> Separated entry rates from career longevity using survival analysis, pinpointing retention bottlenecks masked by aggregate publication volume.</li>
-        <li><strong>Multi-horizon forecasting.</strong> Evaluated ARIMA forecasts across multiple lead times and computed calibrated uncertainty intervals for country-level projections through 2040.</li>
+        <li>We grouped papers by Scopus author ID and used the first and last publication dates to estimate when each researcher entered and left publishing.</li>
+        <li>Each year, we looked at the country that appeared most often in a researcher’s affiliations. Changes in that country gave us a way to infer international moves.</li>
+        <li>We used survival analysis to estimate how long researchers kept publishing. I tested ARIMA forecasts over different time spans to see how far ahead we could reasonably project those trends.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Data coverage &amp; censoring caveats</h2>
-      <p>Observed growth rates are estimated through 2018 and projected from 2019 onward using 1996–2023 Scopus records to avoid right-censoring bias when defining career exits. A gap in observed publications can still reflect a temporary career break or publishing outside Scopus-indexed journals rather than permanent attrition.</p>
+      <h2>When does a career end?</h2>
+      <p>Someone whose last paper appeared in 2022 might still be working on the next one. Our records end in 2023, so we left recent exits uncertain. We estimated trends through 2018 and projected forward from 2019. Even a long gap can mean a career break or a move to journals outside Scopus.</p>
     </section>
 
     <section class="research-publications" aria-labelledby="publications-heading">
