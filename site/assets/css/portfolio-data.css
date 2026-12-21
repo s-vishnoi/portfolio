@@ -82,7 +82,7 @@
 .detail-publication-item .data-meta a { white-space: nowrap; }
 .detail-work-link { display: inline-block; margin-bottom: 1rem; }
 
-.portfolio-data :is(.projects-list, .writings-list, .consult-grid, .teaching-roles) {
+.portfolio-data :is(.projects-list, .consult-grid, .teaching-roles) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.9rem, 2vw, 1.6rem) clamp(1.5rem, 5vw, 4rem);
@@ -101,6 +101,19 @@
 .article-stats, .workshop-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 .article-meta { display: block; margin-bottom: .35rem; }
 .writing-intro { max-width: 64ch; }
+
+@media (min-width: 48rem) {
+  .portfolio-data .writings-list .writing-item {
+    display: grid;
+    grid-template-columns: 25% minmax(0, 1fr);
+    column-gap: 2rem;
+    align-content: start;
+  }
+  .writings-list .article-meta { grid-area: 1 / 1; }
+  .writings-list .article-title { grid-area: 1 / 2 / 2 / 3; }
+  .writings-list .article-stats { grid-area: 2 / 1; align-content: start; }
+  .portfolio-data .writings-list .article-subtitle { grid-area: 2 / 2; margin: 0; }
+}
 .teaching-experience { --role-gap: clamp(1.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
 .teaching-experience .writing-item { border-top: 0; }
 .teaching-impact {
@@ -197,7 +210,7 @@
 
 @media (max-width: 650px) {
   .data-split,
-  .portfolio-data :is(.projects-list, .writings-list, .consult-grid, .teaching-roles) {
+  .portfolio-data :is(.projects-list, .consult-grid, .teaching-roles) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
