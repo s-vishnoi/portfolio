@@ -78,46 +78,26 @@
     <section class="stack" aria-labelledby="stack-heading">
       <div>
         <h2 id="stack-heading">Tech stack</h2>
-        <small>Projects by tool</small>
+        <div class="equalizer" aria-hidden="true"></div>
       </div>
-      <div>
-        <details name="tools">
-          <summary>Python<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
-          <nav aria-label="Python projects">
-            <a href="city-scaling.html">U.S. arrest data</a>
-            <a href="scientific-equality.html">Scientific careers</a>
-            <a href="passion.html">Chicago bike map</a>
-            <a href="marketing-mix.html">Marketing mix</a>
-            <a href="consulting.html">Research consulting</a>
-          </nav>
-        </details>
-        <details name="tools">
-          <summary>Stan<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
-          <nav aria-label="Stan projects">
-            <a href="city-scaling.html">U.S. arrest data</a>
-            <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian workshop</a>
-          </nav>
-        </details>
-        <details name="tools">
-          <summary>SQL<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
-          <nav aria-label="SQL projects">
-            <a href="scientific-equality.html">Scientific careers</a>
-            <a href="https://s-vishnoi.github.io/agency-missingness/">Arrest Atlas</a>
-          </nav>
-        </details>
-        <details name="tools">
-          <summary>PyMC<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
-          <nav aria-label="PyMC projects">
-            <a href="marketing-mix.html">Marketing mix</a>
-          </nav>
-        </details>
-        <details name="tools">
-          <summary>Llama<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
-          <nav aria-label="Llama projects">
-            <a href="#work-intern">Political narratives</a>
-          </nav>
-        </details>
-      </div>
+      <dl>
+        <div>
+          <dt>Languages</dt>
+          <dd>Python, R, SQL, JavaScript</dd>
+        </div>
+        <div>
+          <dt>Modeling</dt>
+          <dd>Stan, PyMC, scikit-learn, XGBoost, Llama</dd>
+        </div>
+        <div>
+          <dt>Scientific computing</dt>
+          <dd>NumPy, SciPy, Slurm, Linux</dd>
+        </div>
+        <div>
+          <dt>Data &amp; deployment</dt>
+          <dd>PostgreSQL, FastAPI, Docker, Git, GitHub Actions</dd>
+        </div>
+      </dl>
     </section>
 
     <footer id="contact-section">
@@ -130,14 +110,20 @@
     </footer>
   </main>
   <script>
-    const stacks = [...document.querySelectorAll('.stack details')];
-    const counts = stacks.map(row => row.querySelectorAll('a').length);
-    const maxCount = Math.max(...counts);
-    stacks.forEach((row, i) => {
-      const count = counts[i];
-      row.querySelector('.count').textContent = count;
-      row.querySelector('.segments').style.setProperty('--fill', (100 * count / maxCount) + '%');
-    });
+    const stack = document.querySelector('.stack');
+    const equalizer = stack.querySelector('.equalizer');
+    for (const [i, level] of [2, 4, 3, 6, 5, 8, 4, 3, 5, 7, 4, 6, 3, 2, 4, 1, 3, 2].entries()) {
+      const bar = document.createElement('i');
+      bar.style.setProperty('--level', level);
+      bar.style.setProperty('--delay', i * 45 + 'ms');
+      equalizer.append(bar);
+    }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        stack.classList.toggle('playing', entry.isIntersecting);
+      });
+      observer.observe(stack);
+    }
 
     const returnState = new URLSearchParams(location.search);
     const returnY = Number(returnState.get('y'));

@@ -47,41 +47,39 @@ footer { padding-bottom: 4rem; }
   border-top: 1px solid #393b36;
   padding: 2rem 0;
 }
-.stack small { display: block; margin-top: .4rem; }
-.stack summary {
-  display: grid;
-  grid-template-columns: 6ch 1fr 2ch 1ch;
-  gap: 1.2rem;
-  align-items: center;
-  min-height: 2.75rem;
-  cursor: pointer;
-  list-style: none;
-  font: .9rem ui-monospace, monospace;
+.stack dl, .stack dd { margin: 0; }
+.stack dl { display: grid; gap: .95rem; }
+.stack dt { color: #acafa8; font-size: .88rem; }
+.stack dd { color: #e4e5df; }
+.equalizer {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 48px;
+  margin-top: 1rem;
 }
-.stack summary::-webkit-details-marker { display: none; }
-.stack summary::after { content: "+"; color: #a7c8ed; }
-.stack details[open] summary::after { content: "−"; }
-.stack nav { padding: .25rem 0 1rem; }
-.count { text-align: right; color: #acafa8; }
-.segments {
-  height: .75rem;
-  background: #383b37;
-  mask: repeating-linear-gradient(to right, black 0 calc(5% - 3px), transparent calc(5% - 3px) 5%);
-}
-.segments::before {
-  content: "";
-  display: block;
+.equalizer i {
+  width: 5px;
   height: 100%;
-  width: var(--fill, 0%);
-  background: linear-gradient(90deg, #a7c8ed, #aed8b8);
+  background: linear-gradient(#f1ba91 12.5%, #afdcb5 37.5%, #8cb9ed 90%);
+  mask: repeating-linear-gradient(to top, black 0 4px, transparent 4px 6px);
+  clip-path: inset(calc(100% - var(--level) * 12.5%) 0 0);
 }
-.stack summary:is(:hover, :focus-visible) .segments,
-.stack details[open] .segments { filter: brightness(1.25); }
 @media (prefers-reduced-motion: no-preference) {
-  .stack details[open] .segments::before { animation: fill-stack .42s steps(12); }
-  @keyframes fill-stack { from { width: 0; } }
+  .playing .equalizer i { animation: pulse 1.35s steps(6) var(--delay) 2; }
+  .stack:hover .equalizer i { animation: ripple .8s steps(5) var(--delay) 2; }
+  @keyframes pulse {
+    25% { clip-path: inset(87.5% 0 0); }
+    55% { clip-path: inset(0 0 0); }
+  }
+  @keyframes ripple {
+    40% { clip-path: inset(0 0 0); }
+    70% { clip-path: inset(75% 0 0); }
+  }
 }
 @media (max-width: 44rem) {
-  .stack { grid-template-columns: 1fr; gap: .75rem; padding: 1.5rem 0; }
-  .stack summary { gap: .8rem; }
+  .stack { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.5rem 0; }
+  .stack > div { display: flex; align-items: end; justify-content: space-between; }
+  .equalizer { margin: 0; height: 36px; gap: 2px; }
+  .equalizer i { width: 4px; }
 }
