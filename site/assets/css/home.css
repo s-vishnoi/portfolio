@@ -7,7 +7,7 @@ body {
 main { width: min(54rem, 89%); margin: auto; }
 header, article { display: grid; gap: 2rem; }
 header {
-  grid-template-columns: 1fr 21%;
+  grid-template-columns: 1fr 29%;
   align-items: center;
   padding: clamp(3rem, 8vw, 6rem) 0;
 }
@@ -30,9 +30,10 @@ article small > :is(em, .years) { display: block; }
 footer { padding-bottom: 4rem; }
 @media (max-width: 44rem) {
   header, article { display: block; }
-  header { position: relative; padding-top: 2rem; }
-  img { position: absolute; top: 2rem; right: 0; width: 4.6rem; }
-  h1 { min-height: 4rem; max-width: calc(100% - 5rem); font-size: clamp(1.65rem, 7vw, 2.5rem); }
+  header { --portrait: clamp(5rem, 25vw, 8rem); position: relative; padding-top: 2rem; }
+  header small { display: block; max-width: calc(100% - var(--portrait) - .6rem); }
+  img { position: absolute; top: 2rem; right: 0; width: var(--portrait); }
+  h1 { min-height: calc(var(--portrait) * 4 / 3 - 1.8rem); max-width: calc(100% - var(--portrait) - .6rem); font-size: clamp(1.65rem, 7vw, 2.5rem); }
   header p { margin-top: 1.6rem; font-size: 1rem; }
   article { padding: 1.5rem 0; }
   article small { display: block; margin-bottom: .5rem; }
