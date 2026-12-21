@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  background: #141513;
+  background: #141513 url("../images/charcoal-grain.svg");
   color: #f2efe9;
   font: 1rem/1.55 system-ui, sans-serif;
 }

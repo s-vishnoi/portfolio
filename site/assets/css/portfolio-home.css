@@ -24,7 +24,7 @@
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--ground);
+  background: var(--ground) url("../images/charcoal-grain.svg");
   font: 1rem/1.65 "Geist Mono", ui-monospace, monospace;
 }
 
