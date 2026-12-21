@@ -26,6 +26,7 @@ nav, .heading, footer { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; ali
 article, footer { border-top: 1px solid #393b36; padding: 2rem 0; }
 article { grid-template-columns: 25% 1fr; }
 article small > :is(em, .years) { display: block; }
+.tools { display: block; margin-top: .45rem; color: #b4c7bb; font: .8rem/1.5 ui-monospace, monospace; }
 footer { padding-bottom: 4rem; }
 @media (max-width: 44rem) {
   header, article { display: block; }
