@@ -192,7 +192,9 @@
 .portfolio-data .consulting-intro { margin-bottom: 1.5rem; }
 .consulting-intro h1 { font-size: clamp(1.65rem, 4vw, 2.75rem); margin-bottom: .45rem; }
 .portfolio-data .consulting-intro .data-meta { margin: 0; }
-.consulting-years { white-space: nowrap; }
+.consult-list { padding-left: 1.25rem; font: 1.0625rem/1.5 system-ui, sans-serif; }
+.consult-list li + li { margin-top: .45rem; }
+.consult-list li::marker { color: var(--accent); }
 .portfolio-data .consulting-summary { max-width: 66ch; margin: .8rem 0 0; }
 .impact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem 1.5rem; }
 .impact-item { border-top: 1px solid var(--line); padding-top: .8rem; }
