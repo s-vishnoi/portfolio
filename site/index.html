@@ -50,7 +50,7 @@
         </div>
       </article>
       <article id="work-visiting">
-        <small>Max Planck Institute<em> Visiting Data Scientist</em><span class="years"> 2023–present</span><span class="tools">Python : SQL</span></small>
+        <small>Max Planck Institute<em> Visiting Data Scientist</em><span class="years"> 2023–present</span></small>
         <div>
           <h3>Women’s representation in science</h3>
           <p>We wanted to measure gender parity in science worldwide. Across 183 countries, we tracked who started publishing, who stopped and who moved abroad. We pieced together each author’s career from the dates and affiliations listed on their papers, using metadata from 47 million publications. We found that progress toward parity is slowing.</p>
@@ -75,6 +75,51 @@
       </article>
     </section>
 
+    <section class="stack" aria-labelledby="stack-heading">
+      <div>
+        <h2 id="stack-heading">Tech stack</h2>
+        <small>Projects by tool</small>
+      </div>
+      <div>
+        <details name="tools">
+          <summary>Python<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
+          <nav aria-label="Python projects">
+            <a href="city-scaling.html">U.S. arrest data</a>
+            <a href="scientific-equality.html">Scientific careers</a>
+            <a href="passion.html">Chicago bike map</a>
+            <a href="marketing-mix.html">Marketing mix</a>
+            <a href="consulting.html">Research consulting</a>
+          </nav>
+        </details>
+        <details name="tools">
+          <summary>Stan<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
+          <nav aria-label="Stan projects">
+            <a href="city-scaling.html">U.S. arrest data</a>
+            <a href="https://github.com/nuitrcs/bayesian_inference_stan/blob/main/stan_workshop.ipynb">Bayesian workshop</a>
+          </nav>
+        </details>
+        <details name="tools">
+          <summary>SQL<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
+          <nav aria-label="SQL projects">
+            <a href="scientific-equality.html">Scientific careers</a>
+            <a href="https://s-vishnoi.github.io/agency-missingness/">Arrest Atlas</a>
+          </nav>
+        </details>
+        <details name="tools">
+          <summary>PyMC<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
+          <nav aria-label="PyMC projects">
+            <a href="marketing-mix.html">Marketing mix</a>
+          </nav>
+        </details>
+        <details name="tools">
+          <summary>Llama<span class="segments" aria-hidden="true"></span><span class="count"></span></summary>
+          <nav aria-label="Llama projects">
+            <a href="#work-intern">Political narratives</a>
+          </nav>
+        </details>
+      </div>
+    </section>
+
     <footer id="contact-section">
       <a href="mailto:svishnoi@u.northwestern.edu">svishnoi@u.northwestern.edu</a>
       <nav id="writing-art" aria-label="More about me">
@@ -85,6 +130,15 @@
     </footer>
   </main>
   <script>
+    const stacks = [...document.querySelectorAll('.stack details')];
+    const counts = stacks.map(row => row.querySelectorAll('a').length);
+    const maxCount = Math.max(...counts);
+    stacks.forEach((row, i) => {
+      const count = counts[i];
+      row.querySelector('.count').textContent = count;
+      row.querySelector('.segments').style.setProperty('--fill', (100 * count / maxCount) + '%');
+    });
+
     const returnState = new URLSearchParams(location.search);
     const returnY = Number(returnState.get('y'));
     if (returnState.get('return') === 'about' && Number.isFinite(returnY) && returnY > 0) {
