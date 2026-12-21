@@ -40,6 +40,3 @@ footer { padding-bottom: 4rem; }
   .years::before { content: " ·"; }
   nav { column-gap: .9rem; }
 }
-
-/* Keep the one-time reveal inexpensive on long paragraphs. */
-.bit-reveal.is-decoding::after { filter: none; text-shadow: none; }
