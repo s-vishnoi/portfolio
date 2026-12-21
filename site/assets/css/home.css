@@ -54,3 +54,12 @@ footer { padding-bottom: 4rem; }
 @media (max-width: 44rem) {
   .stack { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 0; }
 }
+
+.stack { position: relative; }
+.stack canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
