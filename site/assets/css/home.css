@@ -26,7 +26,7 @@ nav, .heading, footer { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; ali
 .heading, footer { justify-content: space-between; padding-bottom: 1rem; }
 article, footer { border-top: 1px solid #393b36; padding: 2rem 0; }
 article { grid-template-columns: 25% 1fr; }
-article span { display: block; }
+.years { display: block; }
 footer { padding-bottom: 4rem; }
 @media (max-width: 44rem) {
   header, article { display: block; }
@@ -36,8 +36,10 @@ footer { padding-bottom: 4rem; }
   header p { margin-top: 1.6rem; font-size: 1rem; }
   article { padding: 1.5rem 0; }
   article small { display: block; margin-bottom: .5rem; }
-  article span { display: inline; }
-  article span::before { content: " ·"; }
-  article span::before { content: " ·"; }
+  .years { display: inline; }
+  .years::before { content: " ·"; }
   nav { column-gap: .9rem; }
 }
+
+/* Keep the one-time reveal inexpensive on long paragraphs. */
+.bit-reveal.is-decoding::after { filter: none; text-shadow: none; }
