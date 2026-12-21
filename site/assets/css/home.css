@@ -47,10 +47,34 @@ footer { padding-bottom: 4rem; }
   border-top: 1px solid #393b36;
   padding: 2rem 0;
 }
-.stack dl, .stack dd { margin: 0; }
-.stack dl { display: grid; gap: .95rem; }
-.stack dt { color: #acafa8; font-size: .88rem; }
-.stack dd { color: #e4e5df; }
+.experience-meter dl { margin: .8rem 0 1rem; }
+.experience-meter dl > div {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: center;
+  line-height: 2;
+}
+.experience-meter dd {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 6ch;
+  gap: 1rem;
+  align-items: center;
+  text-align: right;
+  color: #b4c7bb;
+  font: .85rem ui-monospace, monospace;
+}
+.experience-meter dd::before {
+  content: "";
+  height: .6rem;
+  background: linear-gradient(90deg, #a7c8ed, #aed8b8) left / calc(var(--months) / 48 * 100%) 100% no-repeat, #393b36;
+  mask: repeating-linear-gradient(90deg, black 0 calc(100% / 24 - 2px), transparent calc(100% / 24 - 2px) calc(100% / 24));
+}
+.experience-meter p { font-size: .92rem; margin-bottom: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .playing .experience-meter dd::before { animation: fill-meter .8s steps(24); }
+  @keyframes fill-meter { from { background-size: 0% 100%; } }
+}
 .equalizer {
   display: flex;
   align-items: end;
@@ -79,7 +103,7 @@ footer { padding-bottom: 4rem; }
 }
 @media (max-width: 44rem) {
   .stack { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.5rem 0; }
-  .stack > div { display: flex; align-items: end; justify-content: space-between; }
+  .stack > div:first-child { display: flex; align-items: end; justify-content: space-between; }
   .equalizer { margin: 0; height: 36px; gap: 2px; }
   .equalizer i { width: 4px; }
 }
