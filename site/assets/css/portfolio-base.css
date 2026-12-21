@@ -1,0 +1,31 @@
+@media screen {
+  :root {
+    color-scheme: dark;
+    --ink: #f2efe9;
+    --text: #c6c7c1;
+    --quiet: #acafa8;
+    --line: #393b36;
+    --ground: #141513;
+    --research: #a7c8ed;
+    --measure: min(54rem, 89%);
+    --title: clamp(2rem, 5vw, 3.6rem);
+  }
+  body {
+    margin: 0;
+    background: var(--ground) url("../images/charcoal-grain.svg");
+    color: var(--ink);
+    font: 1rem/1.55 system-ui, sans-serif;
+  }
+  main, .site-header { width: var(--measure); margin-inline: auto; }
+  h1, h2, h3 { line-height: 1.18; font-weight: 550; letter-spacing: -.03em; }
+  h1 { font-size: var(--title); letter-spacing: -.055em; }
+  h2 { font-size: 1.55rem; }
+  h3 { font-size: 1.23rem; }
+  p { color: var(--text); }
+  a { color: var(--research); text-underline-offset: .23em; text-decoration-color: #526579; }
+  a:hover, a:focus-visible { color: white; text-decoration-color: currentColor; }
+  nav { font-size: .92rem; }
+}
+@media screen and (max-width: 44rem) {
+  :root { --title: clamp(1.65rem, 7vw, 2.5rem); }
+}

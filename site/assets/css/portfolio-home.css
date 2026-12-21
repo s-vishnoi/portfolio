@@ -1,35 +1,15 @@
-@font-face {
-  font-family: Geist Mono;
-  src: url("../../art/assets/fonts/geist-mono.woff2") format("woff2");
-  font-display: swap;
-}
+@import "./portfolio-base.css";
 
-:root {
-  --ink: #e9e5de;
-  --quiet: #aaa9a2;
-  --line: #353632;
-  --ground: #141513;
-  --research: #9abde0;
-  --consulting: #d9b47f;
-  --art: #c6a8de;
-  --writing: #a6c6a2;
-  --civic: #d6a49c;
-  --roles: #b8b9cd;
+@media print {
+  :root { --ink: #171717; --line: #ccc; --quiet: #555; --research: #174f86; }
+  body { margin: 0; font: 11pt/1.4 system-ui, sans-serif; }
+  a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--ground) url("../images/charcoal-grain.svg");
-  font: 1rem/1.65 "Geist Mono", ui-monospace, monospace;
-}
-
-a { color: inherit; }
-a:hover { color: #a5c7ed; }
 a:focus-visible { outline: 2px solid var(--research); outline-offset: 4px; }
 
 .case-result { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); }
@@ -47,7 +27,7 @@ a:focus-visible { outline: 2px solid var(--research); outline-offset: 4px; }
   .resume section { break-inside: avoid; }
 }
 
-.site-header, main { width: min(92%, 69rem); margin-inline: auto; }
+
 .site-header {
   display: flex;
   flex-wrap: wrap;
@@ -58,7 +38,7 @@ a:focus-visible { outline: 2px solid var(--research); outline-offset: 4px; }
   border-bottom: 1px solid var(--line);
 }
 
-nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
+nav { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; }
 .site-header nav { width: 100%; justify-content: flex-start; }
 
 .intro {
@@ -74,7 +54,7 @@ nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
 .bio > p:not(.intro-availability), .work .project-action, .workshop-summary {
   font: 1.0625rem/1.6 system-ui, sans-serif;
   max-width: 65ch;
-  color: #d7d5cf;
+  color: var(--text);
 }
 .bio > p:not(.intro-availability) { font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); }
 [data-page="about"] main > :is(section, footer) { padding-block: clamp(1.25rem, 3vw, 2rem); }
@@ -250,7 +230,7 @@ footer { margin-top: 1rem; padding-bottom: 2rem; }
 .skills-grid dd {
   margin: 0;
   font: .95rem/1.55 system-ui, sans-serif;
-  color: #d7d5cf;
+  color: var(--text);
 }
 @media (max-width: 760px) {
   .skills-grid { grid-template-columns: 1fr; gap: .75rem; }
@@ -371,7 +351,7 @@ footer { margin-top: 1rem; padding-bottom: 2rem; }
   margin-bottom: .25rem;
 }
 .role-project h3 { font-size: 1rem; font-weight: 500; margin: 0; color: var(--ink); }
-.role-project p { max-width: 76ch; margin: .45rem 0; font: .95rem/1.55 system-ui, sans-serif; color: #d7d5cf; }
+.role-project p { max-width: 76ch; margin: .45rem 0; font: .95rem/1.55 system-ui, sans-serif; color: var(--text); }
 .role-project a { font-size: .875rem; color: var(--research); }
 @media (max-width: 720px) {
   .role-preview { grid-template-columns: 1fr; }
@@ -383,14 +363,11 @@ footer { margin-top: 1rem; padding-bottom: 2rem; }
 
 /* Screen layout for standalone HTML résumé */
 body.resume main {
-  width: min(92%, 52rem);
   padding-block: clamp(1.75rem, 5vw, 3.25rem) clamp(3rem, 6vw, 5rem);
 }
 body.resume h1 {
   margin: 0 0 .35rem;
-  font-size: clamp(1.65rem, 4vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.15;
+  font-size: var(--title, 2rem);
 }
 body.resume main > p:first-of-type {
   color: var(--research);
@@ -408,14 +385,12 @@ body.resume section {
 }
 body.resume h2 {
   margin: 0 0 .9rem;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--research);
+  font-size: 1.55rem;
+  color: var(--ink);
 }
 body.resume h3 {
   margin: 1.15rem 0 .4rem;
-  font-size: .975rem;
-  font-weight: 500;
+  font-size: 1.1rem;
   color: var(--ink);
 }
 body.resume ul {
@@ -427,11 +402,11 @@ body.resume ul {
 body.resume li,
 body.resume section > p {
   font: 1rem/1.6 system-ui, sans-serif;
-  color: #d7d5cf;
+  color: var(--text);
   max-width: 70ch;
 }
 body.resume a { color: var(--research); }
-body.resume a:hover { color: var(--ink); }
+body.resume a:hover { color: white; }
 @media print {
   body.resume li,
   body.resume section > p { color: #171717; font: 11pt/1.4 system-ui, sans-serif; }

@@ -3,39 +3,29 @@
   min-height: 100vh;
 }
 
-.portfolio-data[data-accent="consulting"] { --accent: var(--consulting); }
-.portfolio-data[data-accent="writing"] { --accent: var(--writing); }
-.portfolio-data[data-accent="civic"] { --accent: var(--civic); }
-.portfolio-data[data-accent="roles"] { --accent: var(--roles); }
-
 .portfolio-data main {
-  padding-block: clamp(2rem, 6vw, 4.75rem) clamp(4rem, 9vw, 7rem);
-  font-size: clamp(1rem, 1.35vw, 1.125rem);
-  line-height: 1.75;
+  padding-block: clamp(2rem, 5vw, 4rem) 4rem;
 }
-
-.portfolio-data h1 {
-  color: var(--accent);
-  font-size: clamp(1.85rem, 4.1vw, 3.4rem);
+.portfolio-data h1 { text-wrap: balance; margin: 0 0 1rem; }
+.portfolio-data :is(h2, h3) { margin: 0 0 .55rem; }
+.portfolio-data main p { margin: 0 0 .8rem; }
+.portfolio-data :is(.article-title, .about-work-title) {
+  font-size: 1.23rem;
+  font-weight: 550;
+  letter-spacing: -.03em;
   line-height: 1.18;
-  font-weight: 500;
-  letter-spacing: -.045em;
-  text-wrap: balance;
-  margin: 0 0 1rem;
+  margin-bottom: .55rem;
 }
-
-.portfolio-data h2,
-.portfolio-data h3 {
-  color: var(--item-accent, var(--accent));
-  font-size: clamp(1.15rem, 2.15vw, 1.55rem);
-  font-weight: 500;
-  line-height: 1.4;
-  margin: 0 0 .55rem;
+.portfolio-data :is(.article-title, .about-work-title) a { color: var(--ink); }
+.portfolio-data :is(.article-title, .about-work-title) a:hover { color: var(--research); }
+.portfolio-data .about-work-card { text-decoration: none; }
+.portfolio-data .about-work-card[href] .about-work-title {
+  text-decoration: underline #526579;
+  text-underline-offset: .23em;
 }
-
-.portfolio-data main p { margin: 0 0 1.05rem; }
-.portfolio-data main a { color: var(--item-accent, var(--accent)); }
-.portfolio-data main a:hover { color: var(--ink); }
+.portfolio-data .about-work-card[href]:hover .about-work-title { color: var(--research); }
+.portfolio-data .about-work-card .project-gap { color: var(--text); }
+.portfolio-data .about-work-collab { color: var(--quiet); font-size: .88rem; }
 .portfolio-data [aria-current="page"] { color: var(--accent); }
 .portfolio-data [aria-current="page"]::after { content: none; }
 
@@ -47,8 +37,8 @@
   .about-work-meta, .about-work-date, .about-work-collab-label, .workshop-meta, .impact-label,
   .meta, figcaption) {
   color: var(--quiet);
-  font-size: .9rem;
-  line-height: 1.65;
+  font-size: .88rem;
+  line-height: 1.55;
 }
 
 .data-split {
@@ -67,8 +57,6 @@
 .data-aside > :last-child { margin-bottom: 0; }
 .portfolio-data .source-link { margin-top: .65rem; }
 .portfolio-data .bike-map-links { margin-block: 1.5rem; }
-.portfolio-data .research-detail { width: min(92%, 52rem); }
-.research-detail h1 { font-size: clamp(1.65rem, 4vw, 2.75rem); margin-bottom: .45rem; text-wrap: wrap; }
 .portfolio-data .research-detail .data-heading { margin-bottom: 1.35rem; }
 .portfolio-data .research-detail .data-heading p { margin: 0; }
 .research-publications { margin-top: 1.75rem; }
@@ -92,12 +80,10 @@
   display: block;
   min-width: 0;
   border-top: 1px solid var(--line);
-  padding-block: clamp(1.15rem, 3vw, 1.8rem);
+  padding-block: 2rem;
 }
 
-.portfolio-data .bike-project { --item-accent: var(--civic); }
 .about-work-card > span { display: block; }
-.about-work-title { color: var(--item-accent, var(--accent)); font-size: clamp(1.15rem, 2.15vw, 1.55rem); line-height: 1.4; margin-bottom: .45rem; }
 .article-stats, .workshop-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 .article-meta { display: block; margin-bottom: .35rem; }
 .writing-intro { max-width: 64ch; }
@@ -190,7 +176,6 @@
 .section-head { margin-bottom: .75rem; color: var(--accent); }
 .role-org, .role-date { display: block; }
 .portfolio-data .consulting-intro { margin-bottom: 1.5rem; }
-.consulting-intro h1 { font-size: clamp(1.65rem, 4vw, 2.75rem); margin-bottom: .45rem; }
 .portfolio-data .consulting-intro .data-meta { margin: 0; }
 .consult-list { padding-left: 1.25rem; font: 1.0625rem/1.5 system-ui, sans-serif; }
 .consult-list li + li { margin-top: .45rem; }
@@ -201,7 +186,6 @@
 .impact-number { display: block; color: var(--accent); font-size: clamp(1.2rem, 2.65vw, 1.8rem); }
 .impact-number.success-number { color: var(--writing); }
 
-.portfolio-article main { width: min(92%, 49rem); }
 .portfolio-article main > header { border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: 2.25rem; }
 .portfolio-article article h2 { margin-top: 2.4rem; }
 .portfolio-article .math-block { overflow-x: auto; padding: .4rem 0; margin: 1rem 0; }
@@ -217,21 +201,12 @@
   }
 }
 
-/* Match the homepage reading measure and keep labels in Geist Mono. */
-.portfolio-data :is(.research-detail, .projects-header, .data-heading) h1 {
-  color: var(--ink);
-  font-size: clamp(1.65rem, 4vw, 2.75rem);
-  line-height: 1.15;
-  letter-spacing: normal;
-  text-wrap: balance;
-}
 .portfolio-data .research-detail > header { margin-bottom: 1.5rem; }
 .portfolio-data .research-detail > header .data-meta:first-of-type { color: var(--accent); }
 .portfolio-data :is(.research-detail p:not(.data-meta), .work-deliverables li,
   .article-subtitle, .writing-intro, .project-gap) {
-  font: 1.0625rem/1.6 system-ui, sans-serif;
-  max-width: 65ch;
-  color: #d7d5cf;
+  max-width: 70ch;
+  color: var(--text);
 }
 .portfolio-data .research-detail > p.case-gap {
   font-size: clamp(1.125rem, 1.6vw, 1.25rem);
@@ -244,7 +219,7 @@
   border-top: 1px solid var(--line);
 }
 .research-detail > section h2 {
-  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-size: 1.55rem;
   color: var(--ink);
   margin-bottom: 1rem;
 }
