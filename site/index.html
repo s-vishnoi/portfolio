@@ -45,7 +45,7 @@
         <small>Northwestern University<span> 2022–2026</span></small>
         <div>
           <h3>Filling gaps in U.S. arrest data</h3>
-          <p>When a police department skips a report, it can look like arrests went down. I wanted to account for those gaps in the FBI’s historical UCR data. I combined scaling laws from physics with Bayesian modeling in Stan to estimate missing counts. I also built the U.S. Arrest Atlas to map the gaps.</p>
+          <p>When a police department skips a report, it can look like arrests went down. I wanted to account for those gaps in the FBI’s historical UCR data. I used scaling laws from physics to relate arrest counts to city size. I chose a hierarchical Bayesian model so that when a city had little data for a given year, I could draw on records from other years and similar cities to estimate what was missing.</p>
           <a href="https://s-vishnoi.github.io/agency-missingness/">Arrest Atlas</a> · <a href="https://github.com/s-vishnoi/us-metropolitan-murder-rates">GitHub</a>
         </div>
       </article>
