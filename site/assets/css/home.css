@@ -47,63 +47,10 @@ footer { padding-bottom: 4rem; }
   border-top: 1px solid #393b36;
   padding: 2rem 0;
 }
-.experience-meter dl { margin: .8rem 0 1rem; }
-.experience-meter dl > div {
-  display: grid;
-  grid-template-columns: 4rem 1fr;
-  align-items: center;
-  line-height: 2;
-}
-.experience-meter dd {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 6ch;
-  gap: 1rem;
-  align-items: center;
-  text-align: right;
-  color: #b4c7bb;
-  font: .85rem ui-monospace, monospace;
-}
-.experience-meter dd::before {
-  content: "";
-  height: .6rem;
-  background: linear-gradient(90deg, #a7c8ed, #aed8b8) left / calc(var(--months) / 48 * 100%) 100% no-repeat, #393b36;
-  mask: repeating-linear-gradient(90deg, black 0 calc(100% / 24 - 2px), transparent calc(100% / 24 - 2px) calc(100% / 24));
-}
-.experience-meter p { font-size: .92rem; margin-bottom: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .playing .experience-meter dd::before { animation: fill-meter .8s steps(24); }
-  @keyframes fill-meter { from { background-size: 0% 100%; } }
-}
-.equalizer {
-  display: flex;
-  align-items: end;
-  gap: 3px;
-  height: 48px;
-  margin-top: 1rem;
-}
-.equalizer i {
-  width: 5px;
-  height: 100%;
-  background: linear-gradient(#f1ba91 12.5%, #afdcb5 37.5%, #8cb9ed 90%);
-  mask: repeating-linear-gradient(to top, black 0 4px, transparent 4px 6px);
-  clip-path: inset(calc(100% - var(--level) * 12.5%) 0 0);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .playing .equalizer i { animation: pulse 1.35s steps(6) var(--delay) 2; }
-  .stack:hover .equalizer i { animation: ripple .8s steps(5) var(--delay) 2; }
-  @keyframes pulse {
-    25% { clip-path: inset(87.5% 0 0); }
-    55% { clip-path: inset(0 0 0); }
-  }
-  @keyframes ripple {
-    40% { clip-path: inset(0 0 0); }
-    70% { clip-path: inset(75% 0 0); }
-  }
-}
+.stack dl, .stack dd { margin: 0; }
+.stack dl { display: grid; gap: .75rem; }
+.stack dt { color: #acafa8; font-size: .88rem; }
+.stack dd { color: #e4e5df; }
 @media (max-width: 44rem) {
-  .stack { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.5rem 0; }
-  .stack > div:first-child { display: flex; align-items: end; justify-content: space-between; }
-  .equalizer { margin: 0; height: 36px; gap: 2px; }
-  .equalizer i { width: 4px; }
+  .stack { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 0; }
 }

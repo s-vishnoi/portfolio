@@ -76,21 +76,25 @@
     </section>
 
     <section class="stack" aria-labelledby="stack-heading">
-      <div>
-        <h2 id="stack-heading">Tech stack</h2>
-        <div class="equalizer" aria-hidden="true"></div>
-      </div>
-      <div class="experience-meter">
-        <small>Estimated time using each tool</small>
-        <dl>
-          <div><dt>Python</dt><dd style="--months: 48">4+ yrs</dd></div>
-          <div><dt>Stan</dt><dd style="--months: 48">4 yrs</dd></div>
-          <div><dt>Slurm</dt><dd style="--months: 48">4 yrs</dd></div>
-          <div><dt>SQL</dt><dd style="--months: 36">3 yrs</dd></div>
-          <div><dt>Llama</dt><dd style="--months: 2">2 mo</dd></div>
-        </dl>
-        <p>Also worked with R, JavaScript, NumPy, SciPy, PyMC, scikit-learn, XGBoost, PostgreSQL, FastAPI, Docker, Linux, Git and GitHub Actions.</p>
-      </div>
+      <h2 id="stack-heading">Tech stack</h2>
+      <dl>
+        <div>
+          <dt>Languages</dt>
+          <dd>Python, R, SQL, JavaScript</dd>
+        </div>
+        <div>
+          <dt>Modeling</dt>
+          <dd>Stan, PyMC, scikit-learn, XGBoost, Llama</dd>
+        </div>
+        <div>
+          <dt>Scientific computing</dt>
+          <dd>NumPy, SciPy, Slurm, Linux</dd>
+        </div>
+        <div>
+          <dt>Data &amp; deployment</dt>
+          <dd>PostgreSQL, FastAPI, Docker, Git, GitHub Actions</dd>
+        </div>
+      </dl>
     </section>
 
     <footer id="contact-section">
@@ -103,21 +107,6 @@
     </footer>
   </main>
   <script>
-    const stack = document.querySelector('.stack');
-    const equalizer = stack.querySelector('.equalizer');
-    for (const [i, level] of [2, 4, 3, 6, 5, 8, 4, 3, 5, 7, 4, 6, 3, 2, 4, 1, 3, 2].entries()) {
-      const bar = document.createElement('i');
-      bar.style.setProperty('--level', level);
-      bar.style.setProperty('--delay', i * 45 + 'ms');
-      equalizer.append(bar);
-    }
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        stack.classList.toggle('playing', entry.isIntersecting);
-      });
-      observer.observe(stack);
-    }
-
     const returnState = new URLSearchParams(location.search);
     const returnY = Number(returnState.get('y'));
     if (returnState.get('return') === 'about' && Number.isFinite(returnY) && returnY > 0) {
